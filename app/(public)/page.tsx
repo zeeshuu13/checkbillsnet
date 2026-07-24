@@ -14,9 +14,9 @@ import { billCheckLandingPath } from "@/lib/seo/billCheck";
 
 const base = getSiteUrl();
 
-const HOME_TITLE = "Check Electricity Bills Online in Pakistan | MEPCO, LESCO & All DISCOs";
+const HOME_TITLE = "Electricity Bill Check Online Pakistan — MEPCO, LESCO & Every DISCO";
 const HOME_DESC =
-  "Check and download duplicate electricity bills online for MEPCO, LESCO, FESCO, IESCO, PESCO & all Pakistani DISCOs. Free, fast, mobile-friendly. Enter your reference number and get your bill instantly.";
+  "Enter the reference number from your bill and the official duplicate opens — MEPCO, LESCO, FESCO, IESCO, PESCO and every Pakistani DISCO. Read it, print it, save the PDF. No account, no fee.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -24,17 +24,17 @@ export const metadata: Metadata = {
   other: { publisher: "CheckBills.net" },
   alternates: { canonical: base },
   openGraph: {
-    title: "Check Electricity Bills Online in Pakistan — CheckBills.net",
+    title: "Electricity Bill Check Online Pakistan — Every DISCO",
     description:
-      "Free electricity bill checker for all Pakistani DISCOs. View, download & print duplicate bills using your reference number.",
+      "One reference number opens the official duplicate bill for any Pakistani distribution company. Free, no registration, nothing to install.",
     url: base,
     locale: "en_PK",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Check Electricity Bills Online — CheckBills.net",
-    description: "Instant duplicate bill checker for MEPCO, LESCO & all Pakistani DISCOs.",
+    title: "Electricity Bill Check Online Pakistan",
+    description: "Reference number in, official duplicate bill out — MEPCO, LESCO and every other DISCO.",
   },
   robots: {
     index: true,
