@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img">
+  <defs>
+  <pattern id="tx" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.6" cy="1.6" r="1.6" fill="#241F2E" opacity="0.18"/>
+  </pattern></defs>
+  <rect width="1000" height="620" fill="#F2ECE1"/>
+  <rect width="1000" height="620" fill="url(#tx)"/>
+  
+  
+    <path d="M300 76 a6 6 0 0 1 6-6 h306 l88 88 v396 a6 6 0 0 1-6 6 h-388 a6 6 0 0 1-6-6 z" fill="#FFFFFF"/>
+    <path d="M612 70 l88 88 h-88 z" fill="#453C55" opacity=".3"/>
+    <rect x="316" y="200.66666666666666" width="312" height="6" rx="1.5" fill="#453C55" opacity="0.9"/><rect x="316" y="243.33333333333331" width="264" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="316" y="286" width="168" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="316" y="328.66666666666663" width="264" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="316" y="371.3333333333333" width="312" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="316" y="414" width="168" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="316" y="456.66666666666663" width="312" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="316" y="499.3333333333333" width="264" height="6" rx="1.5" fill="#453C55" opacity="0.42"/>
+  <line x1="250" y1="190" x2="300" y2="190" stroke="#B4530A" stroke-width="5"/>
+     <circle cx="240" cy="190" r="12" fill="#B4530A"/><line x1="250" y1="300" x2="300" y2="300" stroke="#B4530A" stroke-width="5"/>
+     <circle cx="240" cy="300" r="12" fill="#B4530A"/><line x1="250" y1="410" x2="300" y2="410" stroke="#B4530A" stroke-width="5"/>
+     <circle cx="240" cy="410" r="12" fill="#B4530A"/>
+  <line x1="700" y1="250" x2="760" y2="250" stroke="#A63D2F" stroke-width="5"/>
+     <circle cx="772" cy="250" r="12" fill="#A63D2F"/><line x1="700" y1="380" x2="760" y2="380" stroke="#A63D2F" stroke-width="5"/>
+     <circle cx="772" cy="380" r="12" fill="#A63D2F"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="dmBrand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0EA5A4"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="#EEF4F4" rx="24"/>
+  <rect x="150" y="70" width="500" height="360" rx="28" fill="#0F2744"/>
+  <rect x="190" y="120" width="420" height="140" rx="16" fill="#0B1E36" stroke="url(#dmBrand)" stroke-width="5"/>
+  <text x="400" y="215" font-family="'Courier New', monospace" font-size="64" font-weight="800" fill="#2DD4CE" text-anchor="middle">012458</text>
+  <text x="400" y="300" font-family="Poppins, sans-serif" font-size="24" fill="#B9C7DA" text-anchor="middle">Total units consumed (kWh)</text>
+
+  <line x1="400" y1="330" x2="400" y2="380" stroke="#0EA5A4" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M385 365 L400 385 L415 365" fill="none" stroke="#0EA5A4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="290" y="395" width="220" height="46" rx="23" fill="url(#dmBrand)"/>
+  <text x="400" y="425" font-family="Poppins, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Read left to right</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="ppBrand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0EA5A4"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#EEF4F4"/>
+  <line x1="600" y1="70" x2="600" y2="560" stroke="#0F2744" stroke-width="3" stroke-dasharray="10 12"/>
+
+  <g transform="translate(140,110)">
+    <text x="200" y="0" font-family="Poppins, sans-serif" font-size="28" font-weight="800" fill="#0F2744" text-anchor="middle">Prepaid</text>
+    <rect x="60" y="30" width="280" height="180" rx="20" fill="#ffffff" stroke="#0F2744" stroke-width="6"/>
+    <rect x="90" y="60" width="220" height="60" rx="10" fill="url(#ppBrand)"/>
+    <text x="200" y="100" font-family="'Courier New', monospace" font-size="26" font-weight="800" fill="#ffffff" text-anchor="middle">TOKEN: 8842</text>
+    <circle cx="130" cy="165" r="16" fill="#097A79"/>
+    <circle cx="170" cy="165" r="16" fill="#0EA5A4"/>
+    <circle cx="210" cy="165" r="16" fill="#2563EB"/>
+    <text x="200" y="250" font-family="Poppins, sans-serif" font-size="18" fill="#3D5A7A" text-anchor="middle">Recharge card / token before use</text>
+  </g>
+
+  <g transform="translate(700,110)">
+    <text x="200" y="0" font-family="Poppins, sans-serif" font-size="28" font-weight="800" fill="#0F2744" text-anchor="middle">Postpaid</text>
+    <rect x="60" y="30" width="280" height="220" rx="18" fill="#ffffff" stroke="#0F2744" stroke-width="6"/>
+    <rect x="90" y="55" width="220" height="14" rx="7" fill="#3D5A7A"/>
+    <rect x="90" y="82" width="160" height="12" rx="6" fill="#B9C7DA"/>
+    <rect x="90" y="106" width="220" height="12" rx="6" fill="#B9C7DA"/>
+    <rect x="90" y="130" width="180" height="12" rx="6" fill="#B9C7DA"/>
+    <rect x="90" y="170" width="130" height="34" rx="10" fill="url(#ppBrand)"/>
+    <text x="155" y="193" font-family="Poppins, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Rs. 4,850</text>
+    <text x="200" y="285" font-family="Poppins, sans-serif" font-size="18" fill="#3D5A7A" text-anchor="middle">Monthly bill after usage</text>
+  </g>
+</svg>

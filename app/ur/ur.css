@@ -1,0 +1,172 @@
+﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   URDU (ur-*) â€” RTL, Noto Nastaliq Urdu
+   Inherits the English light design system.
+   Scoped to .ur-root (inside .site-main).
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* RTL root â€” layout only, inherits light theme from body/globals */
+.ur-root {
+  font-family: var(--font-urdu, "Noto Nastaliq Urdu", serif);
+  direction: rtl;
+  text-align: right;
+}
+
+/* â”€â”€ Hero (dark gradient â€” same visual as English hero) â”€â”€ */
+.ur-hero {
+  position: relative; overflow: hidden;
+  padding: 4rem 1.5rem 3.5rem;
+  text-align: center;
+  background: var(--grad-hero);
+  color: #fff;
+}
+.ur-hero__eyebrow {
+  display: inline-block;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff; border-radius: var(--r-full);
+  padding: .35rem 1rem; font-size: .82rem; font-weight: 700;
+  margin-bottom: 1.5rem;
+  direction: rtl;
+}
+.ur-hero__h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900;
+  line-height: 1.25; margin: 0 auto .875rem;
+  max-width: 720px; color: #fff;
+}
+.ur-hero__sub {
+  font-size: 1.05rem; color: rgba(255,255,255,.8); max-width: 520px;
+  margin: 0 auto 2.5rem; line-height: 1.7;
+}
+
+/* â”€â”€ Urdu form â€” default: light theme (for landing page) â”€â”€ */
+.ur-form {
+  max-width: 480px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: .875rem;
+}
+.ur-form__ref-row { display: flex; gap: .5rem; align-items: stretch; }
+.ur-form__input {
+  flex: 1; padding: .875rem 1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border-2);
+  border-radius: var(--r-md); color: var(--text); font-size: .95rem;
+  outline: none; transition: border-color var(--dur) var(--ease);
+  direction: ltr; text-align: left; /* ref numbers are LTR */
+  font-family: ui-monospace, monospace;
+}
+.ur-form__input::placeholder {
+  color: var(--text-3); text-align: right;
+  direction: rtl; font-family: var(--font-urdu, serif);
+}
+.ur-form__input:focus { border-color: var(--accent); }
+.ur-form__select-row { display: flex; gap: .5rem; align-items: stretch; }
+.ur-form__select {
+  flex: 1; padding: .875rem 1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border-2);
+  border-radius: var(--r-md); color: var(--text); font-size: .88rem;
+  cursor: pointer; outline: none; direction: rtl;
+  font-family: var(--font-urdu, serif);
+}
+.ur-form__select:focus { border-color: var(--accent); }
+.ur-form__btn {
+  padding: .95rem 1.5rem; border-radius: var(--r-md); border: none;
+  background: var(--grad-btn);
+  color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer;
+  font-family: var(--font-urdu, serif);
+  box-shadow: var(--sh-accent);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.ur-form__btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(14,165,164,.5); }
+.ur-form__error { font-size: .82rem; color: #dc2626; text-align: right; }
+
+/* â€” Hero form override: glass inputs on dark gradient bg â€” */
+.ur-hero .ur-form__input {
+  background: rgba(255,255,255,.14);
+  border-color: rgba(255,255,255,.25);
+  color: #fff;
+}
+.ur-hero .ur-form__input::placeholder { color: rgba(255,255,255,.5); }
+.ur-hero .ur-form__input:focus { border-color: rgba(255,255,255,.65); }
+.ur-hero .ur-form__select {
+  background: rgba(255,255,255,.14);
+  border-color: rgba(255,255,255,.25);
+  color: rgba(255,255,255,.9);
+}
+.ur-hero .ur-form__select option { background: var(--ink); color: #fff; }
+.ur-hero .ur-form__select:focus { border-color: rgba(255,255,255,.65); }
+.ur-hero .ur-form__btn { background: #fff; color: var(--accent); box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+.ur-hero .ur-form__btn:hover { box-shadow: 0 10px 32px rgba(0,0,0,.3); }
+.ur-hero .ur-form__error { color: #fca5a5; }
+
+/* â”€â”€ DISCO grid â”€â”€ */
+.ur-discos { padding: 2rem 1.5rem; max-width: 900px; margin: 0 auto; }
+.ur-discos__heading {
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--text-3); margin: 0 0 1rem;
+}
+.ur-discos__grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .625rem;
+}
+.ur-disco-card {
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-md); padding: .875rem .75rem;
+  text-decoration: none; color: inherit;
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  box-shadow: var(--sh-xs);
+}
+.ur-disco-card:hover {
+  box-shadow: var(--sh-sm); border-color: var(--border);
+  transform: translateY(-2px); color: inherit; text-decoration: none;
+}
+.ur-disco-card__logo { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; }
+.ur-disco-card__acronym {
+  font-size: .8rem; font-weight: 800; color: var(--text);
+  font-family: ui-sans-serif, system-ui, sans-serif; direction: ltr;
+}
+.ur-disco-card__name { font-size: .67rem; color: var(--text-3); text-align: center; line-height: 1.3; }
+
+/* â”€â”€ How-to steps â”€â”€ */
+.ur-howto { padding: 2rem 1.5rem 3rem; max-width: 640px; margin: 0 auto; text-align: right; }
+.ur-howto__heading { font-size: 1.2rem; font-weight: 700; color: var(--text); margin: 0 0 1.5rem; }
+.ur-howto__steps { display: flex; flex-direction: column; gap: 1rem; }
+.ur-howto__step { display: flex; align-items: flex-start; gap: .875rem; }
+.ur-howto__num {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  background: var(--grad-btn);
+  color: #fff; font-size: .8rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: .15rem; font-family: ui-sans-serif, system-ui, sans-serif;
+  direction: ltr;
+}
+.ur-howto__text { font-size: .9rem; color: var(--text-2); line-height: 1.6; }
+
+/* â”€â”€ Disco landing page â”€â”€ */
+.ur-landing { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+.ur-landing__back {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-size: .78rem; color: var(--text-3); text-decoration: none;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-full); padding: .3rem .75rem;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.ur-landing__back:hover { color: var(--accent); border-color: var(--border); text-decoration: none; }
+.ur-landing__header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.ur-landing__logo {
+  width: 52px; height: 52px; object-fit: contain; border-radius: var(--r-sm);
+  background: var(--bg-alt); padding: 6px;
+}
+.ur-landing__title { font-size: 1.4rem; font-weight: 800; color: var(--text); margin: 0; }
+.ur-landing__sub { font-size: .82rem; color: var(--text-3); margin: .25rem 0 0; }
+
+/* â”€â”€ Responsive â”€â”€ */
+@media (max-width: 540px) {
+  .ur-hero { padding: 2.5rem 1rem 2rem; }
+  .ur-hero__h1 { font-size: 1.85rem; }
+  .ur-discos__grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .ur-form__ref-row { flex-direction: column; }
+}
+

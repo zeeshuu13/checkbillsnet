@@ -1,0 +1,38 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="ipBrand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0EA5A4"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#EEF4F4"/>
+
+  <g transform="translate(150,120)">
+    <rect x="0" y="0" width="260" height="200" rx="18" fill="#ffffff" stroke="#0F2744" stroke-width="6"/>
+    <rect x="0" y="0" width="260" height="46" rx="18" fill="#0F2744"/>
+    <text x="130" y="30" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">Full Bill</text>
+    <text x="130" y="130" font-family="Poppins, sans-serif" font-size="44" font-weight="800" fill="#0F2744" text-anchor="middle">Rs. 15,000</text>
+    <text x="130" y="165" font-family="Poppins, sans-serif" font-size="16" fill="#506882" text-anchor="middle">Due all at once</text>
+  </g>
+
+  <g transform="translate(500,235)">
+    <path d="M0 20 h140" stroke="#0F2744" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+    <path d="M110 5 L140 20 L110 35" fill="none" stroke="#0F2744" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(700,90)" font-family="Poppins, sans-serif" text-anchor="middle">
+    <rect x="0" y="0" width="140" height="150" rx="16" fill="url(#ipBrand)"/>
+    <text x="70" y="55" font-size="18" font-weight="800" fill="#fff">Month 1</text>
+    <text x="70" y="95" font-size="24" font-weight="800" fill="#fff">Rs. 5,000</text>
+
+    <rect x="170" y="60" width="140" height="150" rx="16" fill="url(#ipBrand)" opacity="0.85"/>
+    <text x="240" y="115" font-size="18" font-weight="800" fill="#fff">Month 2</text>
+    <text x="240" y="155" font-size="24" font-weight="800" fill="#fff">Rs. 5,000</text>
+
+    <rect x="340" y="120" width="140" height="150" rx="16" fill="url(#ipBrand)" opacity="0.7"/>
+    <text x="410" y="175" font-size="18" font-weight="800" fill="#fff">Month 3</text>
+    <text x="410" y="215" font-size="24" font-weight="800" fill="#fff">Rs. 5,000</text>
+  </g>
+
+  <text x="150" y="450" font-family="Poppins, sans-serif" font-size="28" font-weight="800" fill="#0F2744">Split Your Bill Into Easy Installments</text>
+</svg>

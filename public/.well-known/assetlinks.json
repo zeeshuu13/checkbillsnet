@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "pk.checkbills.app",
+      "sha256_cert_fingerprints": [
+        "F4:EF:AA:8D:74:FD:A5:32:50:02:2D:DA:DE:AE:88:07:58:AF:2C:C1:8B:38:CA:BD:EF:DE:CB:DD:69:09:B7:8B",
+        "CF:0A:B8:5B:1A:55:FA:5C:E9:70:42:E9:F8:D2:83:CC:7B:23:05:1B:95:0E:81:22:59:97:02:F1:27:F7:87:31"
+      ]
+    }
+  }
+]

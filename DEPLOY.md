@@ -1,0 +1,98 @@
+# Deploying checkbills.net
+
+Next.js 16 (App Router, Turbopack). 425 pages, mostly statically generated. The only runtime
+dependency outside this origin is the PITC bill host.
+
+## Local
+
+```bash
+npm install
+npm run dev
+```
+
+Dev runs on **port 3060** — deliberately different from the checkbills.pk project on 3000, so both
+can run side by side without colliding.
+
+## Production build
+
+```bash
+npm ci
+npm run build:vps
+```
+
+`build:vps` runs `next build` and then `scripts/prepare-standalone.mjs`, which copies `sharp` and
+`@img/*` into `.next/standalone/node_modules`. Next's file tracing creates those folders but often
+omits the platform-specific native binary; without the copy step, `next/image` silently stops
+optimising in production. Build on the target platform (a Linux VPS build picks up
+`@img/sharp-linux-x64`).
+
+Start under PM2:
+
+```bash
+pm2 start ecosystem.config.cjs && pm2 save
+```
+
+Serves on **port 3060**. Point Nginx/Caddy at it and terminate TLS in front.
+
+## Required environment
+
+Create `.env.production` on the server:
+
+```
+NODE_ENV=production
+NEXT_PUBLIC_SITE_URL=https://checkbills.net
+```
+
+`NEXT_PUBLIC_SITE_URL` must match the origin users actually type, including any temporary domain
+used before DNS cuts over. Canonical URLs, hreflang alternates, the sitemap and every JSON-LD `@id`
+are derived from it — a mismatch produces canonicals pointing at a host that does not serve the page.
+
+There is no analytics, advertising or site-verification variable. That is intentional; see below.
+
+## Keeping this site separate from checkbills.pk
+
+The two sites target the same keywords with the same URL structure. Several things were done here
+specifically so they do not read as one operation, and they are easy to undo by accident:
+
+- **No shared analytics or ad identifiers.** No GA property, no AdSense publisher ID, no Tag
+  Manager container, no `ads.txt`. A shared measurement ID or publisher ID is the single most
+  direct link between two domains. If you add analytics later, use a separate property — and
+  prefer something that is not tied to the same account as the other site.
+- **No shared verification files.** `google*.html`, `BingSiteAuth.xml` and the IndexNow key from
+  the .pk project were deliberately not copied. Generate fresh ones for this domain.
+- **No shared images.** Every illustration is generated locally by `scripts/make-art.mjs`. The
+  stock photographs and Unsplash URLs used by the .pk site were removed — byte-identical image
+  files, or the same Unsplash photo IDs, are trivially matchable across domains.
+- **No interlinking.** Do not link the two sites to each other, and do not add one to the other's
+  sitemap.
+- **Separate hosting.** Same-IP hosting is weak evidence on its own but it compounds with
+  everything else. Different provider, or at least a different IP and a different registrar
+  account, is worth the small cost.
+- **Separate Search Console / Bing accounts.** Verifying both properties under one account links
+  them directly and permanently.
+
+What was *not* done, and should not be: serving different HTML to crawlers than to users. Cloaking
+is detectable, it is a manual-action category rather than an algorithmic one, and the recovery path
+is far worse than the problem it claims to solve.
+
+The remaining exposure is content. Rewriting copy is what actually prevents duplicate-content
+filtering — see `CONTENT-REWRITE-STATUS.md` for what has been done and what is still outstanding.
+
+## Post-deploy checklist
+
+- [ ] `NEXT_PUBLIC_SITE_URL` set, and `curl -sI https://checkbills.net` returns 200
+- [ ] `/seo/sitemap.xml` lists checkbills.net URLs, not .pk
+- [ ] `/robots.txt` points at the checkbills.net sitemap
+- [ ] View source on the home page: no `googletagmanager`, `googlesyndication`, `adsbygoogle`
+- [ ] A bill lookup completes end to end against a real reference number
+- [ ] Fresh Search Console + Bing verification, under an account not shared with checkbills.pk
+- [ ] `/manifest.webmanifest` and the favicon resolve
+
+## Regenerating brand assets
+
+```bash
+node scripts/make-brand-assets.mjs   # favicon, app icon, 1200x630 share card
+node scripts/make-art.mjs            # the 16 SVG illustration plates in public/art/
+```
+
+Both are deterministic — re-running produces identical files.

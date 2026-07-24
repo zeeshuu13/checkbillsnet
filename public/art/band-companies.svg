@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420" role="img">
+  <defs>
+  <pattern id="tx" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.6" cy="1.6" r="1.6" fill="#241F2E" opacity="0.18"/>
+  </pattern></defs>
+  <rect width="1400" height="420" fill="#FAF7F2"/>
+  <rect width="1400" height="420" fill="url(#tx)"/>
+  
+    <rect x="90" y="130" width="160" height="160" rx="8" fill="#FFFFFF" stroke="#241F2E" stroke-width="4"/><rect x="295" y="130" width="160" height="160" rx="8" fill="#FFFFFF" stroke="#241F2E" stroke-width="4"/><rect x="500" y="130" width="160" height="160" rx="8" fill="#FFFFFF" stroke="#241F2E" stroke-width="4"/><rect x="705" y="130" width="160" height="160" rx="8" fill="#FFFFFF" stroke="#241F2E" stroke-width="4"/><rect x="910" y="130" width="160" height="160" rx="8" fill="#FFFFFF" stroke="#241F2E" stroke-width="4"/><rect x="1115" y="130" width="160" height="160" rx="8" fill="#FFFFFF" stroke="#241F2E" stroke-width="4"/>
+    <rect x="120" y="250" width="100" height="16" rx="8" fill="#B4530A" opacity="0.85"/><rect x="325" y="250" width="100" height="16" rx="8" fill="#A63D2F" opacity="0.85"/><rect x="530" y="250" width="100" height="16" rx="8" fill="#3B3160" opacity="0.85"/><rect x="735" y="250" width="100" height="16" rx="8" fill="#2F6F4E" opacity="0.85"/><rect x="940" y="250" width="100" height="16" rx="8" fill="#E8760F" opacity="0.85"/><rect x="1145" y="250" width="100" height="16" rx="8" fill="#453C55" opacity="0.85"/>
+    <rect x="90" y="350" width="1220" height="3" fill="#241F2E" opacity=".2"/>
+</svg>

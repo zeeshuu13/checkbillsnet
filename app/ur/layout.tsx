@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { Noto_Nastaliq_Urdu } from "next/font/google";
+import { SiteShell } from "@/components/layout/SiteShell";
+import "./ur.css";
+
+const urdu = Noto_Nastaliq_Urdu({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-urdu",
+  preload: false,
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "بجلی کا بل آن لائن چیک کریں | CheckBills.net",
+    template: "%s | CheckBills.net اردو",
+  },
+  description:
+    "پاکستان میں MEPCO، LESCO، FESCO اور تمام ڈسکوز کے بجلی کے بل آن لائن چیک کریں۔ مفت، تیز، لاگ ان کی ضرورت نہیں۔",
+  alternates: {
+    canonical: "https://checkbills.net/ur",
+    languages: {
+      en: "https://checkbills.net",
+      ur: "https://checkbills.net/ur",
+    },
+  },
+};
+
+export default function UrduLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <SiteShell>
+      <div
+        dir="rtl"
+        lang="ur"
+        className={`ur-root ${urdu.variable}`}
+      >
+        {children}
+      </div>
+    </SiteShell>
+  );
+}

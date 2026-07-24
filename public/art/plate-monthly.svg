@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img">
+  <defs>
+  <pattern id="tx" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.6" cy="1.6" r="1.6" fill="#241F2E" opacity="0.18"/>
+  </pattern></defs>
+  <rect width="1000" height="620" fill="#F2ECE1"/>
+  <rect width="1000" height="620" fill="url(#tx)"/>
+  
+  <rect x="152.6" y="377.6" width="34.8" height="92.4" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="212.6" y="324.8" width="34.8" height="145.2" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="272.6" y="351.2" width="34.8" height="118.8" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="332.6" y="272" width="34.8" height="198" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="392.6" y="298.4" width="34.8" height="171.6" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="452.6" y="212.59999999999997" width="34.8" height="257.40000000000003" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="512.6" y="252.2" width="34.8" height="217.8" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="572.6" y="156.5" width="34.8" height="313.5" rx="2.5" fill="#B4530A" opacity="1"/><rect x="632.6" y="232.4" width="34.8" height="237.6" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="692.6" y="278.6" width="34.8" height="191.39999999999998" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="752.6" y="338" width="34.8" height="132" rx="2.5" fill="#453C55" opacity="0.5"/><rect x="812.6" y="357.8" width="34.8" height="112.2" rx="2.5" fill="#453C55" opacity="0.5"/>
+  <rect x="140" y="474" width="720" height="3" fill="#241F2E" opacity=".45"/>
+  <rect x="140" y="90" width="260" height="28" rx="14" fill="#241F2E" opacity="0.85"/>
+</svg>
