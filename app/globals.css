@@ -1417,7 +1417,9 @@ html.bill-route .site-footer { display:none!important; }
   overflow: visible;
   z-index: 10;
   isolation: isolate;
-  background: var(--ink);
+  /* Deep utility-blue rather than the site's neutral ink — reads as "electricity/power"
+     and gives the warm orange accent border/eyebrow more contrast to work against. */
+  background: #0D2B3A;
   border-bottom: 6px solid var(--accent);
   padding: 3.75rem 1.5rem 4.25rem;
 }
