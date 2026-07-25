@@ -10,7 +10,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PAGE_TITLE = "Contact Us";
 const PAGE_DESC =
-  "Contact CheckBills.net for website feedback, media, or general questions at info@checkbills.net. For outages, metering, and billing disputes, contact your DISCO using the helpline on your bill.";
+  "Reach CheckBills.net for site feedback or media questions. For outages, metering or billing disputes, use the helpline printed on your bill.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

@@ -17,7 +17,7 @@ export type PaymentArticle = {
 export const PAYMENT_ARTICLES: PaymentArticle[] = [
   {
     slug: "jazzcash",
-    title: "How to Pay Your Electricity Bill on JazzCash — Step by Step",
+    title: "Pay Your Electricity Bill on JazzCash",
     description:
       "Pay any Pakistani DISCO electricity bill (LESCO, MEPCO, IESCO, FESCO, PESCO, GEPCO, HESCO, SEPCO, QESCO, HAZECO, TESCO) on the JazzCash app in under a minute.",
     definition:
@@ -53,7 +53,7 @@ export const PAYMENT_ARTICLES: PaymentArticle[] = [
   },
   {
     slug: "easypaisa",
-    title: "How to Pay Your Electricity Bill on Easypaisa — Step by Step",
+    title: "Pay Your Electricity Bill on Easypaisa",
     description:
       "Complete guide to paying any Pakistani DISCO bill through the Easypaisa app, from signing in to saving the transaction receipt.",
     definition:
@@ -89,7 +89,7 @@ export const PAYMENT_ARTICLES: PaymentArticle[] = [
   },
   {
     slug: "bank-app",
-    title: "Pay Your Electricity Bill from Any Pakistani Bank App (HBL, Meezan, UBL, MCB, ABL, BAF)",
+    title: "Pay Your Electricity Bill from Any Bank App",
     description:
       "Generic walk-through that works across HBL, Meezan, UBL, MCB, Allied Bank, Faysal Bank, Alfalah, Standard Chartered, and most other mobile banking apps in Pakistan.",
     definition:
@@ -125,7 +125,7 @@ export const PAYMENT_ARTICLES: PaymentArticle[] = [
   },
   {
     slug: "1link",
-    title: "Pay Your Electricity Bill Through 1Link — Pakistan's Bill Payment Network",
+    title: "Pay Your Electricity Bill via 1Link",
     description:
       "What the 1Link network is, how it connects every Pakistani bank and wallet to every DISCO, and how to spot when a channel is routing through it.",
     definition:
@@ -161,7 +161,7 @@ export const PAYMENT_ARTICLES: PaymentArticle[] = [
   },
   {
     slug: "atm",
-    title: "Pay Your Electricity Bill at an ATM or Bank Branch in Pakistan",
+    title: "Pay Your Electricity Bill at an ATM",
     description:
       "Using an ATM or branch counter to pay a DISCO bill when mobile banking is unavailable. Covers standard bank ATMs and over-the-counter branch payments.",
     definition:

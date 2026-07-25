@@ -9,9 +9,9 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PATH = "/qr-code-cross-subsidy-program";
 const PAGE_TITLE =
-  "QR Code Cross Subsidy Program — Scan QR & Check Eligibility | PITC Pakistan 2026";
+  "QR Code Cross Subsidy Eligibility Check";
 const PAGE_DESC =
-  "Use our QR Code Cross Subsidy Program tool to instantly check your PITC eligibility. Scan the QR code on your phone or enter your 14-digit electricity reference number to open css.pitc.com.pk/check-eligibility with your refno pre-filled. Free, instant, and secure.";
+  "Scan a QR code or enter your 14-digit reference number to open the official PITC eligibility check with your details already filled in.";
 
 const base = getSiteUrl();
 

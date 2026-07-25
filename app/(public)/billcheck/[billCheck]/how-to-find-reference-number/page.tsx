@@ -10,6 +10,7 @@ import { discoReferenceNumberLede } from "@/lib/seo/topicalAuthority";
 import { buildAlternates } from "@/lib/seo/hreflang";
 import { DISCO_REFERENCE_NUMBER_INFOGRAPHIC } from "@/lib/content/howToReadInfographics";
 import { DiscoHowToJsonLd } from "@/components/seo/DiscoHowToJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 type Props = { params: Promise<{ billCheck: string }> };
 
@@ -31,7 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: desc,
     other: { publisher: "CheckBills.net" },
     alternates: buildAlternates({ englishPath: `/${billCheck}/how-to-find-reference-number`, hasUrdu: false }),
-    openGraph: { title, description: desc, type: "article" },
+    openGraph: {
+      images: ogImages(), title, description: desc, type: "article" },
   };
 }
 

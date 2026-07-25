@@ -10,6 +10,7 @@ import {
 } from "@/lib/content/monthlyBillContent";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 import { UrduMonthlyBillPage } from "@/components/seo/UrduMonthlyBillPage";
 
 type Props = {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const d = getDiscoBySlug(id);
     if (!d) return { title: "Not found" };
     const urYear = new Date().getFullYear();
-    const urTitle = `${d.acronym} بل چیک ${urYear} — مفت آن لائن ڈپلیکیٹ بل، ریفرنس نمبر سے`;
+    const urTitle = `${d.acronym} بل چیک ${urYear} — مفت ڈپلیکیٹ بل`;
     const urDescription = `${d.acronym} کا بجلی کا بل مفت آن لائن چیک کریں — ریفرنس نمبر درج کریں اور فوری ڈپلیکیٹ بل دیکھیں، ڈاؤن لوڈ یا پرنٹ کریں۔ لاگ ان کی ضرورت نہیں۔`;
     return {
       title: urTitle,
@@ -51,10 +52,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
       },
       openGraph: {
-        title: `${d.acronym} بل چیک ${urYear} | CheckBills.net`,
+        title: `${d.acronym} بل چیک ${urYear}`,
         description: urDescription,
+        url: `${getSiteUrl()}/ur/${billCheck}`,
+        siteName: "CheckBills.net",
         locale: "ur_PK",
         type: "website",
+        images: ogImages(),
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${d.acronym} بل چیک ${urYear}`,
+        description: urDescription,
+        images: twitterImages(),
       },
     };
   }
@@ -72,7 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pageUrl = `${base}/ur/${pageSlug}`;
 
   const title = `${month.nameUr}${year ? " " + Y : ""} بجلی بل آن لائن چیک — پاکستان`;
-  const description = `${month.nameUr}${year ? " " + Y : ""} بجلی بل آن لائن چیک کریں۔ MEPCO، LESCO، FESCO، IESCO، PESCO، GEPCO، HESCO، SEPCO، QESCO، TESCO، HAZECO۔ سرکاری ڈپلیکیٹ بل دیکھیں، ڈاؤن لوڈ یا پرنٹ کریں۔`;
+  const description = `${month.nameUr}${year ? " " + Y : ""} کا بجلی بل کسی بھی ڈسکو کے لیے آن لائن چیک کریں — سرکاری ڈپلیکیٹ بل دیکھیں، ڈاؤن لوڈ یا پرنٹ کریں۔`;
 
   return {
     title,
@@ -97,7 +107,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: `${month.nameUr}${year ? " " + Y : ""} بل چیک | CheckBills.net`,
+      title: `${month.nameUr}${year ? " " + Y : ""} بل چیک`,
       description,
       url: pageUrl,
       siteName: "CheckBills.net",

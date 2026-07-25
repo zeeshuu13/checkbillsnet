@@ -5,6 +5,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { ENC_COMPANIES, getEncCompanyById, getEncChangeUrl, encChangeLede } from "@/lib/data/encServices";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const company = getEncCompanyById(disco);
   if (!company) return {};
 
-  const title = `${company.acronym} Change Application — Change of Name, Tariff & Load Online | CheckBills.net`;
-  const desc = `Apply for ${company.acronym} change of electricity meter name, tariff, or sanctioned load online. Step-by-step guide with required documents, process, and fees for ${company.regions.slice(0, 3).join(", ")} consumers.`;
+  const title = `${company.acronym} Change of Name, Tariff or Load`;
+  const desc = `Change the name, tariff category or sanctioned load on a ${company.acronym} connection: required documents, the online route, fees and how long each stage takes.`;
 
   return {
     title,
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      images: ogImages(),
       title,
       description: desc,
       url: `${getSiteUrl()}/${disco}-change-application`,

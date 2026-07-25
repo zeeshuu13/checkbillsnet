@@ -6,9 +6,9 @@ import { ELECTRICITY_PROBLEMS_FAQ } from "@/lib/content/electricityProblemsFaq";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const PAGE_TITLE = "Electricity Bill Problems & Solutions — Pakistan Help Center";
+const PAGE_TITLE = "Electricity Bill Problems & Solutions";
 const PAGE_DESC =
-  "Practical answers: high bills, missing reference numbers, PITC load errors, FPA, peak hours, outages, wrong readings, and when to contact your DISCO. Linked to official bill check.";
+  "Practical answers on high bills, missing reference numbers, PITC errors, FPA, outages and wrong readings — and when to call your DISCO.";
 
 const base = getSiteUrl();
 

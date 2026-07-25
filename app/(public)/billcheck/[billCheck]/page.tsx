@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: `${d.acronym} Bill Check ${year} | CheckBills.net`,
+      title: `${d.acronym} Bill Check ${year}`,
       description,
       url: canonical,
       siteName: "CheckBills.net",

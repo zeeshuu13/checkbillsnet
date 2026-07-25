@@ -20,9 +20,9 @@ export function AboutPageJsonLd() {
         "@type": "AboutPage",
         "@id": `${url}#webpage`,
         url,
-        name: "About CheckBills.net — Pakistan Electricity Bill Checker",
+        name: "About CheckBills.net",
         description:
-          "Learn how CheckBills.net helps Pakistanis view official duplicate electricity bills via PITC, which DISCOs we cover, and how we combine free tools with independent consumer education.",
+          "Who runs CheckBills.net, which DISCOs it covers, and how it pairs free bill tools with independent consumer guidance.",
         inLanguage: "en-PK",
         isPartOf: { "@id": `${base}/#website` },
         about: { "@id": `${base}/#organization` },

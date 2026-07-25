@@ -214,7 +214,7 @@ export const UR = {
   discoOtherHomeLink: "ہوم بل چیکر",
 
   // Meta
-  homeTitle: "بجلی کا بل مفت آن لائن چیک کریں 2026 | MEPCO, LESCO، تمام ڈسکوز — CheckBills.net",
+  homeTitle: "بجلی کا بل مفت آن لائن چیک کریں 2026 — تمام ڈسکوز",
   homeDesc:
     "پاکستان میں MEPCO، LESCO، FESCO، IESCO، PESCO اور تمام ڈسکوز کے بجلی کے بل مفت آن لائن چیک کریں۔ ریفرنس نمبر درج کریں اور فوری ڈپلیکیٹ بل دیکھیں — تیز، لاگ ان کی ضرورت نہیں۔",
 } as const;

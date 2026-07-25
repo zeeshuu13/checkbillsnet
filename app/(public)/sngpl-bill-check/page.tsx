@@ -6,7 +6,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const base = getSiteUrl();
 const PATH = "/sngpl-bill-check";
-const PAGE_TITLE = `SNGPL Gas Bill Check ${new Date().getFullYear()} — Free Duplicate Bill by Consumer Number`;
+const PAGE_TITLE = `SNGPL Gas Bill Check ${new Date().getFullYear()}`;
 const PAGE_DESC =
   "Check your SNGPL gas bill online free — enter your 11-digit consumer number for an instant official duplicate bill, due date, and charges.";
 

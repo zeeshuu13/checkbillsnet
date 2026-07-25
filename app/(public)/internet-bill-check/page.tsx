@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { InternetBillHubPage, INTERNET_FAQ_ITEMS } from "@/components/internet/InternetBillHubPage";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 const PATH = "/internet-bill-check";
 const YEAR = new Date().getFullYear();
-const PAGE_TITLE = `Internet Bill Check Online Pakistan ${YEAR} — PTCL, Nayatel, StormFiber & More`;
+const PAGE_TITLE = `Internet Bill Check Pakistan ${YEAR}`;
 const PAGE_DESC =
   "Check your internet or broadband bill online in Pakistan — select your ISP (PTCL, Nayatel, StormFiber, Transworld, Wateen, Optix) to view charges, FED, withholding tax, and due date for free.";
 
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
   keywords: PAGE_KEYWORDS,
   alternates: { canonical: `${base}${PATH}` },
   openGraph: {
+      images: ogImages(),
     title: PAGE_TITLE,
     description: PAGE_DESC,
     url: `${base}${PATH}`,
@@ -47,6 +49,7 @@ export const metadata: Metadata = {
     locale: "en_PK",
   },
   twitter: {
+      images: twitterImages(),
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESC,

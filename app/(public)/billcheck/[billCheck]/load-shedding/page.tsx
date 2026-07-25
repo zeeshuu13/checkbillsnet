@@ -7,6 +7,7 @@ import { getDiscoBySlug } from "@/lib/data/discos";
 import { allBillCheckSegments, discoIdFromBillCheckSegment, billCheckLandingPath } from "@/lib/seo/billCheck";
 import { discoLoadSheddingLede } from "@/lib/seo/topicalAuthority";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 type Props = { params: Promise<{ billCheck: string }> };
 
@@ -21,14 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const disco = getDiscoBySlug(id);
   if (!disco) return { title: "Not found" };
 
-  const title = `${disco.acronym} Load Shedding Schedule and Outages — ${disco.regions[0]}`;
+  const title = `${disco.acronym} Load Shedding Schedule — ${disco.regions[0]}`;
   const desc = `How ${disco.acronym} publishes its load shedding schedule, where to find timings for ${disco.regions.slice(0, 3).join(", ")} and how to report an outage.`;
   return {
     title,
     description: desc,
     other: { publisher: "CheckBills.net" },
     alternates: buildAlternates({ englishPath: `/${billCheck}/load-shedding`, hasUrdu: false }),
-    openGraph: { title, description: desc, type: "article" },
+    openGraph: {
+      images: ogImages(), title, description: desc, type: "article" },
   };
 }
 

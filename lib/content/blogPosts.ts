@@ -24,7 +24,7 @@ export type BlogSection = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "how-to-check-electricity-bill-online-pakistan",
-    title: "Check Electricity Bill Online in Pakistan — Step-by-Step Guide",
+    title: "Check Your Electricity Bill Online",
     date: "2026-03-01",
     description:
       "See your electricity bill online in Pakistan in under a minute — enter your reference number, view the official duplicate, and download or print it free.",
@@ -103,7 +103,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "what-is-fpa-in-electricity-bill",
-    title: "What is FPA in Electricity Bill? Fuel Price Adjustment Explained",
+    title: "What FPA Means on Your Electricity Bill",
     date: "2026-03-05",
     description:
       "FPA (Fuel Price Adjustment) explains why your Pakistani electricity bill changes even when usage doesn't. See how it's calculated and what it means for you.",
@@ -210,7 +210,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "how-to-reduce-electricity-bill-pakistan",
-    title: "How to Reduce Electricity Bill in Pakistan — 10 Proven Ways",
+    title: "10 Ways to Reduce Your Electricity Bill",
     date: "2026-03-15",
     description:
       "Ten practical ways to lower your electricity bill in Pakistan — inverter tips, peak-hour habits, solar options, and smart usage changes that save money.",
@@ -314,7 +314,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "understanding-electricity-bill-pakistan",
-    title: "Understanding Your Electricity Bill in Pakistan",
+    title: "Understanding Your Electricity Bill",
     date: "2026-03-20",
     description:
       "A clear breakdown of every section on your Pakistani electricity bill — units, slabs, FPA, taxes and surcharges — explained in plain English.",
@@ -372,7 +372,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "peak-hours-electricity-pakistan",
-    title: "Peak Hours Electricity in Pakistan — Who Actually Pays More at 7-11 PM",
+    title: "Peak Hours: Who Actually Pays More",
     date: "2026-03-22",
     description:
       "Peak hours on Pakistani TOU meters run 7 PM-11 PM. But most domestic consumers are on a flat-rate A-1 tariff and don't pay a peak rate at all — here's who actually does.",
@@ -428,7 +428,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "why-electricity-bill-high-in-summer-pakistan",
-    title: "Why Is Your Electricity Bill So High in Summer? AC Load & Unit Spike Explained (2026)",
+    title: "Why Your Electricity Bill Spikes in Summer",
     date: "2026-06-10",
     description:
       "Find out why Pakistani electricity bills jump sharply in summer months. Covers AC load, higher FPA, slab jumps, and practical ways to control the spike.",
@@ -508,7 +508,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "how-to-read-electricity-meter-pakistan",
-    title: "How to Read Your Electricity Meter in Pakistan: Digital vs Analog Explained",
+    title: "Reading Your Meter: Digital vs Analog",
     date: "2026-06-15",
     description:
       "Learn how to read analog and digital electricity meters in Pakistan, understand kWh units, and verify your bill matches your actual meter reading.",
@@ -588,7 +588,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "prepaid-vs-postpaid-electricity-meter-pakistan",
-    title: "Prepaid vs Postpaid Electricity Meters in Pakistan: Which One Should You Choose?",
+    title: "Prepaid vs Postpaid Electricity Meters",
     date: "2026-06-20",
     description:
       "Compare prepaid and postpaid electricity meters in Pakistan — how each works, pros and cons, costs, and which option suits your household better.",
@@ -659,7 +659,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "duplicate-electricity-bill-copy-online-pakistan",
-    title: "How to Get a Duplicate Electricity Bill Copy Online in Pakistan (Lost Bill Guide)",
+    title: "Get a Duplicate Electricity Bill Copy Online",
     date: "2026-06-25",
     description:
       "Lost your electricity bill or forgot your reference number? Here is exactly how to get a duplicate copy online for MEPCO, LESCO, FESCO, and all DISCOs.",
@@ -738,7 +738,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "electricity-bill-installment-plan-pakistan",
-    title: "Electricity Bill Installment Plan: How to Pay Your Bill in Installments in Pakistan",
+    title: "Electricity Bill Instalment Plans in Pakistan",
     date: "2026-06-28",
     description:
       "Can't pay your full electricity bill at once? Learn how DISCO installment plans work in Pakistan, who qualifies, and how to apply to avoid disconnection.",

@@ -5,17 +5,19 @@ import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { DISCOS } from "@/lib/data/discos";
 import { DISCO_OFFICES } from "@/lib/content/officesContent";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
-const PAGE_TITLE = "DISCO Offices in Pakistan — LESCO, MEPCO, IESCO, FESCO and all DISCOs";
+const PAGE_TITLE = "DISCO Office Directory — All Companies";
 const PAGE_DESC =
-  "Head offices, operation circles, and regional offices for every Pakistani electricity distribution company (DISCO). Use the per-DISCO directories to find the right office for your area.";
+  "Head offices, operation circles and regional offices for every Pakistani DISCO — find the right one for your area.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESC,
   other: { publisher: "CheckBills.net" },
   alternates: buildAlternates({ englishPath: "/offices", hasUrdu: false }),
-  openGraph: { title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
+  openGraph: {
+      images: ogImages(), title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
 };
 
 export default function OfficesHubPage() {

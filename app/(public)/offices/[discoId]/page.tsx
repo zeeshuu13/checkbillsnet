@@ -8,6 +8,7 @@ import { DISCO_OFFICES, getDiscoOffice } from "@/lib/content/officesContent";
 import { buildAlternates } from "@/lib/seo/hreflang";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
 import { discoOfficesLede, regionForDiscoId } from "@/lib/seo/topicalAuthority";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 type Props = { params: Promise<{ discoId: string }> };
 
@@ -19,14 +20,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { discoId } = await params;
   const disco = getDiscoBySlug(discoId);
   if (!disco) return { title: "Not found" };
-  const title = `${disco.acronym} Offices — Head Office, Circles and Regional Offices`;
+  const title = `${disco.acronym} Offices & Regional Directory`;
   const desc = `${disco.acronym} (${disco.name}) head office, operation circles, and regional offices with addresses and phone numbers.`;
   return {
     title,
     description: desc,
     other: { publisher: "CheckBills.net" },
     alternates: buildAlternates({ englishPath: `/offices/${disco.id}`, hasUrdu: false }),
-    openGraph: { title, description: desc, type: "article" },
+    openGraph: {
+      images: ogImages(), title, description: desc, type: "article" },
   };
 }
 

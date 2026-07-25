@@ -10,9 +10,9 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PATH = "/cross-subsidy-program/who-qualifies";
 const PAGE_TITLE =
-  "Who Qualifies for the Cross Subsidy Program — Protected Consumer Rules | Pakistan";
+  "Who Qualifies for the Cross Subsidy Program";
 const PAGE_DESC =
-  "Complete eligibility rules for Pakistan's Cross Subsidy Program: domestic tariff, 200-unit rolling average, single-CNIC rule, tenant and joint-meter cases, solar net-metering, and common disqualifications explained in plain English.";
+  "Protected-consumer rules in plain English: the 200-unit rolling average, single-CNIC rule, tenant and joint-meter cases, and what disqualifies you.";
 
 const base = getSiteUrl();
 

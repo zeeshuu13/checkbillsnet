@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const base = getSiteUrl();
   const path = `/guides/solar/${guide.slug}`;
   return {
-    title: `${guide.title} | CheckBills.net`,
+    title: `${guide.title}`,
     description: guide.description,
     other: { publisher: "CheckBills.net" },
     alternates: buildAlternates({ englishPath: path, hasUrdu: false }),

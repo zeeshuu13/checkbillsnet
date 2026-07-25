@@ -5,6 +5,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { ENC_COMPANIES, getEncCompanyById, getEncApplyUrl, encNewConnLede } from "@/lib/data/encServices";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const company = getEncCompanyById(disco);
   if (!company) return {};
 
-  const title = `${company.acronym} New Electricity Connection — Online Application Guide | CheckBills.net`;
-  const desc = `Learn how to apply for a new ${company.acronym} electricity meter connection online. Complete step-by-step guide covering required documents, process, fees, and timeline for ${company.regions.slice(0, 3).join(", ")} and surrounding areas.`;
+  const title = `${company.acronym} New Connection Application`;
+  const desc = `Apply for a new ${company.acronym} electricity meter: the documents you need, what the demand notice covers, current fees and a realistic timeline for each stage.`;
 
   return {
     title,
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      images: ogImages(),
       title,
       description: desc,
       url: `${getSiteUrl()}/${disco}-new-connection`,

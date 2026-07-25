@@ -10,9 +10,9 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PATH = "/cross-subsidy-program/how-to-register";
 const PAGE_TITLE =
-  "How to Register on css.pitc.com.pk — Cross Subsidy Program Step-by-Step | Pakistan";
+  "How to Register for the Cross Subsidy Program";
 const PAGE_DESC =
-  "Step-by-step Cross Subsidy Program registration guide: verify reference number, confirm occupant details, get OTP, and finish in under 2 minutes. Includes screenshots, mobile OTP troubleshooting, and what to do if details are wrong.";
+  "Register on css.pitc.com.pk step by step: verify your reference number, confirm occupant details and complete OTP — plus what to do if details are wrong.";
 
 const base = getSiteUrl();
 

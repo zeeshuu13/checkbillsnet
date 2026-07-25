@@ -5,6 +5,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { ENC_COMPANIES, getEncCompanyById, getEncChangeUrl, encChangeLedeUr } from "@/lib/data/encServices";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const company = getEncCompanyById(disco);
   if (!company) return {};
 
-  const title = `${company.acronym} ${company.urduAcronym} تبدیلی درخواست — نام، ٹیرف اور لوڈ آن لائن | CheckBills.net`;
+  const title = `${company.urduAcronym} تبدیلی درخواست — نام، ٹیرف، لوڈ`;
   const desc = `${company.urduAcronym} بجلی میٹر پر نام تبدیل، ٹیرف تبدیل یا لوڈ میں اضافے کے لیے آن لائن درخواست دیں۔ مطلوبہ دستاویزات، اقدامات اور فیس کی مکمل معلومات۔`;
 
   return {
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      images: ogImages(),
       title,
       description: desc,
       url: `${getSiteUrl()}/ur/${disco}-change-application`,

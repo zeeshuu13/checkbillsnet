@@ -5,6 +5,7 @@ import { BillCheckInterlinkBand } from "@/components/interlink/BillCheckInterlin
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { PAYMENT_ARTICLES, getPaymentArticle } from "@/lib/content/paymentContent";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: a.description,
     other: { publisher: "CheckBills.net" },
     alternates: buildAlternates({ englishPath: `/pay/${a.slug}`, hasUrdu: false }),
-    openGraph: { title: a.title, description: a.description, type: "article" },
+    openGraph: {
+      images: ogImages(), title: a.title, description: a.description, type: "article" },
   };
 }
 

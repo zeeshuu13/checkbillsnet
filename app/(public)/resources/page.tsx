@@ -9,7 +9,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PAGE_TITLE = "Electricity Bill Resources — WAPDA, DISCOs & Tools";
 const PAGE_DESC =
-  "Guides to WAPDA and DISCO offices, customer care, Pakistan’s power sector, and our electricity bill calculator. Linked to free duplicate bill check on CheckBills.net.";
+  "Guides to WAPDA and DISCO offices, customer care, Pakistan’s power sector, and the electricity bill calculator.";
 
 const base = getSiteUrl();
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { UrduGasSeoContentPage } from "@/components/gas/UrduGasSeoContentPage";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 const path = "/ur/gas-bill-online";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+      images: ogImages(),
     title,
     description,
     url: `${base}${path}`,

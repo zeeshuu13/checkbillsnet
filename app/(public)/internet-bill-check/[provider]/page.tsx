@@ -4,6 +4,7 @@ import { InternetProviderPage, buildInternetProviderFaqs } from "@/components/in
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { INTERNET_PROVIDERS, getInternetProvider, internetProviderPath } from "@/lib/data/internetProviders";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 const YEAR = new Date().getFullYear();
@@ -21,8 +22,8 @@ export async function generateMetadata({
   const p = getInternetProvider(id);
   if (!p) return {};
 
-  const title = `${p.name} Internet Bill Check Online ${YEAR} — Broadband Bill & Charges`;
-  const description = `Check your ${p.name} broadband bill online — view subscription charges, FED, withholding tax, arrears, and due date. ${p.coverage} coverage. Up to ${p.maxSpeed}.`;
+  const title = `${p.name} Internet Bill Check ${YEAR}`;
+  const description = `Check a ${p.name} broadband bill: subscription charges, FED, withholding tax, arrears and due date. ${p.coverage} coverage, up to ${p.maxSpeed}.`;
   const path = internetProviderPath(id);
 
   return {
@@ -30,6 +31,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `${base}${path}` },
     openGraph: {
+      images: ogImages(),
       title,
       description,
       url: `${base}${path}`,
@@ -38,6 +40,7 @@ export async function generateMetadata({
       locale: "en_PK",
     },
     twitter: {
+      images: twitterImages(),
       card: "summary_large_image",
       title,
       description,
@@ -80,7 +83,7 @@ export default async function InternetProviderDetailPage({
   if (!p) notFound();
 
   const path = internetProviderPath(id);
-  const title = `${p.name} Internet Bill Check Online ${YEAR} — Broadband Bill & Charges`;
+  const title = `${p.name} Internet Bill Check ${YEAR}`;
   const desc = `Check your ${p.name} broadband bill online — view subscription charges, FED, withholding tax, arrears, and due date for free.`;
 
   return (

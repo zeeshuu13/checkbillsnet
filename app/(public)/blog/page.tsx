@@ -11,7 +11,7 @@ import { SITE_WIDE_FAQ_ITEMS } from "@/lib/content/siteWideFaq";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const PAGE_TITLE = "Electricity Bill Guides & Articles — Pakistan";
+const PAGE_TITLE = "Electricity Bill Guides & Articles";
 const PAGE_DESC =
   "Expert guides on Pakistani electricity bills: how to check online, reduce your bill, understand FPA, peak hours, payment methods, and more.";
 

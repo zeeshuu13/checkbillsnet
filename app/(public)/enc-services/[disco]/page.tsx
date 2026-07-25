@@ -6,6 +6,7 @@ import { ENC_COMPANIES, getEncCompanyById, encHubLede } from "@/lib/data/encServ
 import { DISCOS } from "@/lib/data/discos";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      images: ogImages(),
       title,
       description: desc,
       url: `${getSiteUrl()}/enc-services/${disco}`,

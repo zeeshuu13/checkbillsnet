@@ -8,7 +8,7 @@ import { SOLAR_GUIDES } from "@/lib/content/solarGuides";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const PAGE_TITLE = "Solar Electricity Guides — Tariffs, Net Metering & Savings | Pakistan";
+const PAGE_TITLE = "Solar Guides — Tariffs & Net Metering";
 const PAGE_DESC =
   "Educational guides on solar tariffs, commercial and industrial electricity categories, net metering policy, solar plates (panels), inverters, bill savings, and safety—aligned with how Pakistani DISCO bills work.";
 

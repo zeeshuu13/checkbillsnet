@@ -4,6 +4,7 @@ import { WaterProviderPage, buildWaterProviderFaqs } from "@/components/water/Wa
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { WATER_PROVIDERS, getWaterProvider, waterProviderPath } from "@/lib/data/waterProviders";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 const YEAR = new Date().getFullYear();
@@ -21,8 +22,8 @@ export async function generateMetadata({
   const p = getWaterProvider(id);
   if (!p) return {};
 
-  const title = `${p.name} Water Bill Check Online ${YEAR} — Bill by Account Number`;
-  const description = `Check your ${p.name} water bill online — enter your account number to view the current bill, due date, sewerage charges, and payment history. Serving ${p.region}.`;
+  const title = `${p.name} Water Bill Check ${YEAR}`;
+  const description = `Check a ${p.name} water bill by account number: current amount, due date and sewerage charges. Serves ${p.region}.`;
   const path = waterProviderPath(id);
 
   return {
@@ -30,6 +31,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `${base}${path}` },
     openGraph: {
+      images: ogImages(),
       title,
       description,
       url: `${base}${path}`,
@@ -38,6 +40,7 @@ export async function generateMetadata({
       locale: "en_PK",
     },
     twitter: {
+      images: twitterImages(),
       card: "summary_large_image",
       title,
       description,
@@ -80,7 +83,7 @@ export default async function WaterProviderDetailPage({
   if (!p) notFound();
 
   const path = waterProviderPath(id);
-  const title = `${p.name} Water Bill Check Online ${YEAR} — Bill by Account Number`;
+  const title = `${p.name} Water Bill Check ${YEAR}`;
   const desc = `Check your ${p.name} water bill online — enter your account number to view the current bill, due date, sewerage charges, and payment history.`;
 
   return (

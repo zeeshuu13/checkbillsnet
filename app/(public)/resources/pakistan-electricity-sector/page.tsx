@@ -7,7 +7,7 @@ import { SITE_WIDE_FAQ_ITEMS } from "@/lib/content/siteWideFaq";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const PAGE_TITLE = "Pakistan Electricity Sector — WAPDA, DISCOs, NEPRA & PITC";
+const PAGE_TITLE = "Pakistan's Electricity Sector Explained";
 const PAGE_DESC =
   "Plain-language overview of generation, transmission, distribution, NEPRA tariffs, and the PITC bill portal—linked to CheckBills.net duplicate bill lookup.";
 

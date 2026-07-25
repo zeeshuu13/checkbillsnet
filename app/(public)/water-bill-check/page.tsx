@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { WaterBillHubPage, WATER_FAQ_EXPORT } from "@/components/water/WaterBillHubPage";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 const PATH = "/water-bill-check";
 const YEAR = new Date().getFullYear();
-const PAGE_TITLE = `Water Bill Check Online Pakistan ${YEAR} — WASA & KWSB Bill by Account Number`;
+const PAGE_TITLE = `Water Bill Check Pakistan ${YEAR} — WASA & KWSB`;
 const PAGE_DESC =
   "Check your WASA or KWSB water bill online — select your city (Lahore, Faisalabad, Rawalpindi, Multan, Gujranwala, Karachi) to view the current bill, due date, and payment history for free.";
 
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
   keywords: PAGE_KEYWORDS,
   alternates: { canonical: `${base}${PATH}` },
   openGraph: {
+      images: ogImages(),
     title: PAGE_TITLE,
     description: PAGE_DESC,
     url: `${base}${PATH}`,
@@ -47,6 +49,7 @@ export const metadata: Metadata = {
     locale: "en_PK",
   },
   twitter: {
+      images: twitterImages(),
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESC,

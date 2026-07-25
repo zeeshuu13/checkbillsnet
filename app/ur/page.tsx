@@ -6,6 +6,7 @@ import { HowToCheckBillJsonLd } from "@/components/seo/HowToCheckBillJsonLd";
 import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { WebPageJsonLd } from "@/components/seo/WebPageJsonLd";
 import { WebSiteJsonLd } from "@/components/seo/WebSiteJsonLd";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 export const metadata: Metadata = {
   title: UR.homeTitle,
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+      images: ogImages(),
     title: UR.homeTitle,
     description: UR.homeDesc,
     url: "https://checkbills.net/ur",
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+      images: twitterImages(),
     card: "summary_large_image",
     title: UR.homeTitle,
     description: UR.homeDesc,

@@ -8,6 +8,22 @@ const defaultImage = (base: string) => ({
   alt: "CheckBills.net — Pakistan electricity bills",
 });
 
+/**
+ * Share-card images for pages that build their own `openGraph`/`twitter` objects.
+ *
+ * Next.js *replaces* rather than merges `openGraph` when a child route defines it, so a page
+ * that sets `openGraph: { title, description }` silently drops the root layout's image and
+ * ships a share card with no picture. Spreading these constants keeps that from happening
+ * without forcing every page through `publicIndexOgTwitter()`.
+ */
+export function ogImages() {
+  return [defaultImage(getSiteUrl())];
+}
+
+export function twitterImages() {
+  return [`${getSiteUrl()}/checkbills-net-logo.png`];
+}
+
 /** Consistent Open Graph + Twitter + index robots for public marketing pages. */
 export function publicIndexOgTwitter(
   path: string,

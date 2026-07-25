@@ -2,17 +2,19 @@
 import Link from "next/link";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 const PAGE_TITLE = "Editorial Standards and Corrections Policy";
 const PAGE_DESC =
-  "How CheckBills.net sources, verifies, and updates Pakistan electricity bill guides, tariff tables, and DISCO helpline numbers. Corrections policy and contact route included.";
+  "How CheckBills.net sources, verifies and updates its tariff tables and helpline data, plus the corrections policy.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESC,
   other: { publisher: "CheckBills.net" },
   alternates: buildAlternates({ englishPath: "/about/editorial-standards", hasUrdu: false }),
-  openGraph: { title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
+  openGraph: {
+      images: ogImages(), title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
 };
 
 export default function EditorialStandardsPage() {

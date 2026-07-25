@@ -5,6 +5,7 @@ import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { TARIFF_ARTICLES } from "@/lib/content/tariffContent";
 import { TARIFF_FAQ } from "@/lib/content/tariffFaq";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 const PAGE_TITLE = "Pakistan Electricity Tariff & Slab Guide";
 const PAGE_DESC =
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   description: PAGE_DESC,
   other: { publisher: "CheckBills.net" },
   alternates: buildAlternates({ englishPath: "/tariff", hasUrdu: false }),
-  openGraph: { title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
+  openGraph: {
+      images: ogImages(), title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
 };
 
 export default function TariffHubPage() {

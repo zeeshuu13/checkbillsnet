@@ -10,9 +10,9 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PATH = "/cross-subsidy-program/benefits-and-savings";
 const PAGE_TITLE =
-  "Cross Subsidy Program Benefits & Savings — How Much Will You Save? | Pakistan";
+  "Cross Subsidy Program Benefits & Savings";
 const PAGE_DESC =
-  "Plain-English breakdown of Cross Subsidy Program benefits: protected vs unprotected slab pricing, monthly bill savings examples, lower fixed charges, FPA pass-through, and how to keep your subsidy month after month.";
+  "What the protected tariff is actually worth: slab pricing compared, worked monthly savings examples, and how to keep the subsidy month to month.";
 
 const base = getSiteUrl();
 

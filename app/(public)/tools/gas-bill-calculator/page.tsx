@@ -3,10 +3,11 @@ import Link from "next/link";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { GasBillCalculator } from "@/components/tools/GasBillCalculator";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 const PATH = "/tools/gas-bill-calculator";
-const PAGE_TITLE = `SNGPL Gas Bill Calculator ${new Date().getFullYear()} — Free HCF to PKR Estimate`;
+const PAGE_TITLE = `SNGPL Gas Bill Calculator ${new Date().getFullYear()}`;
 const PAGE_DESC =
   "Free SNGPL gas bill calculator — enter monthly HCF units for an instant PKR estimate with slab rates and GST.";
 
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
   keywords: PAGE_KEYWORDS,
   alternates: { canonical: `${base}${PATH}` },
   openGraph: {
+      images: ogImages(),
     title: PAGE_TITLE,
     description: PAGE_DESC,
     url: `${base}${PATH}`,
@@ -47,6 +49,7 @@ export const metadata: Metadata = {
     locale: "en_PK",
   },
   twitter: {
+      images: twitterImages(),
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESC,

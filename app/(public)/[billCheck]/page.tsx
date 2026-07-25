@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pageUrl = `${base}/${pageSlug}`;
 
   const title = `${month.name}${year ? " " + Y : ""} Electricity Bill Check Online — Pakistan`;
-  const description = `Check your ${month.name}${year ? " " + Y : ""} electricity bill online for MEPCO, LESCO, FESCO, IESCO, PESCO, GEPCO, HESCO, SEPCO, QESCO, TESCO, HAZECO. View, download or print your official duplicate bill instantly.`;
+  const description = `Open your ${month.name}${year ? " " + Y : ""} electricity bill for any Pakistani DISCO — view, download or print the official duplicate from your reference number.`;
 
   return {
     title,
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: `${month.name}${year ? " " + Y : ""} Bill Check | CheckBills.net`,
+      title: `${month.name}${year ? " " + Y : ""} Bill Check`,
       description,
       url: pageUrl,
       siteName: "CheckBills.net",

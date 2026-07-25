@@ -40,8 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = id ? getDiscoBySlug(id) : null;
   return {
     title: d
-      ? `${d.acronym} بل نتیجہ | CheckBills.net`
-      : "بل نتیجہ | CheckBills.net",
+      ? `${d.acronym} بل نتیجہ`
+      : "بل نتیجہ",
     robots: { index: false, follow: true },
   };
 }

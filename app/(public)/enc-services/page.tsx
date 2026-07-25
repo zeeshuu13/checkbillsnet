@@ -1,8 +1,10 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages } from "@/lib/seo/ogTwitter";
+import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 
-const TITLE = "ENC Portal 2026 — Track Application & New Connection Online";
+const TITLE = "ENC Portal — Apply & Track Online";
 const DESC =
   "Free ENC portal access — track your application by CNIC or Tracking ID, apply for a new connection, or pay your demand notice online.";
 
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: `${getSiteUrl()}/enc-services` },
   openGraph: {
+      images: ogImages(),
     title: TITLE,
     description: DESC,
     url: `${getSiteUrl()}/enc-services`,
@@ -68,6 +71,15 @@ const SERVICES = [
 export default function EncServicesPage() {
   return (
     <div className="enc-services-page">
+      <PageSeoBlocks
+        path="/enc-services"
+        name={TITLE}
+        description={DESC}
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "ENC services", path: "/enc-services" },
+        ]}
+      />
       {/* Hero */}
       <section className="enc-hero">
         <div className="enc-hero__inner">

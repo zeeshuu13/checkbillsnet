@@ -10,6 +10,7 @@ import { discoHowToReadLede } from "@/lib/seo/topicalAuthority";
 import { buildAlternates } from "@/lib/seo/hreflang";
 import { DISCO_HOW_TO_READ_INFOGRAPHIC } from "@/lib/content/howToReadInfographics";
 import { DiscoHowToJsonLd } from "@/components/seo/DiscoHowToJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 type Props = { params: Promise<{ billCheck: string }> };
 
@@ -25,13 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!disco) return { title: "Not found" };
 
   const title = `How to Read Your ${disco.acronym} Bill — Every Line Explained`;
-  const desc = `Plain-English walk-through of every field on a ${disco.acronym} (${disco.name}) electricity bill: reference number, units, tariff slab, FPA, taxes, due date and after-due-date amount.`;
+  const desc = `Every field on a ${disco.acronym} electricity bill in plain English: reference number, units, tariff slab, FPA, taxes and due date.`;
   return {
     title,
     description: desc,
     other: { publisher: "CheckBills.net" },
     alternates: buildAlternates({ englishPath: `/${billCheck}/how-to-read`, hasUrdu: false }),
-    openGraph: { title, description: desc, type: "article" },
+    openGraph: {
+      images: ogImages(), title, description: desc, type: "article" },
   };
 }
 

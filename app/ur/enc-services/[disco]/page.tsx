@@ -5,6 +5,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { ENC_COMPANIES, getEncCompanyById, encHubLedeUr } from "@/lib/data/encServices";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const company = getEncCompanyById(disco);
   if (!company) return {};
 
-  const title = `${company.acronym} ${company.urduAcronym} ENC سروسز — نئے کنکشن، ٹریکنگ اور ڈیمانڈ نوٹس | CheckBills.net`;
+  const title = `${company.urduAcronym} ENC سروسز — نیا کنکشن اور ٹریکنگ`;
   const desc = `${company.acronym} (${company.urduAcronym}) کے لیے ENC سروسز: نئے بجلی کنکشن کی درخواست آن لائن دیں، اپنی درخواست ٹریک کریں، ڈیمانڈ نوٹس پرنٹ کریں۔ ${company.regions.slice(0, 2).join("، ")} اور گرد و نواح کے علاقوں کے صارفین کے لیے۔`;
 
   return {
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      images: ogImages(),
       title,
       description: desc,
       url: `${getSiteUrl()}/ur/enc-services/${disco}`,

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { ENC_COMPANIES } from "@/lib/data/encServices";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
-const TITLE = "ENC سروسز — نئے بجلی کنکشن کے لیے درخواست، ٹریکنگ اور ڈیمانڈ نوٹس";
+const TITLE = "ENC سروسز — درخواست اور ٹریکنگ";
 const DESC =
   "نئے بجلی کنکشن کی درخواست آن لائن دیں، اپنی درخواست ٹریک کریں، یا ڈیمانڈ نوٹس ادا کریں — تمام پاکستانی ڈسکوز۔";
 
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+      images: ogImages(),
     title: TITLE,
     description: DESC,
     url: `${getSiteUrl()}/ur/enc-services`,

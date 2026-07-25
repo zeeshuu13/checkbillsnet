@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { buildAlternates } from "@/lib/seo/hreflang";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 const PAGE_TITLE = "Editorial Team";
 const PAGE_DESC =
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
   description: PAGE_DESC,
   other: { publisher: "CheckBills.net" },
   alternates: buildAlternates({ englishPath: "/about/editorial-team", hasUrdu: false }),
-  openGraph: { title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
+  openGraph: {
+      images: ogImages(), title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
 };
 
 const TEAM = [

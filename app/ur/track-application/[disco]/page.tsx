@@ -5,6 +5,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { ENC_COMPANIES, getEncCompanyById, encTrackLedeUr } from "@/lib/data/encServices";
 import TrackApplicationClient from "@/components/enc/TrackApplicationClient";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const company = getEncCompanyById(disco);
   if (!company) return {};
 
-  const title = `${company.urduAcronym} درخواست ٹریکنگ — نئی بجلی کنکشن اور تبدیلی درخواست کا حال | CheckBills.net`;
+  const title = `${company.urduAcronym} درخواست ٹریکنگ`;
   const desc = `اپنی ${company.urduAcronym} نئی بجلی کنکشن یا تبدیلی درخواست کا اسٹیٹس آن لائن چیک کریں۔ ٹریکنگ آئی ڈی یا شناختی کارڈ نمبر سے درخواست کا حال معلوم کریں۔`;
 
   return {
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      images: ogImages(),
       title,
       description: desc,
       url: `${getSiteUrl()}/ur/${disco}-track-application`,

@@ -11,12 +11,13 @@ import { HOME_FAQ_ITEMS } from "@/lib/content/homeFaq";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { DISCOS } from "@/lib/data/discos";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 
-const HOME_TITLE = "Electricity Bill Check Online Pakistan — MEPCO, LESCO & Every DISCO";
+const HOME_TITLE = "Electricity Bill Check Online Pakistan";
 const HOME_DESC =
-  "Enter the reference number from your bill and the official duplicate opens — MEPCO, LESCO, FESCO, IESCO, PESCO and every Pakistani DISCO. Read it, print it, save the PDF. No account, no fee.";
+  "Enter the reference number from your bill and the official duplicate opens — every Pakistani DISCO. Read it, print it, save the PDF. No account, no fee.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
   other: { publisher: "CheckBills.net" },
   alternates: { canonical: base },
   openGraph: {
+      images: ogImages(),
     title: "Electricity Bill Check Online Pakistan — Every DISCO",
     description:
       "One reference number opens the official duplicate bill for any Pakistani distribution company. Free, no registration, nothing to install.",
@@ -32,6 +34,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+      images: twitterImages(),
     card: "summary_large_image",
     title: "Electricity Bill Check Online Pakistan",
     description: "Reference number in, official duplicate bill out — MEPCO, LESCO and every other DISCO.",

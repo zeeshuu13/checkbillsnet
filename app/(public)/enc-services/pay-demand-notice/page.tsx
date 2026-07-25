@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { EncPostFormClient } from "@/components/enc/EncPostFormClient";
+import { ogImages } from "@/lib/seo/ogTwitter";
+import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 
-const TITLE = "Pay Demand Notice Online (LESCO) | LESCO Demand Notice Fee & Tracking";
+const TITLE = "Pay an Electricity Demand Notice Online";
 const DESC =
   "Pay your LESCO electricity new connection Demand Notice (DN) online using your Tracking ID or CNIC. Check LESCO demand notice fee, LESCO demand notice tracking and payment status via the official ENC portal."
 
@@ -11,13 +13,24 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: `${getSiteUrl()}/enc-services/pay-demand-notice` },
-  openGraph: { title: TITLE, description: DESC, url: `${getSiteUrl()}/enc-services/pay-demand-notice`, locale: "en_PK", type: "website" },
+  openGraph: {
+      images: ogImages(), title: TITLE, description: DESC, url: `${getSiteUrl()}/enc-services/pay-demand-notice`, locale: "en_PK", type: "website" },
   robots: { index: true, follow: true },
 };
 
 export default function PayDemandNoticePage() {
   return (
     <>
+      <PageSeoBlocks
+        path="/enc-services/pay-demand-notice"
+        name={TITLE}
+        description={DESC}
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "ENC services", path: "/enc-services" },
+          { name: "Pay demand notice", path: "/enc-services/pay-demand-notice" },
+        ]}
+      />
       <div style={{ padding: ".75rem 1.5rem", background: "var(--bg-alt)", borderBottom: "1px solid var(--border-2)", fontSize: ".82rem", color: "var(--text-3)" }}>
         <Link href="/enc-services" style={{ color: "var(--accent)" }}>← ENC Services</Link>
       </div>

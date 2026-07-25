@@ -3,10 +3,11 @@ import Link from "next/link";
 import { BillCheckInterlinkBand } from "@/components/interlink/BillCheckInterlinkBand";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const PATH = "/k-electric-subsidy";
 const PAGE_TITLE =
-  "K-Electric Subsidy & Lifeline Tariff — Karachi Electricity Guide";
+  "K-Electric Subsidy & Lifeline Tariff";
 const PAGE_DESC =
   "Complete guide to K-Electric (KE) subsidy and lifeline tariff in Karachi. Learn who qualifies, current tariff slabs, how to check your KE bill online at ke.com.pk, and how to file a K-Electric complaint.";
 
@@ -154,6 +155,7 @@ export const metadata: Metadata = {
   other: { publisher: "CheckBills.net" },
   alternates: { canonical: `${base}${PATH}` },
   openGraph: {
+      images: ogImages(),
     title: PAGE_TITLE,
     description: PAGE_DESC,
     url: `${base}${PATH}`,
@@ -161,6 +163,7 @@ export const metadata: Metadata = {
     type: "article",
   },
   twitter: {
+      images: twitterImages(),
     card: "summary_large_image",
     title: "K-Electric Subsidy & Lifeline Tariff — Karachi Guide",
     description:

@@ -10,9 +10,9 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PATH = "/cross-subsidy-program/check-eligibility";
 const PAGE_TITLE =
-  "Check Eligibility — Cross Subsidy Program (css.pitc.com.pk) | Pakistan";
+  "Check Your Cross Subsidy Eligibility";
 const PAGE_DESC =
-  "Enter your 14-digit electricity reference number to check your Cross Subsidy Program eligibility on the official PITC portal. Learn what the eligibility check verifies, which reference numbers are accepted, and how to fix common errors.";
+  "What the CSS eligibility check actually verifies, which reference numbers it accepts, and how to fix the errors it commonly returns.";
 
 const base = getSiteUrl();
 

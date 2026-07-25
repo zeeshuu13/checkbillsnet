@@ -10,9 +10,9 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PATH = "/cross-subsidy-program";
 const PAGE_TITLE =
-  "Cross Subsidy Program (CSS) by PITC — Check Eligibility & Register | Pakistan";
+  "Cross Subsidy Program (CSS) — Eligibility & Registration";
 const PAGE_DESC =
-  "Free guide and reference-number lookup for the Government of Pakistan Cross Subsidy Program on css.pitc.com.pk. Check your eligibility, learn the protected-tariff rules, and register your domestic electricity meter to lower your monthly bill.";
+  "Check whether your domestic meter qualifies for Pakistan's protected tariff under the PITC Cross Subsidy Program, and how to register.";
 
 const base = getSiteUrl();
 

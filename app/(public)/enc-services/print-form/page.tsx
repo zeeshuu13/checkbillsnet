@@ -2,22 +2,35 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { EncPostFormClient } from "@/components/enc/EncPostFormClient";
+import { ogImages } from "@/lib/seo/ogTwitter";
+import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 
-const TITLE = "Print Electricity Connection Application Form | New Connection & Change | ENC";
+const TITLE = "Print Your Connection Application Form";
 const DESC =
-  "Print your new electricity connection or change application form using your Company and Tracking ID. Available for LESCO, MEPCO, IESCO, FESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO and TESCO via the official ENC portal. Also print demand notice after form submission."
+  "Print a new-connection or change application form with your company and Tracking ID, for any DISCO on the official ENC portal."
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: `${getSiteUrl()}/enc-services/print-form` },
-  openGraph: { title: TITLE, description: DESC, url: `${getSiteUrl()}/enc-services/print-form`, locale: "en_PK", type: "website" },
+  openGraph: {
+      images: ogImages(), title: TITLE, description: DESC, url: `${getSiteUrl()}/enc-services/print-form`, locale: "en_PK", type: "website" },
   robots: { index: true, follow: true },
 };
 
 export default function PrintFormPage() {
   return (
     <>
+      <PageSeoBlocks
+        path="/enc-services/print-form"
+        name={TITLE}
+        description={DESC}
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "ENC services", path: "/enc-services" },
+          { name: "Print application form", path: "/enc-services/print-form" },
+        ]}
+      />
       <div style={{ padding: ".75rem 1.5rem", background: "var(--bg-alt)", borderBottom: "1px solid var(--border-2)", fontSize: ".82rem", color: "var(--text-3)" }}>
         <Link href="/enc-services" style={{ color: "var(--accent)" }}>← ENC Services</Link>
       </div>

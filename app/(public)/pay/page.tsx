@@ -5,6 +5,7 @@ import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { PAYMENT_ARTICLES } from "@/lib/content/paymentContent";
 import { PAY_FAQ } from "@/lib/content/payFaq";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 const PAGE_TITLE = "How to Pay Your Pakistan Electricity Bill — All Channels";
 const PAGE_DESC =
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   description: PAGE_DESC,
   other: { publisher: "CheckBills.net" },
   alternates: buildAlternates({ englishPath: "/pay", hasUrdu: false }),
-  openGraph: { title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
+  openGraph: {
+      images: ogImages(), title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
 };
 
 export default function PayHubPage() {

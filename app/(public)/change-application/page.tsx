@@ -2,8 +2,10 @@
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { ENC_COMPANIES } from "@/lib/data/encServices";
+import { ogImages } from "@/lib/seo/ogTwitter";
+import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 
-const TITLE = "Change Electricity Connection Name, Tariff or Load Online";
+const TITLE = "Change Connection Name, Tariff or Load";
 const DESC =
   "Apply for change of name, tariff category, or load online for your electricity connection — all Pakistan DISCOs.";
 
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: `${getSiteUrl()}/change-application` },
   openGraph: {
+      images: ogImages(),
     title: TITLE,
     description: DESC,
     url: `${getSiteUrl()}/change-application`,
@@ -24,6 +27,15 @@ export const metadata: Metadata = {
 export default function ChangeApplicationPage() {
   return (
     <>
+      <PageSeoBlocks
+        path="/change-application"
+        name={TITLE}
+        description={DESC}
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "Change application", path: "/change-application" },
+        ]}
+      />
       <div style={{ padding: ".75rem 1.5rem", background: "var(--bg-alt)", borderBottom: "1px solid var(--border-2)", fontSize: ".82rem", color: "var(--text-3)" }}>
         <Link href="/" style={{ color: "var(--accent)" }}>Home</Link>
         <span style={{ margin: "0 .4rem" }}>›</span>

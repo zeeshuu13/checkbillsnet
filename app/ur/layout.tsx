@@ -14,7 +14,10 @@ const urdu = Noto_Nastaliq_Urdu({
 export const metadata: Metadata = {
   title: {
     default: "بجلی کا بل آن لائن چیک کریں | CheckBills.net",
-    template: "%s | CheckBills.net اردو",
+    /* Brand only — the old "CheckBills.net اردو" suffix spent 22 characters of the SERP
+       title budget on every Urdu page, and the page language is already signalled by
+       hreflang plus the Urdu title text itself. */
+    template: "%s | CheckBills.net",
   },
   description:
     "پاکستان میں MEPCO، LESCO، FESCO اور تمام ڈسکوز کے بجلی کے بل آن لائن چیک کریں۔ مفت، تیز، لاگ ان کی ضرورت نہیں۔",

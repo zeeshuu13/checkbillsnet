@@ -3,8 +3,10 @@ import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import TrackApplicationClient from "@/components/enc/TrackApplicationClient";
 import { ENC_COMPANIES } from "@/lib/data/encServices";
+import { ogImages } from "@/lib/seo/ogTwitter";
+import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 
-const TITLE = "Track Electricity Connection Application Status — All DISCOs";
+const TITLE = "Track Your Connection Application";
 const DESC =
   "Track your electricity connection or change application status online by Tracking ID or CNIC — all Pakistan DISCOs.";
 
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: `${getSiteUrl()}/track-application` },
   openGraph: {
+      images: ogImages(),
     title: TITLE,
     description: DESC,
     url: `${getSiteUrl()}/track-application`,
@@ -25,6 +28,15 @@ export const metadata: Metadata = {
 export default function TrackApplicationPage() {
   return (
     <>
+      <PageSeoBlocks
+        path="/track-application"
+        name={TITLE}
+        description={DESC}
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "Track application", path: "/track-application" },
+        ]}
+      />
       <div style={{ padding: ".75rem 1.5rem", background: "var(--bg-alt)", borderBottom: "1px solid var(--border-2)", fontSize: ".82rem", color: "var(--text-3)" }}>
         <Link href="/" style={{ color: "var(--accent)" }}>Home</Link>
         <span style={{ margin: "0 .4rem" }}>›</span>

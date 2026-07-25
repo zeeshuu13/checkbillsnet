@@ -9,7 +9,7 @@ import { SITE_WIDE_FAQ_ITEMS } from "@/lib/content/siteWideFaq";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const PAGE_TITLE = "Electricity Bill Calculator 2026 — Free Units to PKR Estimate";
+const PAGE_TITLE = "Electricity Bill Calculator 2026";
 const PAGE_DESC =
   "Free electricity bill calculator for Pakistan — enter kWh units for an instant PKR estimate with GST. Illustrative only; compare with your official bill.";
 

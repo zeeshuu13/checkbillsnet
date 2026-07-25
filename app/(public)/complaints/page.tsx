@@ -6,6 +6,7 @@ import { DISCOS } from "@/lib/data/discos";
 import { DISCO_COMPLAINTS, NEPRA_PORTAL, PMDU_PORTAL, WAPDA_PORTAL } from "@/lib/content/complaintsContent";
 import { COMPLAINTS_FAQ } from "@/lib/content/complaintsFaq";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 const COMPLAINT_HOWTO = {
   "@context": "https://schema.org",
@@ -43,7 +44,7 @@ const COMPLAINT_HOWTO = {
   ],
 };
 
-const PAGE_TITLE = "Electricity Complaint Helpline 2026 — DISCO, WAPDA & NEPRA";
+const PAGE_TITLE = "Electricity Complaint Helplines 2026";
 const PAGE_DESC =
   "File your electricity complaint the right way: DISCO helplines, WhatsApp, Citizen Portal, WAPDA and NEPRA escalation steps, one page.";
 
@@ -52,7 +53,8 @@ export const metadata: Metadata = {
   description: PAGE_DESC,
   other: { publisher: "CheckBills.net" },
   alternates: buildAlternates({ englishPath: "/complaints", hasUrdu: false }),
-  openGraph: { title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
+  openGraph: {
+      images: ogImages(), title: PAGE_TITLE, description: PAGE_DESC, type: "website" },
 };
 
 export default function ComplaintsHubPage() {

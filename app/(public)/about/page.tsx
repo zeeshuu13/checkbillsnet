@@ -7,9 +7,9 @@ import { SITE_WIDE_FAQ_ITEMS } from "@/lib/content/siteWideFaq";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const PAGE_TITLE = "About CheckBills.net — Pakistan Electricity Bill Checker";
+const PAGE_TITLE = "About CheckBills.net";
 const PAGE_DESC =
-  "Learn how CheckBills.net helps Pakistanis view official duplicate electricity bills via PITC, which DISCOs we cover, and how we combine free tools with independent consumer education.";
+  "Who runs CheckBills.net, which DISCOs it covers, and how it pairs free bill tools with independent consumer guidance.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

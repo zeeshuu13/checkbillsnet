@@ -17,7 +17,7 @@ export type TariffArticle = {
 export const TARIFF_ARTICLES: TariffArticle[] = [
   {
     slug: "protected-unprotected-consumer",
-    title: "Protected vs Unprotected Consumer — Pakistan Electricity Bill",
+    title: "Protected vs Unprotected Consumers",
     description:
       "Are you a protected or unprotected electricity consumer in Pakistan? See who qualifies, how your status is set, and how it changes what you pay.",
     subIntent: "Understand the protected/unprotected status printed on my bill.",
@@ -60,7 +60,7 @@ export const TARIFF_ARTICLES: TariffArticle[] = [
   },
   {
     slug: "slab-benefit-explained",
-    title: "Electricity Slab Benefit and Slab Jump — How Pakistan Tariff Slabs Work",
+    title: "Slab Benefit & Slab Jump Explained",
     description:
       "How Pakistan's residential slab tariff actually calculates your bill, what slab benefit means, and why a single extra unit can move you into a higher slab and raise every unit above you.",
     subIntent: "Understand how slab rates change my bill and how to avoid slab jumps.",
@@ -103,7 +103,7 @@ export const TARIFF_ARTICLES: TariffArticle[] = [
   },
   {
     slug: "fpa-fuel-price-adjustment",
-    title: "Fuel Price Adjustment (FPA) on Pakistan Electricity Bills",
+    title: "Fuel Price Adjustment (FPA) Explained",
     description:
       "What FPA is on a Pakistani electricity bill, how NEPRA approves it each month, why it can flip between positive and negative, and how it changes the amount you pay.",
     subIntent: "Understand the FPA line on my bill and why it fluctuates month to month.",

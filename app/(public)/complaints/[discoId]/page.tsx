@@ -14,6 +14,7 @@ import {
 import { buildAlternates } from "@/lib/seo/hreflang";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
 import { discoComplaintsLede, regionForDiscoId } from "@/lib/seo/topicalAuthority";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 type Props = { params: Promise<{ discoId: string }> };
 
@@ -25,14 +26,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { discoId } = await params;
   const disco = getDiscoBySlug(discoId);
   if (!disco) return { title: "Not found" };
-  const title = `${disco.acronym} Complaint Helpline, Email and Online Portal`;
+  const title = `${disco.acronym} Complaint Helpline & Portal`;
   const desc = `Official ${disco.acronym} (${disco.name}) complaint helpline, WhatsApp, email, and web portal — plus PMDU and NEPRA escalation routes.`;
   return {
     title,
     description: desc,
     other: { publisher: "CheckBills.net" },
     alternates: buildAlternates({ englishPath: `/complaints/${disco.id}`, hasUrdu: false }),
-    openGraph: { title, description: desc, type: "article" },
+    openGraph: {
+      images: ogImages(), title, description: desc, type: "article" },
   };
 }
 

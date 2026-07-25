@@ -66,7 +66,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "residential-solar-tariffs-explained",
-    title: "Residential Solar & Electricity Tariffs — How They Fit Together",
+    title: "Residential Solar & Tariffs Together",
     description:
       "How domestic tariff categories, slab rates, and fixed charges relate to rooftop solar savings and net-metering credits in Pakistan.",
     datePublished: "2026-03-01",
@@ -88,7 +88,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "commercial-electricity-tariffs-pakistan",
-    title: "Commercial Electricity Tariffs in Pakistan — Context for Solar",
+    title: "Commercial Tariffs & Solar Context",
     description:
       "Plain-language notes on commercial (A-2) and similar categories: demand charges, time-of-use, and why commercial solar ROI differs from residential.",
     datePublished: "2026-03-01",
@@ -110,7 +110,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "industrial-tou-solar-alignment",
-    title: "Industrial Tariffs, TOU & Solar Production Alignment",
+    title: "Industrial TOU & Solar Alignment",
     description:
       "How industrial time-of-use windows and peak demand charges interact with solar generation curves in Pakistan.",
     datePublished: "2026-03-01",
@@ -242,7 +242,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "grid-tie-solar-vs-hybrid-battery",
-    title: "Grid-Tie Solar vs Hybrid (Battery) Systems in Pakistan",
+    title: "Grid-Tie vs Hybrid Battery Solar",
     description:
       "Compare grid-tied solar with hybrid systems that include batteries: backup during outages, cost, and maintenance.",
     datePublished: "2026-03-01",
@@ -264,7 +264,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "electricity-bill-savings-rooftop-solar",
-    title: "Electricity Bill Savings with Rooftop Solar — Realistic Expectations",
+    title: "Rooftop Solar Savings: Realistic Numbers",
     description:
       "How to estimate savings from solar: self-consumption, import reduction, and net-metering credits—without confusing marketing promises.",
     datePublished: "2026-03-01",
@@ -368,7 +368,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "feed-in-tariff-vs-net-metering-pakistan",
-    title: "Feed-in Tariff vs Net Metering in Pakistan — Concepts",
+    title: "Feed-in Tariff vs Net Metering",
     description:
       "Clarify the difference between selling all energy at a feed-in rate versus netting imports and exports under net-metering rules, and which one typically applies to a household rooftop system.",
     datePublished: "2026-03-01",
@@ -456,7 +456,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "commercial-rooftop-solar-pakistan",
-    title: "Commercial Rooftop Solar in Pakistan — Planning Notes",
+    title: "Commercial Rooftop Solar Planning",
     description:
       "Higher-level planning for shops, offices, and warehouses: structural checks, load profiles, coordination with DISCO demand charges, O&M, and insurance considerations.",
     datePublished: "2026-03-01",

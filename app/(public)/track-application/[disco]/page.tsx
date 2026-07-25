@@ -6,6 +6,7 @@ import { ENC_COMPANIES, getEncCompanyById, encTrackLede } from "@/lib/data/encSe
 import TrackApplicationClient from "@/components/enc/TrackApplicationClient";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -20,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const company = getEncCompanyById(disco);
   if (!company) return {};
 
-  const title = `${company.acronym} Application Tracking — Check New Connection & Change Application Status | CheckBills.net`;
-  const desc = `Track your ${company.acronym} new electricity connection or change application status online using your Tracking ID or CNIC. Get real-time updates on survey, demand notice, payment and installation stages for ${company.regions.slice(0, 3).join(", ")} customers.`;
+  const title = `Track Your ${company.acronym} Application Status`;
+  const desc = `Check where a ${company.acronym} new-connection or change application has reached using your Tracking ID or CNIC, and what each stage — survey, demand notice, payment, installation — means.`;
 
   return {
     title,
@@ -34,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      images: ogImages(),
       title,
       description: desc,
       url: `${getSiteUrl()}/${disco}-track-application`,
@@ -141,9 +143,10 @@ export default async function TrackDiscoPage({ params }: Props) {
       <div style={{ background: "linear-gradient(135deg, var(--accent-wash) 0%, rgba(37,99,235,.06) 100%)", borderBottom: "1px solid var(--border)" }}>
         <div style={{ maxWidth: 820, margin: "0 auto", padding: "1.75rem 1.5rem" }}>
           <span className="eyebrow">Application Tracking Guide — {company.acronym}</span>
-          <h1 className="section-title" style={{ marginBottom: ".6rem" }}>
+          {/* h2, not h1 — TrackApplicationClient above already owns this page's single h1. */}
+          <h2 className="section-title" style={{ marginBottom: ".6rem" }}>
             🔍 {company.acronym} Application Tracking — Complete Guide
-          </h1>
+          </h2>
           <p className="section-deck">{encTrackLede(company)}</p>
           {company.helpline && (
             <div style={{ marginTop: "1rem", display: "inline-flex", alignItems: "center", gap: ".5rem", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--r-full)", padding: ".4rem 1rem", fontSize: ".85rem", color: "var(--text-2)" }}>

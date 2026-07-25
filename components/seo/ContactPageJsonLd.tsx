@@ -17,7 +17,7 @@ export function ContactPageJsonLd() {
         url,
         name: "Contact CheckBills.net",
         description:
-          "Contact CheckBills.net for website feedback, media, or general questions at info@checkbills.net. For outages, metering, and billing disputes, contact your DISCO using the helpline on your bill.",
+          "Reach CheckBills.net for site feedback or media questions. For outages, metering or billing disputes, use the helpline printed on your bill.",
         inLanguage: "en-PK",
         isPartOf: { "@id": `${base}/#website` },
         about: { "@id": `${base}/#organization` },

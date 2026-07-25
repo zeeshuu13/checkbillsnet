@@ -2,8 +2,10 @@
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { ENC_COMPANIES } from "@/lib/data/encServices";
+import { ogImages } from "@/lib/seo/ogTwitter";
+import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 
-const TITLE = "Apply for New Electricity Connection Online — All Pakistan DISCOs";
+const TITLE = "Apply for a New Electricity Connection";
 const DESC =
   "Apply for a new electricity connection online in Pakistan — step-by-step process and required documents, all DISCOs.";
 
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: `${getSiteUrl()}/new-connection` },
   openGraph: {
+      images: ogImages(),
     title: TITLE,
     description: DESC,
     url: `${getSiteUrl()}/new-connection`,
@@ -24,6 +27,15 @@ export const metadata: Metadata = {
 export default function NewConnectionPage() {
   return (
     <>
+      <PageSeoBlocks
+        path="/new-connection"
+        name={TITLE}
+        description={DESC}
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "New connection", path: "/new-connection" },
+        ]}
+      />
       <div style={{ padding: ".75rem 1.5rem", background: "var(--bg-alt)", borderBottom: "1px solid var(--border-2)", fontSize: ".82rem", color: "var(--text-3)" }}>
         <Link href="/" style={{ color: "var(--accent)" }}>Home</Link>
         <span style={{ margin: "0 .4rem" }}>›</span>

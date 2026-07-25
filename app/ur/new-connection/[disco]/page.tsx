@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { ENC_COMPANIES, getEncCompanyById, getEncApplyUrl, encNewConnLedeUr } from "@/lib/data/encServices";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const company = getEncCompanyById(disco);
   if (!company) return {};
 
-  const title = `${company.urduAcronym} نئی بجلی کنکشن — آن لائن درخواست گائیڈ | CheckBills.net`;
+  const title = `${company.urduAcronym} نیا بجلی کنکشن — درخواست گائیڈ`;
   const desc = `${company.urduAcronym} نئی بجلی کنکشن کے لیے آن لائن درخواست کا مکمل طریقہ، ضروری دستاویزات، فیس اور ٹائم لائن۔ ${company.regions.slice(0, 2).join("، ")} کے صارفین کے لیے۔`;
 
   return {
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      images: ogImages(),
       title,
       description: desc,
       url: `${getSiteUrl()}/ur/${disco}-new-connection`,

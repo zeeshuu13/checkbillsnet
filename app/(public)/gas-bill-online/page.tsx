@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GasSeoContentPage } from "@/components/gas/GasSeoContentPage";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 const path = "/gas-bill-online";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: `${base}${path}` },
   openGraph: {
+      images: ogImages(),
     title,
     description,
     url: `${base}${path}`,
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
     locale: "en_PK",
   },
   twitter: {
+      images: twitterImages(),
     card: "summary_large_image",
     title,
     description,
