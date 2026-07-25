@@ -239,6 +239,18 @@ export const IconEye = (p: IconProps) => (
 
 /* ── Navigation & chrome ────────────────────────────────────────────── */
 
+export const IconBell = (p: IconProps) => (
+  <Svg {...p}><path d="M18 9.25a6 6 0 1 0-12 0c0 5.25-2.25 6.75-2.25 6.75h16.5S18 14.5 18 9.25" /><path d="M13.7 19.5a2 2 0 0 1-3.4 0" /></Svg>
+);
+
+export const IconBellOff = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M8.6 4.6A6 6 0 0 1 18 9.25c0 2.05.34 3.5.78 4.53" />
+    <path d="M6.1 6.9A6 6 0 0 0 6 9.25c0 5.25-2.25 6.75-2.25 6.75h13.1" />
+    <path d="M13.7 19.5a2 2 0 0 1-3.4 0" /><path d="M3.5 3l17 18" />
+  </Svg>
+);
+
 export const IconMenu = (p: IconProps) => (
   <Svg {...p} strokeWidth={p.strokeWidth ?? 2}><path d="M3.75 7h16.5M3.75 12h16.5M3.75 17h16.5" /></Svg>
 );

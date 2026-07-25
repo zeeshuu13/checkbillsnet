@@ -65,7 +65,28 @@ export default function PrivacyPage() {
             on your device — it is never transmitted to this server. Clearing your browser data
             erases it.
           </li>
+          <li>
+            <strong>Notification preferences, if you turn them on.</strong> Whether you want billing
+            reminders or site-change notices, and a timestamp of the last reminder shown, are kept
+            in local storage on your device. No subscription endpoint is registered with any push
+            service and nothing about your choice reaches this server.
+          </li>
         </ul>
+
+        <h2 className="legal-page__h2">Notifications</h2>
+        <p className="legal-page__p">
+          If you allow them, this site can show you two things: a reminder roughly a month after
+          your last lookup, when a new bill is likely to be available, and a note when something
+          here changes. Both are decided by your own browser from data already on your device.
+        </p>
+        <p className="legal-page__p">
+          What that means in practice is that we cannot tell you the moment a specific bill is
+          issued. Doing so would require us to keep your reference number on a server and check it
+          against PITC on your behalf — a standing record of your utility account, which is exactly
+          what the section above says we do not create. We would rather the reminder be
+          approximate than hold that data. Revoking permission in your browser settings stops it
+          immediately.
+        </p>
 
         <h2 className="legal-page__h2">Who else is involved</h2>
         <p className="legal-page__p">

@@ -7,5 +7,5 @@ export function getSiteUrl(): string {
 
 /** Absolute URL for the machine-readable sitemap (use in `<a href>` to avoid bad relative resolution). */
 export function getSitemapXmlUrl(): string {
-  return `${getSiteUrl()}/seo/sitemap.xml`;
+  return `${getSiteUrl()}/sitemap.xml`;
 }

@@ -60,9 +60,12 @@ specifically so they do not read as one operation, and they are easy to undo by 
   prefer something that is not tied to the same account as the other site.
 - **No shared verification files.** `google*.html`, `BingSiteAuth.xml` and the IndexNow key from
   the .pk project were deliberately not copied. Generate fresh ones for this domain.
-- **No shared images.** Every illustration is generated locally by `scripts/make-art.mjs`. The
-  stock photographs and Unsplash URLs used by the .pk site were removed — byte-identical image
-  files, or the same Unsplash photo IDs, are trivially matchable across domains.
+- **No shared images.** Every illustration is generated locally by `scripts/make-art.mjs`, and
+  the company marks by `scripts/make-disco-marks.mjs`. The stock photographs and Unsplash URLs
+  used by the .pk site were removed — byte-identical files, or the same Unsplash photo IDs, are
+  trivially matchable across domains. The DISCO logos are no longer hotlinked from
+  `bill.pitc.com.pk` either: that request fired on every page with a company logo, leaked every
+  visitor to a third-party server, and was a behaviour shared with the .pk site.
 - **No interlinking.** Do not link the two sites to each other, and do not add one to the other's
   sitemap.
 - **Separate hosting.** Same-IP hosting is weak evidence on its own but it compounds with
@@ -81,18 +84,37 @@ filtering — see `CONTENT-REWRITE-STATUS.md` for what has been done and what is
 ## Post-deploy checklist
 
 - [ ] `NEXT_PUBLIC_SITE_URL` set, and `curl -sI https://checkbills.net` returns 200
-- [ ] `/seo/sitemap.xml` lists checkbills.net URLs, not .pk
-- [ ] `/robots.txt` points at the checkbills.net sitemap
+- [ ] `/sitemap.xml` returns 200 with `application/xml` and lists checkbills.net URLs
+- [ ] `/robots.txt` points at `https://checkbills.net/sitemap.xml`
 - [ ] View source on the home page: no `googletagmanager`, `googlesyndication`, `adsbygoogle`
 - [ ] A bill lookup completes end to end against a real reference number
 - [ ] Fresh Search Console + Bing verification, under an account not shared with checkbills.pk
 - [ ] `/manifest.webmanifest` and the favicon resolve
 
+## Notifications
+
+The site can show two kinds of browser notification, both decided on the device:
+
+- a billing reminder roughly a month after the visitor's last lookup, and
+- a note when `SITE_BUILD_ID` in `lib/siteBuild.ts` changes.
+
+Bump `SITE_BUILD_ID` and rewrite `SITE_UPDATE_NOTE` only when a release contains something a user
+would want to hear about. Notifying people about a CSS tweak is how you train them to turn
+notifications off.
+
+**What is deliberately not built:** push to a closed device. That needs a VAPID key pair, a
+server storing each `pushManager.subscribe()` endpoint, and a job polling PITC per stored
+reference number — i.e. a standing database of visitors' utility accounts, which is exactly what
+`/privacy` promises does not exist. The service worker already handles `push` and
+`notificationclick`, so the client half is ready if that trade is ever accepted. Making it live
+means updating the privacy policy in the same change.
+
 ## Regenerating brand assets
 
 ```bash
 node scripts/make-brand-assets.mjs   # favicon, app icon, 1200x630 share card
-node scripts/make-art.mjs            # the 16 SVG illustration plates in public/art/
+node scripts/make-art.mjs            # the 22 SVG illustration plates in public/art/
+node scripts/make-disco-marks.mjs    # the 11 company marks in public/disco/
 ```
 
 Both are deterministic — re-running produces identical files.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <rect width="64" height="64" rx="9" fill="#3B3160"/>
+  <path d="M64 0 v22 L44 0 z" fill="#F6F1E8" opacity=".14"/>
+  <path d="M40 8 L27 30 h8 l-4 17 15-22 h-9 z" fill="#F6F1E8" opacity=".22"/>
+  <text x="32" y="43" text-anchor="middle"
+        font-family="'Space Grotesk','Segoe UI',Arial,sans-serif"
+        font-size="25" font-weight="700" letter-spacing="-1" fill="#F6F1E8">FE</text>
+  <rect x="0" y="58" width="64" height="6" fill="#241F2E" opacity=".22"/>
+</svg>

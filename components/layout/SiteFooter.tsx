@@ -1,12 +1,105 @@
 import Link from "next/link";
 import Image from "next/image";
+import { NotifyOptIn } from "@/components/notify/NotifyOptIn";
+import { IconArrowRight, IconExternal } from "@/components/icons/SvgIcon";
 import { DISCOS } from "@/lib/data/discos";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
 import { getSitemapXmlUrl } from "@/lib/seo/siteUrl";
+import { SITE_BUILD_ID, SITE_UPDATE_NOTE } from "@/lib/siteBuild";
+
+/** Link groups, kept as data so the column layout can change without touching markup. */
+const GROUPS: ReadonlyArray<{ heading: string; links: ReadonlyArray<{ href: string; label: string }> }> = [
+  {
+    heading: "Look up a bill",
+    links: [
+      { href: "/#bill-search", label: "Electricity" },
+      { href: "/sngpl-bill-check", label: "Sui Northern gas" },
+      { href: "/gas-bill-online", label: "Gas, all providers" },
+      { href: "/water-bill-check", label: "Water (WASA, KWSB)" },
+      { href: "/internet-bill-check", label: "Broadband" },
+    ],
+  },
+  {
+    heading: "Work out the cost",
+    links: [
+      { href: "/tools/electricity-bill-calculator", label: "Electricity estimator" },
+      { href: "/tools/gas-bill-calculator", label: "Gas estimator" },
+      { href: "/tariff", label: "Rates & slab bands" },
+      { href: "/cross-subsidy-program", label: "Protected tariff scheme" },
+      { href: "/k-electric-subsidy", label: "K-Electric lifeline rate" },
+    ],
+  },
+  {
+    heading: "Get something done",
+    links: [
+      { href: "/pay", label: "Paying the bill" },
+      { href: "/enc-services", label: "Getting connected" },
+      { href: "/track-application", label: "Track an application" },
+      { href: "/complaints", label: "Raising a complaint" },
+      { href: "/offices", label: "Office directory" },
+    ],
+  },
+  {
+    heading: "Read up",
+    links: [
+      { href: "/blog", label: "Articles" },
+      { href: "/guides/solar", label: "Solar & net metering" },
+      { href: "/resources", label: "Reference desk" },
+      { href: "/help/electricity-problems-solutions", label: "Troubleshooting" },
+      { href: "/resources/pakistan-electricity-sector", label: "How the sector works" },
+    ],
+  },
+];
+
+const LEGAL: ReadonlyArray<{ href: string; label: string }> = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/disclaimer", label: "Disclaimer" },
+  { href: "/about", label: "Who runs this" },
+  { href: "/contact", label: "Contact" },
+  { href: "/sitemap", label: "Site index" },
+];
 
 export function SiteFooter() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="site-footer no-print">
+      {/* Closing call to action, on its own band above the footer proper. */}
+      <div className="site-footer__cta">
+        <div className="site-footer__cta-inner">
+          <p className="site-footer__cta-text">
+            Reference number to hand? That is the whole requirement.
+          </p>
+          <Link href="/#bill-search" className="site-footer__cta-btn">
+            Open a bill <IconArrowRight size={16} />
+          </Link>
+        </div>
+      </div>
+
+      {/* Company marks get their own row — eleven near-identical names are far easier to pick
+          from as a visual grid than as another column of text links. */}
+      <div className="site-footer__discos">
+        <div className="site-footer__discos-inner">
+          <p className="site-footer__discos-label">Every distribution company</p>
+          <ul className="site-footer__discos-grid">
+            {DISCOS.map((d) => (
+              <li key={d.id}>
+                <Link
+                  href={billCheckLandingPath(d.id)}
+                  className="site-footer__disco"
+                  title={d.name}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- local 1KB SVG */}
+                  <img src={`/disco/${d.id}.svg`} alt="" aria-hidden="true" width={30} height={30} loading="lazy" />
+                  <span>{d.acronym}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
       <div className="site-footer__inner">
         <div className="site-footer__top">
           <div className="site-footer__brand">
@@ -24,146 +117,62 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="site-footer__lead">
-              A free way to pull the duplicate of an electricity bill anywhere in Pakistan — MEPCO,
-              LESCO, FESCO, IESCO and the rest. Nothing to register for; the document itself is
-              fetched from the official{" "}
+              A free way to pull the duplicate of an electricity bill anywhere in Pakistan. Nothing
+              to register for; the document is fetched from the official{" "}
               <a
                 href="https://bill.pitc.com.pk/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="site-footer__inline-link"
               >
-                PITC
+                PITC portal <IconExternal size={13} />
               </a>{" "}
-              portal and shown to you as-is.
+              and shown to you as-is.
             </p>
+
+            <NotifyOptIn buildId={SITE_BUILD_ID} updateNote={SITE_UPDATE_NOTE} compact />
           </div>
 
-          <nav aria-label="Bill guides and tools">
-            <h3 className="site-footer__heading">Bill &amp; guides</h3>
-            <ul className="site-footer__links site-footer__links--stack">
-              <li>
-                <Link href="/#bill-search">Check bill</Link>
-              </li>
-              <li>
-                <Link href="/blog">Guides &amp; articles</Link>
-              </li>
-              <li>
-                <Link href="/tools/electricity-bill-calculator">Bill calculator</Link>
-              </li>
-              <li>
-                <Link href="/resources">Resources</Link>
-              </li>
-              <li>
-                <Link href="/help/electricity-problems-solutions">Problems &amp; solutions</Link>
-              </li>
-              <li>
-                <Link href="/blog/how-to-reduce-electricity-bill-pakistan">Save on bills</Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Utility topics">
-            <h3 className="site-footer__heading">Topics</h3>
-            <ul className="site-footer__links site-footer__links--stack">
-              <li>
-                <Link href="/cross-subsidy-program">Cross Subsidy Program</Link>
-              </li>
-              <li>
-                <Link href="/tariff">Tariff &amp; slabs</Link>
-              </li>
-              <li>
-                <Link href="/pay">Ways to pay</Link>
-              </li>
-              <li>
-                <Link href="/complaints">Complaints &amp; helplines</Link>
-              </li>
-              <li>
-                <Link href="/offices">DISCO offices</Link>
-              </li>
-              <li>
-                <Link href="/enc-services">New connection (ENC)</Link>
-              </li>
-              <li>
-                <Link href="/track-application">Track application</Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Gas, water and internet bills">
-            <h3 className="site-footer__heading">Gas bills</h3>
-            <ul className="site-footer__links site-footer__links--stack">
-              <li>
-                <Link href="/gas-bill-online">Gas bill online</Link>
-              </li>
-              <li>
-                <Link href="/sngpl-bill-check">SNGPL bill check</Link>
-              </li>
-              <li>
-                <Link href="/tools/gas-bill-calculator">Gas bill calculator</Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="All DISCO bill checkers">
-            <h3 className="site-footer__heading">All bill checkers</h3>
-            <ul className="site-footer__links site-footer__disco-grid">
-              {DISCOS.map((d) => (
-                <li key={d.id}>
-                  <Link href={billCheckLandingPath(d.id)}>{d.acronym} bill check</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Company information">
-            <h3 className="site-footer__heading">Company</h3>
-            <ul className="site-footer__links site-footer__links--stack">
-              <li>
-                <Link href="/about">About us</Link>
-              </li>
-              <li>
-                <Link href="/about/editorial-team">Editorial team</Link>
-              </li>
-              <li>
-                <Link href="/about/editorial-standards">Editorial standards</Link>
-              </li>
-              <li>
-                <Link href="/contact">Contact</Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Legal and trust">
-            <h3 className="site-footer__heading">Legal &amp; trust</h3>
-            <ul className="site-footer__links site-footer__links--stack">
-              <li>
-                <Link href="/privacy">Privacy policy</Link>
-              </li>
-              <li>
-                <Link href="/terms">Terms &amp; conditions</Link>
-              </li>
-              <li>
-                <Link href="/disclaimer">Disclaimer</Link>
-              </li>
-              <li>
-                <Link href="/sitemap">Sitemap</Link>
-              </li>
-              <li>
-                <a href={getSitemapXmlUrl()}>XML sitemap</a>
-              </li>
-            </ul>
-          </nav>
+          <div className="site-footer__cols">
+            {GROUPS.map((g) => (
+              <nav key={g.heading} aria-label={g.heading}>
+                <h3 className="site-footer__heading">{g.heading}</h3>
+                <ul className="site-footer__links">
+                  {g.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
 
         <div className="site-footer__bottom">
           <p className="site-footer__legal">
-            © {new Date().getFullYear()} CheckBills.net. An independent bill-lookup tool — we are
-            not a DISCO, not WAPDA, and not part of any government body. The reference number we
-            ask for is the 10–14 digit figure printed on your own bill. Anything to do with your
-            actual account — outages, a suspect meter, a disputed amount — has to go to your
-            distribution company; we cannot change or see account records.
+            <strong>Not a government service.</strong> CheckBills.net is an independent tool with no
+            affiliation to WAPDA, NEPRA, PITC, any distribution company or the Government of
+            Pakistan. We display the bill the official system returns and cannot alter, dispute or
+            access an account. Outages, metering faults and disputed amounts go to your own
+            distribution company.
           </p>
+          <ul className="site-footer__legal-links">
+            {LEGAL.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+            <li>
+              <a href={getSitemapXmlUrl()}>XML sitemap</a>
+            </li>
+            <li>
+              <Link href="/ur" hrefLang="ur" className="site-footer__legal-urdu">
+                اردو
+              </Link>
+            </li>
+          </ul>
+          <p className="site-footer__copy">© {year} CheckBills.net</p>
         </div>
       </div>
     </footer>

@@ -363,7 +363,7 @@ K-Electric is NOT part of the PITC system — CheckBills.net cannot check KE bil
 
 - [Urdu Homepage](${u("/ur")}): Full site in Urdu (اردو) including all bill checkers and guides.
 - [Sitemap (HTML)](${u("/sitemap")}): Human-readable list of all pages.
-- [XML Sitemap](${u("/seo/sitemap.xml")}): Machine-readable sitemap for crawlers.
+- [XML Sitemap](${u("/sitemap.xml")}): Machine-readable sitemap for crawlers.
 
 ---
 

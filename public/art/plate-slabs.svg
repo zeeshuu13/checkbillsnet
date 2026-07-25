@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img">
+  <defs>
+  <pattern id="tx" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.6" cy="1.6" r="1.6" fill="#241F2E" opacity="0.18"/>
+  </pattern></defs>
+  <rect width="1000" height="560" fill="#F2ECE1"/>
+  <rect width="1000" height="560" fill="url(#tx)"/>
+  
+  <rect x="110" y="430" width="105" height="60" rx="4"
+      fill="#2F6F4E" opacity="0.75"/><rect x="245" y="372" width="105" height="118" rx="4"
+      fill="#2F6F4E" opacity="0.75"/><rect x="380" y="314" width="105" height="176" rx="4"
+      fill="#A63D2F" opacity="0.75"/><rect x="515" y="256" width="105" height="234" rx="4"
+      fill="#A63D2F" opacity="0.75"/><rect x="650" y="198" width="105" height="292" rx="4"
+      fill="#B4530A" opacity="1"/><rect x="785" y="140" width="105" height="350" rx="4"
+      fill="#B4530A" opacity="1"/>
+  <rect x="110" y="492" width="810" height="4" fill="#241F2E"/>
+  <path d="M110 460 L920 112" stroke="#241F2E" stroke-width="4" stroke-dasharray="10 8" opacity=".55"/>
+  <rect x="110" y="60" width="250" height="30" rx="15" fill="#241F2E" opacity="0.9"/>
+</svg>

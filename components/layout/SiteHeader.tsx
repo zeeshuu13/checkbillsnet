@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { DiscoNavLogo } from "@/components/layout/DiscoNavLogo";
 import {
   IconBolt,
+  IconInfo,
+  IconSearch,
   IconChevronDown,
   IconClose,
   IconDroplet,
@@ -22,31 +24,31 @@ import { billCheckLandingPath } from "@/lib/seo/billCheck";
  * directories (per-DISCO complaint / office pages) are reached via the hub once on the page.
  */
 const SERVICE_LINKS: ReadonlyArray<{ href: string; label: string; hint?: string }> = [
-  { href: "/cross-subsidy-program", label: "Cross Subsidy Program", hint: "Check eligibility for protected tariff on css.pitc.com.pk" },
-  { href: "/tariff", label: "Tariff & slabs", hint: "Protected/unprotected, FPA, TV fee, GST" },
-  { href: "/pay", label: "Ways to pay", hint: "JazzCash, Easypaisa, 1Link, ATM" },
-  { href: "/complaints", label: "Complaints & helplines", hint: "DISCO helplines, PMDU, NEPRA" },
-  { href: "/offices", label: "DISCO offices", hint: "Head, circle & regional offices" },
-  { href: "/enc-services", label: "New connection (ENC)", hint: "Apply, track, change application" },
+  { href: "/cross-subsidy-program", label: "Protected tariff scheme", hint: "Whether your household qualifies, and how to enrol" },
+  { href: "/tariff", label: "Rates & slab bands", hint: "What a unit costs, and every levy on top of it" },
+  { href: "/pay", label: "Paying the bill", hint: "Wallets, bank apps, ATMs and counters" },
+  { href: "/complaints", label: "Raising a complaint", hint: "Company helplines, then PMDU and NEPRA" },
+  { href: "/offices", label: "Office directory", hint: "Head, circle and subdivision offices" },
+  { href: "/enc-services", label: "Getting connected", hint: "Apply, track progress, amend an application" },
 ];
 const GAS_LINKS: ReadonlyArray<{ href: string; label: string }> = [
-  { href: "/gas-bill-online", label: "Gas bill online" },
-  { href: "/sngpl-bill-check", label: "SNGPL bill check" },
-  { href: "/tools/gas-bill-calculator", label: "Gas bill calculator" },
+  { href: "/gas-bill-online", label: "Gas bill lookup" },
+  { href: "/sngpl-bill-check", label: "Sui Northern (SNGPL)" },
+  { href: "/tools/gas-bill-calculator", label: "Estimate a gas bill" },
 ];
 const WATER_LINKS: ReadonlyArray<{ href: string; label: string }> = [
-  { href: "/water-bill-check", label: "Water bill check" },
+  { href: "/water-bill-check", label: "Water bill lookup" },
   { href: "/water-bill-check/wasa-lahore", label: "WASA Lahore" },
   { href: "/water-bill-check/wasa-faisalabad", label: "WASA Faisalabad" },
   { href: "/water-bill-check/wasa-rawalpindi", label: "WASA Rawalpindi" },
   { href: "/water-bill-check/kwsb-karachi", label: "KWSB Karachi" },
 ];
 const INTERNET_LINKS: ReadonlyArray<{ href: string; label: string }> = [
-  { href: "/internet-bill-check", label: "Internet bill check" },
-  { href: "/internet-bill-check/ptcl", label: "PTCL bill check" },
-  { href: "/internet-bill-check/nayatel", label: "Nayatel bill check" },
-  { href: "/internet-bill-check/stormfiber", label: "StormFiber bill check" },
-  { href: "/internet-bill-check/transworld", label: "Transworld bill check" },
+  { href: "/internet-bill-check", label: "Broadband bill lookup" },
+  { href: "/internet-bill-check/ptcl", label: "PTCL" },
+  { href: "/internet-bill-check/nayatel", label: "Nayatel" },
+  { href: "/internet-bill-check/stormfiber", label: "StormFiber" },
+  { href: "/internet-bill-check/transworld", label: "Transworld" },
 ];
 
 type MegaLink = { href: string; label: string; hint?: string };
@@ -57,10 +59,10 @@ const MEGA_COLUMNS: ReadonlyArray<{
   Icon: (p: { size?: number }) => React.JSX.Element;
   links: ReadonlyArray<MegaLink>;
 }> = [
-  { title: "Electricity", Icon: IconBolt, links: SERVICE_LINKS },
+  { title: "Power", Icon: IconBolt, links: SERVICE_LINKS },
   { title: "Gas", Icon: IconFlame, links: GAS_LINKS },
   { title: "Water", Icon: IconDroplet, links: WATER_LINKS },
-  { title: "Internet", Icon: IconWifi, links: INTERNET_LINKS },
+  { title: "Broadband", Icon: IconWifi, links: INTERNET_LINKS },
 ];
 
 export function SiteHeader() {
@@ -106,7 +108,12 @@ export function SiteHeader() {
       <div className="site-header__strip">
         <div className="site-header__strip-inner">
           <p className="site-header__strip-note">
-            Duplicate bills straight from the official PITC path — 11 DISCOs, gas, water, internet
+            <IconInfo size={14} aria-hidden />
+            <span>
+              <strong>Independent service.</strong> CheckBills.net is not affiliated with, endorsed
+              by or operated by WAPDA, NEPRA, PITC, any distribution company or the Government of
+              Pakistan.
+            </span>
           </p>
           <Link href="/ur" className="site-header__strip-lang" hrefLang="ur">
             اردو میں دیکھیں
@@ -157,9 +164,6 @@ export function SiteHeader() {
         </div>
 
         <nav className="site-header__nav site-header__nav--desktop" aria-label="Primary">
-          <Link href="/" className="site-header__nav-link">
-            Home
-          </Link>
           <div className="site-header__dropdown" ref={billWrapRef}>
             <button
               type="button"
@@ -173,9 +177,11 @@ export function SiteHeader() {
                 setBillMenuOpen((v) => !v);
               }}
             >
-              Bill check
+              Bill lookup
               <IconChevronDown size={15} className="site-header__dropdown-caret" />
             </button>
+            {/* Company list carries its mark and full legal name — an acronym alone is not
+                enough to pick from eleven near-identical names under pressure. */}
             <div
               id="bill-check-menu"
               role="menu"
@@ -190,17 +196,21 @@ export function SiteHeader() {
                 role="menuitem"
                 onClick={() => setBillMenuOpen(false)}
               >
-                Home bill checker
+                <IconSearch size={15} /> Quick lookup
               </Link>
               {DISCOS.map((d) => (
                 <Link
                   key={d.id}
                   href={billCheckLandingPath(d.id)}
-                  className="site-header__dropdown-link"
+                  className="site-header__dropdown-link site-header__dropdown-link--disco"
                   role="menuitem"
                   onClick={() => setBillMenuOpen(false)}
                 >
-                  {d.acronym} bill check
+                  <DiscoNavLogo id={d.id} acronym={d.acronym} />
+                  <span className="site-header__dropdown-link-text">
+                    <span className="site-header__disco-acronym">{d.acronym}</span>
+                    <span className="site-header__disco-name">{d.name}</span>
+                  </span>
                 </Link>
               ))}
               <Link
@@ -209,7 +219,7 @@ export function SiteHeader() {
                 role="menuitem"
                 onClick={() => setBillMenuOpen(false)}
               >
-                All DISCOs on home
+                Compare every company
               </Link>
             </div>
           </div>
@@ -226,7 +236,7 @@ export function SiteHeader() {
                 setServicesMenuOpen((v) => !v);
               }}
             >
-              Services
+              Utilities
               <IconChevronDown size={15} className="site-header__dropdown-caret" />
             </button>
             {/*
@@ -273,23 +283,23 @@ export function SiteHeader() {
             </div>
           </div>
           <Link href="/resources" className="site-header__nav-link">
-            Resources
+            Reference
           </Link>
           <Link href="/help/electricity-problems-solutions" className="site-header__nav-link">
-            Help
+            Troubleshooting
           </Link>
           <Link href="/about" className="site-header__nav-link">
-            About
+            Who runs this
           </Link>
           <Link href="/contact" className="site-header__nav-link">
-            Contact
+            Get in touch
           </Link>
           <Link
-            href="/cross-subsidy-program"
+            href="/#bill-search"
             className="site-header__cta"
-            aria-label="Apply for the Cross Subsidy Program"
+            aria-label="Jump to the bill lookup form"
           >
-            <IconBolt size={16} /> Apply Cross Subsidy
+            <IconSearch size={16} /> Open a bill
           </Link>
         </nav>
       </div>
@@ -301,23 +311,20 @@ export function SiteHeader() {
       >
         <nav className="site-header__drawer-nav" aria-label="Mobile primary">
           <Link
-            href="/cross-subsidy-program"
+            href="/#bill-search"
             className="site-header__drawer-cta"
             onClick={closeDrawer}
-            aria-label="Apply for the Cross Subsidy Program"
+            aria-label="Jump to the bill lookup form"
           >
-            <IconBolt size={16} /> Apply Cross Subsidy Program
+            <IconSearch size={16} /> Open a bill
           </Link>
-          <Link href="/" className="site-header__drawer-link" onClick={closeDrawer}>
-            Home
-          </Link>
-          <p className="site-header__drawer-heading">Bill check — choose company</p>
+          <p className="site-header__drawer-heading">Pick your power company</p>
           <Link
             href="/#bill-search"
             className="site-header__drawer-link site-header__drawer-link--accent"
             onClick={closeDrawer}
           >
-            Home bill checker
+            Quick lookup
           </Link>
           {DISCOS.map((d) => (
             <Link
@@ -335,10 +342,10 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link href="/#companies" className="site-header__drawer-link" onClick={closeDrawer}>
-            All DISCOs on home
+            Compare every company
           </Link>
           <hr className="site-header__drawer-rule" />
-          <p className="site-header__drawer-heading">Services &amp; guides</p>
+          <p className="site-header__drawer-heading">Power services</p>
           {SERVICE_LINKS.map((l) => (
             <Link
               key={l.href}
@@ -349,7 +356,7 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <p className="site-header__drawer-heading">Gas bills</p>
+          <p className="site-header__drawer-heading">Gas</p>
           {GAS_LINKS.map((l) => (
             <Link
               key={l.href}
@@ -360,7 +367,7 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <p className="site-header__drawer-heading">Water bills</p>
+          <p className="site-header__drawer-heading">Water</p>
           {WATER_LINKS.map((l) => (
             <Link
               key={l.href}
@@ -371,7 +378,7 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <p className="site-header__drawer-heading">Internet bills</p>
+          <p className="site-header__drawer-heading">Broadband</p>
           {INTERNET_LINKS.map((l) => (
             <Link
               key={l.href}
@@ -384,16 +391,16 @@ export function SiteHeader() {
           ))}
           <hr className="site-header__drawer-rule" />
           <Link href="/resources" className="site-header__drawer-link" onClick={closeDrawer}>
-            Resources
+            Reference
           </Link>
           <Link href="/help/electricity-problems-solutions" className="site-header__drawer-link" onClick={closeDrawer}>
-            Problems &amp; solutions
+            Troubleshooting
           </Link>
           <Link href="/about" className="site-header__drawer-link" onClick={closeDrawer}>
-            About
+            Who runs this
           </Link>
           <Link href="/contact" className="site-header__drawer-link" onClick={closeDrawer}>
-            Contact
+            Get in touch
           </Link>
         </nav>
       </div>

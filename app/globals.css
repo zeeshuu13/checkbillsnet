@@ -524,19 +524,27 @@ html.bill-route .site-footer { display:none!important; }
   background: var(--bg);
   border-bottom: 2px solid var(--ink);
 }
-.site-header__strip { display: none; background: var(--ink); color: rgba(250,247,242,.72); }
+/* Independence disclaimer. Shown on every page above the masthead rather than buried in the
+   footer — visitors arriving from search need to know immediately that this is not their DISCO. */
+.site-header__strip { background: var(--ink); color: rgba(250,247,242,.78); }
 .site-header__strip-inner {
-  max-width: 1180px; margin: 0 auto; padding: .3rem 1.5rem;
+  max-width: 1180px; margin: 0 auto; padding: .38rem 1.5rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  font-size: .74rem; letter-spacing: .01em;
+  font-size: .73rem; letter-spacing: .005em; line-height: 1.45;
 }
-.site-header__strip-note { margin: 0; }
+.site-header__strip-note { margin: 0; display: flex; align-items: flex-start; gap: .45rem; }
+.site-header__strip-note svg { flex-shrink: 0; margin-top: .18em; color: var(--accent-bright); }
+.site-header__strip-note strong { color: #fff; font-weight: 600; }
 .site-header__strip-lang {
   font-family: var(--font-urdu), serif; font-size: .82rem;
   color: #F0A868; text-decoration: none; white-space: nowrap;
 }
 .site-header__strip-lang:hover { color: #fff; text-decoration: underline; }
-@media (min-width: 900px) { .site-header__strip { display: block; } }
+/* Below 900px the language toggle lives in the header bar, so the strip is disclaimer only. */
+@media (max-width: 899px) {
+  .site-header__strip-inner { padding: .45rem 1rem; font-size: .68rem; }
+  .site-header__strip-lang { display: none; }
+}
 
 .site-header__inner {
   max-width: 1180px; margin: 0 auto; padding: .6rem 1.5rem;
@@ -663,30 +671,34 @@ html.bill-route .site-footer { display:none!important; }
   display:flex; align-items:center; gap:.65rem;
   padding:.45rem .85rem; line-height:1.25;
 }
+/* Company marks are local SVG tiles that already carry their own rounding and colour —
+   no background plate or object-fit correction needed behind them. */
 .site-header__disco-logo-img {
-  flex-shrink:0; width:28px; height:28px; min-width:28px; min-height:28px;
-  display:block; border-radius:6px; object-fit:contain;
-  background:var(--bg-alt);
-}
-.site-header__disco-logo-fallback {
-  width:28px; height:28px; flex-shrink:0; border-radius:6px;
-  background:var(--accent-wash); display:inline-flex; align-items:center; justify-content:center;
-  font-size:.62rem; font-weight:800; color:var(--accent-deep);
+  flex-shrink:0; width:30px; height:30px; min-width:30px;
+  display:block; border-radius:var(--r-sm);
 }
 .site-header__dropdown-link-text {
-  display:flex; flex-direction:column; gap:.06rem; min-width:0; flex:1;
+  display:flex; flex-direction:column; gap:.05rem; min-width:0; flex:1;
 }
 .site-header__disco-acronym {
-  font-size:.84rem; font-weight:800; color:var(--ink);
+  font-family:var(--font-head); font-size:.83rem; font-weight:700; color:var(--ink);
+  letter-spacing:-.01em;
 }
 .site-header__disco-name {
-  font-size:.7rem; font-weight:500; color:var(--text-3);
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  font-size:.7rem; font-weight:400; color:var(--text-3); line-height:1.3;
+  display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical;
   overflow:hidden;
 }
-.site-header__nav-link--calc { font-weight:800; color:var(--accent-deep); }
+/* The company list is the long item in this panel — give it a wider box. */
+#bill-check-menu { min-width: min(100vw - 2rem, 350px); }
+.site-header__dropdown-link--accent {
+  display:flex; align-items:center; gap:.45rem;
+  border-bottom:1px solid var(--border); border-radius:var(--r-sm) var(--r-sm) 0 0;
+  margin-bottom:.25rem; padding-bottom:.6rem;
+}
+.site-header__nav-link--calc { font-weight:700; color:var(--accent-deep); }
 
-/* Primary CTA pill in the desktop header — Cross Subsidy Program */
+/* Primary CTA in the desktop header */
 .site-header__cta {
   display: inline-flex; align-items: center; gap: .35rem;
   margin-left: .45rem;
@@ -1271,62 +1283,122 @@ html.bill-route .site-footer { display:none!important; }
 /* ══════════════════════════════════════════════════
    SITE FOOTER — Dark Navy
 ══════════════════════════════════════════════════ */
-.site-footer {
-  background: var(--ink);
-  border-top: 4px solid var(--accent);
+
+/* ══════════════════════════════════════════════════════════════════════
+   FOOTER
+   Four stacked bands rather than one row of columns: a closing CTA, a visual
+   company grid, the link body, then the legal base. The grid exists because
+   eleven similarly-named companies are far easier to pick from as marks than
+   as a fifth column of text.
+   ══════════════════════════════════════════════════════════════════════ */
+.site-footer { background: var(--ink); }
+
+/* 1 — closing CTA */
+.site-footer__cta { background: var(--accent); border-block: 2px solid var(--ink); }
+.site-footer__cta-inner {
+  max-width: 1180px; margin: 0 auto; padding: 1.1rem 1.5rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
 }
-.site-footer__inner { max-width:1200px; margin:0 auto; padding:4rem 1.5rem 2rem; }
-.site-footer__top {
-  display:grid; gap:3rem;
+.site-footer__cta-text {
+  margin: 0; font-family: var(--font-head); font-size: 1.02rem; font-weight: 700;
+  color: #fff; letter-spacing: -.015em;
 }
-@media(min-width:640px) { .site-footer__top { grid-template-columns: repeat(2,1fr); } }
-@media(min-width:1024px) {
-  .site-footer__top {
-    grid-template-columns: 1.5fr 1fr 1.35fr 0.85fr 0.85fr;
-    gap:1.75rem;
-  }
+.site-footer__cta-btn {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .6rem 1.1rem; background: #fff; color: var(--ink);
+  font-family: var(--font-head); font-size: .88rem; font-weight: 700;
+  border: 1.5px solid var(--ink); border-radius: var(--r-md);
+  box-shadow: 3px 3px 0 var(--ink); text-decoration: none; white-space: nowrap;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-.site-footer__disco-grid {
-  display:grid; gap:.45rem .75rem;
-  grid-template-columns:1fr;
+.site-footer__cta-btn:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--ink); text-decoration: none; }
+.site-footer__cta-btn:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+
+/* 2 — company mark grid */
+.site-footer__discos { border-bottom: 1px solid rgba(250,247,242,.12); }
+.site-footer__discos-inner { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.5rem 1.6rem; }
+.site-footer__discos-label {
+  font-family: var(--font-head); font-size: .68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: var(--accent-bright); margin: 0 0 .9rem;
 }
-@media(min-width:480px) {
-  .site-footer__disco-grid { grid-template-columns:repeat(2, 1fr); }
+.site-footer__discos-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: .5rem;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+.site-footer__disco {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .45rem .55rem; border-radius: var(--r-sm);
+  border: 1px solid rgba(250,247,242,.14);
+  text-decoration: none; color: rgba(250,247,242,.82);
+  font-family: var(--font-head); font-size: .78rem; font-weight: 600;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.site-footer__disco img { flex-shrink: 0; border-radius: 4px; }
+.site-footer__disco:hover {
+  background: rgba(250,247,242,.07); border-color: var(--accent-bright);
+  color: #fff; text-decoration: none;
 }
 
+/* 3 — link body */
+.site-footer__inner { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.5rem 1.75rem; }
+.site-footer__top { display: grid; gap: 2.5rem; }
+@media (min-width: 1000px) {
+  .site-footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 3.5rem; }
+}
+.site-footer__cols { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (min-width: 700px) { .site-footer__cols { grid-template-columns: repeat(4, minmax(0,1fr)); } }
 .site-footer__brand-link {
-  display:inline-flex; align-items:center; gap:.5rem;
-  margin-bottom:1.1rem; text-decoration:none;
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin-bottom: 1rem; text-decoration: none;
 }
-.site-footer__mark { width:32px; height:32px; display:block; border-radius:var(--r-md);
-  /* Ink tile on an ink footer would vanish — lift it onto a paper chip. */
-  background:var(--bg); padding:2px; }
+.site-footer__mark { width: 32px; height: 32px; display: block; border-radius: var(--r-md);
+  background: var(--bg); padding: 2px; }
 .site-footer__wordmark {
-  font-family:var(--font-head); font-size:1.2rem; font-weight:700;
-  letter-spacing:-.035em; color:#fff; line-height:1;
+  font-family: var(--font-head); font-size: 1.2rem; font-weight: 700;
+  letter-spacing: -.035em; color: #fff; line-height: 1;
 }
-.site-footer__wordmark-tld { color:var(--accent-bright); }
-.site-footer__lead { font-size:.9rem; color:rgba(250,247,242,.66); line-height:1.65; margin:0; }
-.site-footer__inline-link { color:var(--accent-bright); font-weight:600; }
-.site-footer__inline-link:hover { text-decoration:underline; }
+.site-footer__wordmark-tld { color: var(--accent-bright); }
+.site-footer__lead { font-size: .88rem; color: rgba(250,247,242,.62); line-height: 1.65; margin: 0 0 1.25rem; }
+.site-footer__inline-link {
+  color: var(--accent-bright); font-weight: 600;
+  display: inline-flex; align-items: baseline; gap: .2rem;
+}
+.site-footer__inline-link svg { align-self: center; }
 .site-footer__heading {
-  font-family:var(--font-head); font-size:.72rem; font-weight:700;
-  text-transform:uppercase; letter-spacing:.12em;
-  color:var(--accent-bright); margin:0 0 1rem;
+  font-family: var(--font-head); font-size: .7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .12em;
+  color: var(--accent-bright); margin: 0 0 .85rem;
+  padding-bottom: .5rem; border-bottom: 1px solid rgba(250,247,242,.15);
 }
-.site-footer__links { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.55rem; }
+.site-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
 .site-footer__links a {
-  font-size:.9rem; font-weight:500; color:rgba(255,255,255,.65);
-  transition:color var(--dur); text-decoration:none;
-  /* Minimum vertical touch area — ensures ≥24px tap height with sufficient spacing */
-  padding:.25rem 0; display:inline-block;
+  font-size: .85rem; color: rgba(250,247,242,.7); text-decoration: none;
+  transition: color var(--dur) var(--ease);
 }
-.site-footer__links a:hover { color:#fff; }
+.site-footer__links a:hover { color: #fff; text-decoration: underline; }
+
+/* 4 — legal base */
 .site-footer__bottom {
-  margin-top:3rem; padding-top:1.5rem;
-  border-top:1px solid rgba(255,255,255,.1);
+  margin-top: 2.25rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(250,247,242,.15);
+  display: grid; gap: 1rem;
 }
-.site-footer__legal { font-size:.8rem; color:rgba(255,255,255,.7); margin:0; }
+.site-footer__legal {
+  font-size: .8rem; color: rgba(250,247,242,.58); margin: 0; line-height: 1.65; max-width: 92ch;
+}
+.site-footer__legal strong { color: rgba(250,247,242,.85); font-weight: 600; }
+.site-footer__legal-links {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: .4rem 1.1rem;
+}
+.site-footer__legal-links a {
+  font-size: .8rem; color: rgba(250,247,242,.72); text-decoration: none;
+}
+.site-footer__legal-links a:hover { color: #fff; text-decoration: underline; }
+.site-footer__legal-urdu { font-family: var(--font-urdu), serif; font-size: .9rem; }
+.site-footer__copy { font-size: .78rem; color: rgba(250,247,242,.45); margin: 0; }
 
 /* ══════════════════════════════════════════════════
    HOMEPAGE DESIGN
@@ -1706,14 +1778,47 @@ html.bill-route .site-footer { display:none!important; }
 .hp-cta__actions { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
 
 /* 9 — SEO Text */
-.hp-seo-text { max-width:800px; margin:0 auto; }
-.hp-seo-text h2 {
-  font-family:var(--font-head); font-size:1.4rem; font-weight:800;
-  color:var(--ink); margin:2.5rem 0 .75rem; letter-spacing:-.02em;
+/* ══════════════════════════════════════════════════
+   HOME — long-form explainers, alternating illustrated rows
+   Replaces the single 800px column of stacked h2+p. Each row pairs a figure
+   with a capped reading measure, and the numbering runs down the left so the
+   set reads as a sequence rather than eleven unrelated headings.
+══════════════════════════════════════════════════ */
+.hp-explain__list { display: grid; gap: 3.25rem; }
+.hp-explain__row {
+  display: grid; gap: 1.5rem 2.75rem; align-items: center;
 }
-.hp-seo-text h2:first-child { margin-top:0; }
-.hp-seo-text p { font-size:1rem; color:var(--text-2); line-height:1.8; margin:0 0 1.25rem; }
-.hp-seo-text a { font-weight:700; color:var(--accent); }
+@media (min-width: 900px) {
+  .hp-explain__row { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 1.5rem 3.5rem; }
+  /* Flipped rows put the figure second in the visual order but leave DOM order
+     alone, so the heading still precedes its own illustration for a screen reader. */
+  .hp-explain__row--flip .hp-explain__figure { order: 2; }
+}
+.hp-explain__figure {
+  border: 2px solid var(--ink); border-radius: var(--r-lg);
+  overflow: hidden; background: var(--surface);
+  box-shadow: 5px 5px 0 rgba(36,31,46,.12);
+}
+.hp-explain__img { display: block; width: 100%; height: auto; }
+.hp-explain__body { max-width: 60ch; }
+.hp-explain__num {
+  font-family: var(--font-head); font-size: .78rem; font-weight: 700;
+  letter-spacing: .16em; color: var(--accent-deep);
+  margin: 0 0 .5rem; font-variant-numeric: tabular-nums;
+  display: inline-block; padding-bottom: .3rem;
+  border-bottom: 2px solid var(--accent);
+}
+.hp-explain__title {
+  font-family: var(--font-head); font-size: clamp(1.2rem, 2.3vw, 1.45rem);
+  font-weight: 700; color: var(--ink); letter-spacing: -.022em;
+  line-height: 1.22; margin: 0 0 .8rem;
+}
+.hp-explain__body p {
+  font-size: .98rem; color: var(--text-2); line-height: 1.75; margin: 0 0 1rem;
+}
+.hp-explain__body p:last-child { margin-bottom: 0; }
+.hp-explain__body strong { color: var(--ink); font-weight: 600; }
+.hp-explain__body a { font-weight: 600; color: var(--accent); }
 
 /* ══════════════════════════════════════════════════
    COMPANY LANDING (Bill check tool pages)
@@ -4364,3 +4469,107 @@ html.bill-route .site-footer { display:none!important; }
 }
 .water-checker__title { display: flex; align-items: center; gap: .45rem; }
 .water-checker__title svg { flex-shrink: 0; color: var(--accent); }
+
+/* ══════════════════════════════════════════════════════════════════════
+   NOTIFICATION OPT-IN
+   Lives in the footer brand column and on the notifications page. On the ink
+   footer it needs its own light-on-dark treatment, so the base styles assume
+   a dark ground and `--compact` trims it for that slot.
+   ══════════════════════════════════════════════════════════════════════ */
+.notify {
+  border: 1px solid rgba(250,247,242,.16);
+  border-left: 3px solid var(--accent-bright);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: .95rem 1rem;
+  background: rgba(250,247,242,.04);
+}
+.notify--compact { padding: .85rem .9rem; }
+.notify__head {
+  display: flex; align-items: center; gap: .45rem; margin: 0 0 .45rem;
+  font-family: var(--font-head); font-size: .85rem; font-weight: 700; color: #fff;
+}
+.notify__head svg { color: var(--accent-bright); flex-shrink: 0; }
+.notify--on .notify__head svg { color: #6FBF95; }
+.notify__text { margin: 0 0 .8rem; font-size: .8rem; line-height: 1.6; color: rgba(250,247,242,.62); }
+.notify__btn {
+  width: 100%; padding: .6rem .9rem; cursor: pointer;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-head); font-size: .84rem; font-weight: 700;
+  border: 1.5px solid var(--ink); border-radius: var(--r-md);
+  box-shadow: 2px 2px 0 rgba(0,0,0,.45);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.notify__btn:hover:not(:disabled) { background: var(--accent-deep); transform: translate(1px,1px); box-shadow: 1px 1px 0 rgba(0,0,0,.45); }
+.notify__btn:disabled { opacity: .6; cursor: progress; }
+.notify__opts { list-style: none; margin: 0 0 .7rem; padding: 0; display: grid; gap: .55rem; }
+.notify__opt { display: flex; gap: .55rem; align-items: flex-start; cursor: pointer; }
+.notify__opt input { margin-top: .2rem; accent-color: var(--accent-bright); flex-shrink: 0; }
+.notify__opt strong {
+  display: block; font-size: .8rem; font-weight: 600; color: rgba(250,247,242,.9); line-height: 1.35;
+}
+.notify__opt em {
+  display: block; font-style: normal; font-size: .75rem; color: rgba(250,247,242,.52);
+  line-height: 1.45; margin-top: .1rem;
+}
+.notify__note {
+  display: flex; gap: .4rem; align-items: flex-start; margin: 0;
+  font-size: .72rem; line-height: 1.5; color: rgba(250,247,242,.45);
+}
+.notify__note svg { flex-shrink: 0; margin-top: .15em; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   HOME — full site index
+   Collapsed by default: the markup is always present for a crawler, while a
+   reader sees one row instead of several hundred links.
+   ══════════════════════════════════════════════════════════════════════ */
+.hp-index { padding-top: 0; }
+.hp-index__wrap {
+  border: 2px solid var(--ink); border-radius: var(--r-lg);
+  background: var(--surface); box-shadow: var(--sh-sm);
+  overflow: hidden;
+}
+.hp-index__summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.15rem 1.35rem; cursor: pointer; list-style: none;
+  transition: background var(--dur) var(--ease);
+}
+.hp-index__summary::-webkit-details-marker { display: none; }
+.hp-index__summary:hover { background: var(--bg); }
+.hp-index__summary-text { display: flex; flex-direction: column; gap: .1rem; }
+.hp-index__summary .eyebrow { margin-bottom: .35rem; align-self: flex-start; }
+.hp-index__title {
+  font-family: var(--font-head); font-size: 1.15rem; font-weight: 700;
+  color: var(--ink); letter-spacing: -.022em;
+}
+.hp-index__count { font-size: .84rem; color: var(--text-3); }
+/* CSS-only chevron so the summary needs no client component to render its state. */
+.hp-index__chev {
+  flex-shrink: 0; width: 11px; height: 11px;
+  border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg) translate(-3px,-3px);
+  transition: transform var(--dur) var(--ease);
+}
+.hp-index__wrap[open] .hp-index__chev { transform: rotate(225deg) translate(-3px,-3px); }
+.hp-index__grid {
+  border-top: 2px solid var(--ink);
+  padding: 1.5rem 1.35rem 1.75rem;
+  display: grid; gap: 1.75rem 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+.hp-index__heading {
+  display: flex; align-items: center; gap: .5rem;
+  font-family: var(--font-head); font-size: .72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--ink);
+  margin: 0 0 .7rem; padding-bottom: .45rem; border-bottom: 2px solid var(--accent);
+}
+.hp-index__n {
+  font-size: .68rem; font-weight: 600; color: var(--accent-deep);
+  background: var(--accent-wash); border-radius: var(--r-sm);
+  padding: .05rem .35rem; letter-spacing: 0;
+}
+.hp-index__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.hp-index__list a {
+  font-size: .82rem; color: var(--text-2); text-decoration: none; line-height: 1.4;
+  display: block; padding: .1rem 0;
+}
+.hp-index__list a:hover { color: var(--accent-deep); text-decoration: underline; }

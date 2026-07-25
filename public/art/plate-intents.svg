@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img">
+  <defs>
+  <pattern id="tx" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.6" cy="1.6" r="1.6" fill="#241F2E" opacity="0.18"/>
+  </pattern></defs>
+  <rect width="1000" height="560" fill="#F2ECE1"/>
+  <rect width="1000" height="560" fill="url(#tx)"/>
+  
+  <rect x="90" y="90" width="250" height="34" rx="17" fill="#B4530A" opacity="0.28"/><rect x="390" y="90" width="250" height="34" rx="17" fill="#A63D2F" opacity="0.28"/><rect x="690" y="90" width="250" height="34" rx="17" fill="#3B3160" opacity="0.28"/><rect x="90" y="152" width="250" height="34" rx="17" fill="#2F6F4E" opacity="0.28"/><rect x="390" y="152" width="250" height="34" rx="17" fill="#E8760F" opacity="0.28"/><rect x="690" y="152" width="250" height="34" rx="17" fill="#453C55" opacity="0.28"/>
+  <path d="M215 124 Q 500 300 500 370"
+      fill="none" stroke="#241F2E" stroke-width="2.5" opacity=".3"/><path d="M515 124 Q 500 300 500 370"
+      fill="none" stroke="#241F2E" stroke-width="2.5" opacity=".3"/><path d="M815 124 Q 500 300 500 370"
+      fill="none" stroke="#241F2E" stroke-width="2.5" opacity=".3"/><path d="M215 186 Q 500 300 500 370"
+      fill="none" stroke="#241F2E" stroke-width="2.5" opacity=".3"/><path d="M515 186 Q 500 300 500 370"
+      fill="none" stroke="#241F2E" stroke-width="2.5" opacity=".3"/><path d="M815 186 Q 500 300 500 370"
+      fill="none" stroke="#241F2E" stroke-width="2.5" opacity=".3"/>
+  <rect x="330" y="370" width="340" height="110" rx="10" fill="#241F2E"/>
+  <rect x="370" y="402" width="180" height="20" rx="10" fill="#F2ECE1" opacity="0.85"/>
+  <rect x="370" y="436" width="120" height="16" rx="8" fill="#F2ECE1" opacity="0.35"/>
+  <path transform="translate(600 385) scale(0.8333333333333334)" d="M64 0 L26 62 L48 62 L38 108 L82 40 L58 40 Z" fill="#E8760F"/>
+</svg>

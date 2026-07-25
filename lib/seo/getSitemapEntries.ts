@@ -206,11 +206,11 @@ export function getDiscoSitemapEntries(): MetadataRoute.Sitemap {
 }
 
 /**
- * Full flat URL list. The XML handler at `/seo/sitemap.xml` emits this as a single `<urlset>` —
+ * Full flat URL list. The XML handler at `/sitemap.xml` emits this as a single `<urlset>` —
  * deliberately, not a sitemap index — since that sitemap is already verified in Search Console
  * and splitting it into child sitemaps now would mean submitting new sitemap URLs to GSC for no
  * ranking benefit, only a reporting-granularity one. See the comment in
- * `app/seo/sitemap.xml/route.ts` for the reasoning.
+ * `app/sitemap.xml/route.ts` for the reasoning.
  */
 export function getSitemapEntries(): MetadataRoute.Sitemap {
   return [

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img">
+  <defs>
+  <pattern id="tx" width="26" height="26" patternUnits="userSpaceOnUse">
+    <rect x="0" y="24.6" width="26" height="1.4" fill="#241F2E" opacity="0.14"/>
+  </pattern></defs>
+  <rect width="1000" height="560" fill="#F2ECE1"/>
+  <rect width="1000" height="560" fill="url(#tx)"/>
+  
+  <rect x="70" y="215" width="180" height="130" rx="10" fill="#FFFFFF" stroke="#241F2E" stroke-width="5"/>
+  <rect x="100" y="250" width="120" height="16" rx="8" fill="#241F2E" opacity="0.8"/>
+  <rect x="100" y="285" width="80" height="14" rx="7" fill="#453C55" opacity="0.4"/>
+  <path d="M270 260 h150" stroke="#B4530A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M400 245 l25 15 -25 15 z" fill="#B4530A"/>
+  <rect x="440" y="180" width="200" height="200" rx="12" fill="#241F2E"/>
+  <path transform="translate(500 220) scale(1.09375)" d="M64 0 L26 62 L48 62 L38 108 L82 40 L58 40 Z" fill="#E8760F"/>
+  <path d="M660 300 h150" stroke="#2F6F4E" stroke-width="8" stroke-linecap="round"/>
+  <path d="M790 285 l25 15 -25 15 z" fill="#2F6F4E"/>
+  
+    <path d="M830 171 a6 6 0 0 1 6-6 h95.4 l28.6 28.6 v195.4 a6 6 0 0 1-6 6 h-118 a6 6 0 0 1-6-6 z" fill="#FFFFFF"/>
+    <path d="M931.4 165 l28.6 28.6 h-28.6 z" fill="#453C55" opacity=".3"/>
+    <rect x="846" y="230.28" width="101.4" height="6" rx="1.5" fill="#453C55" opacity="0.9"/><rect x="846" y="266.96" width="85.8" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="846" y="303.64" width="54.6" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="846" y="340.32" width="85.8" height="6" rx="1.5" fill="#453C55" opacity="0.42"/>
+</svg>

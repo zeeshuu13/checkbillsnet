@@ -7,8 +7,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        /* `/` already allows sitemap; list it explicitly so tools never confuse it with blocked `/api/*` paths. */
-        allow: ["/seo/sitemap.xml", "/sitemap.xml", "/", "/llms.txt"],
+        /* `/` already covers the sitemap; listing it explicitly stops audit tools reporting it
+           as blocked by the `/api/*` disallow below. */
+        allow: ["/sitemap.xml", "/", "/llms.txt"],
         disallow: ["/api/bill", "/*-bill-check/bill", "/billcheck/*/bill"],
       },
       // Explicitly allow AI/LLM crawlers so they can index our content and llms.txt
@@ -21,6 +22,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "PerplexityBot",   allow: ["/"] },
       { userAgent: "cohere-ai",       allow: ["/"] },
     ],
-    sitemap: `${base}/seo/sitemap.xml`,
+    sitemap: `${base}/sitemap.xml`,
   };
 }

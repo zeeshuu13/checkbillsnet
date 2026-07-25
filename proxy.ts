@@ -27,13 +27,11 @@ export const config = {
   matcher: [
     /*
      * Skip:
-     *   - `/sitemap.xml` (redirects to `/seo/sitemap.xml`) and `/seo/sitemap.xml` (XML route) — keep
-     *     the proxy off XML responses.
-     *   - `/ads.txt` — AdSense's crawler reads it as plain text and our X-Robots-Tag header
-     *     should not appear on this file.
-     *   - `/app-ads.txt` — same reasoning, in case it's added later.
+     *   - `/sitemap.xml` and `/robots.txt` — the proxy adds headers that have no business on
+     *     crawler-facing XML/text responses.
+     *   - `/disco/*` — the locally generated company marks.
      *   - Static image / manifest assets.
      */
-    "/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|sitemap\\.xml|seo/sitemap\\.xml|manifest\\.webmanifest|ads\\.txt|app-ads\\.txt|.*\\.(?:ico|png|jpg|jpeg|svg|gif|webp|webmanifest)$).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|disco/|art/|.*\\.(?:ico|png|jpg|jpeg|svg|gif|webp|webmanifest)$).*)",
   ],
 };

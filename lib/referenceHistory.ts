@@ -45,20 +45,53 @@ function readCookieValue(cookieSource: string, storageKey: string) {
   return cookie?.slice(storageKey.length + 1);
 }
 
-function writeHistory(items: string[], storageKey: string) {
-  if (typeof document === "undefined") {
-    return;
+/**
+ * Storage is `localStorage`, not a cookie.
+ *
+ * This list used to live in a cookie, which meant every reference number the visitor had ever
+ * looked up was attached to every single request to this origin — including requests that have
+ * no use for it. Nothing on the server ever read it. `localStorage` keeps the convenience while
+ * the data genuinely stays on the device, which is what the privacy page claims.
+ *
+ * A legacy cookie from the old behaviour is migrated on first read and then deleted.
+ */
+function readStored(storageKey: string): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  try {
+    const fromLocal = window.localStorage.getItem(storageKey);
+    if (fromLocal) return fromLocal;
+  } catch {
+    /* Private mode / storage disabled — fall through to the legacy cookie. */
   }
 
-  document.cookie = `${storageKey}=${serializeHistory(items)}; Max-Age=${HISTORY_MAX_AGE}; Path=/; SameSite=Lax`;
+  const legacy = readCookieValue(document.cookie, storageKey);
+  if (legacy) {
+    try {
+      window.localStorage.setItem(storageKey, legacy);
+    } catch {
+      /* ignore */
+    }
+    document.cookie = `${storageKey}=; Max-Age=0; Path=/; SameSite=Lax`;
+  }
+  return legacy;
+}
+
+function writeHistory(items: string[], storageKey: string) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(storageKey, serializeHistory(items));
+  } catch {
+    /* Quota or private mode: the list is a convenience, so failing silently is correct. */
+  }
 }
 
 export function getReferenceHistory(cookieSource?: string, options?: HistoryOptions) {
-  const source = cookieSource ?? (typeof document === "undefined" ? "" : document.cookie);
   const storageKey = options?.storageKey ?? DEFAULT_STORAGE_KEY;
   const isValid = options?.isValid ?? ((value: string) => value.length >= 10 && value.length <= 14);
+  /* `cookieSource` is still honoured so a caller can pass a value explicitly (tests, SSR shims). */
+  const raw = cookieSource ? readCookieValue(cookieSource, storageKey) : readStored(storageKey);
 
-  return parseHistory(readCookieValue(source, storageKey)).filter(isValid);
+  return parseHistory(raw).filter(isValid);
 }
 
 export function saveReferenceHistory(reference: string, options?: HistoryOptions) {
@@ -66,7 +99,7 @@ export function saveReferenceHistory(reference: string, options?: HistoryOptions
   const storageKey = options?.storageKey ?? DEFAULT_STORAGE_KEY;
   const isValid = options?.isValid ?? ((value: string) => value.length >= 10 && value.length <= 14);
 
-  if (!isValid(normalized) || typeof document === "undefined") {
+  if (!isValid(normalized) || typeof window === "undefined") {
     return getReferenceHistory(undefined, options);
   }
 
@@ -78,7 +111,12 @@ export function saveReferenceHistory(reference: string, options?: HistoryOptions
 export function clearReferenceHistory(options?: Pick<HistoryOptions, "storageKey">) {
   const storageKey = options?.storageKey ?? DEFAULT_STORAGE_KEY;
 
-  if (typeof document !== "undefined") {
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.removeItem(storageKey);
+    } catch {
+      /* ignore */
+    }
     document.cookie = `${storageKey}=; Max-Age=0; Path=/; SameSite=Lax`;
   }
 

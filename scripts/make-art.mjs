@@ -251,4 +251,68 @@ made.push(plate("band-knowledge", 1600, 420, { bg: PAPER_HI, body: `
   ${[0,1,2,3,4].map(i => `<g opacity="${1 - i*.13}">${sheet(120 + i*290, 70, 230, 270, "#FFFFFF", INK_2, 4)}</g>`).join("")}
   <rect x="120" y="380" width="1360" height="3" fill="${INK}" opacity=".2"/>` }));
 
+
+/* ── Home long-form section plates ─────────────────────────────────────
+   One per explainer section, so the reading column is broken by a figure that
+   actually depicts what the paragraph is describing. ─────────────────── */
+
+/* The PITC path: your reference goes out, the official document comes back. */
+made.push(plate("plate-path", 1000, 560, { tex: "rules", body: `
+  <rect x="70" y="215" width="180" height="130" rx="10" fill="#FFFFFF" stroke="${INK}" stroke-width="5"/>
+  ${chip(100, 250, 120, 16, INK, .8)}
+  ${chip(100, 285, 80, 14, INK_2, .4)}
+  <path d="M270 260 h150" stroke="${AMBER}" stroke-width="8" stroke-linecap="round"/>
+  <path d="M400 245 l25 15 -25 15 z" fill="${AMBER}"/>
+  <rect x="440" y="180" width="200" height="200" rx="12" fill="${INK}"/>
+  ${bolt(500, 220, 105, AMBER_HI)}
+  <path d="M660 300 h150" stroke="${MOSS}" stroke-width="8" stroke-linecap="round"/>
+  <path d="M790 285 l25 15 -25 15 z" fill="${MOSS}"/>
+  ${sheet(830, 165, 130, 230, "#FFFFFF", INK_2, 4)}` }));
+
+/* Slab ladder: each band charged higher than the one below it. */
+made.push(plate("plate-slabs", 1000, 560, { body: `
+  ${[0,1,2,3,4,5].map(i => `<rect x="${110 + i*135}" y="${430 - i*58}" width="105" height="${60 + i*58}" rx="4"
+      fill="${i >= 4 ? AMBER : i >= 2 ? CLAY : MOSS}" opacity="${i >= 4 ? 1 : .75}"/>`).join("")}
+  <rect x="110" y="492" width="810" height="4" fill="${INK}"/>
+  <path d="M110 460 L920 112" stroke="${INK}" stroke-width="4" stroke-dasharray="10 8" opacity=".55"/>
+  ${chip(110, 60, 250, 30, INK, .9)}` }));
+
+/* Sector chain: generation → transmission → DISCO → household. */
+made.push(plate("plate-chain", 1000, 560, { tex: "rules", body: `
+  ${[["#2F6F4E",120],["#3B3160",340],["#B4530A",560],["#241F2E",780]].map(([c,x],i) =>
+    `<rect x="${x}" y="220" width="130" height="130" rx="10" fill="${c}"/>` +
+    (i < 3 ? `<path d="M${+x+145} 285 h50" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+              <path d="M${+x+192} 272 l20 13 -20 13 z" fill="${INK}"/>` : "")).join("")}
+  ${[120,340,560,780].map(x => chip(+x, 380, 130, 14, INK_2, .35)).join("")}
+  ${bolt(140, 245, 90, PAPER)}
+  ${bolt(800, 245, 90, AMBER_HI)}` }));
+
+/* Pass-through: what PITC returns is what you see, unaltered. */
+made.push(plate("plate-passthrough", 1000, 560, { body: `
+  ${sheet(140, 120, 260, 330, "#FFFFFF", INK_2, 5)}
+  ${sheet(600, 120, 260, 330, "#FFFFFF", INK_2, 5)}
+  <path d="M425 285 h150" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+  <path d="M558 270 l24 15 -24 15 z" fill="${INK}"/>
+  <circle cx="500" cy="200" r="34" fill="none" stroke="${MOSS}" stroke-width="7"/>
+  <path d="M485 200 l11 11 21 -23" fill="none" stroke="${MOSS}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  ${chip(410, 400, 180, 22, INK, .12)}` }));
+
+/* Search intents converging on one lookup. */
+made.push(plate("plate-intents", 1000, 560, { body: `
+  ${[0,1,2,3,4,5].map(i => chip(90 + (i%3)*300, 90 + Math.floor(i/3)*62, 250, 34, [AMBER,CLAY,INDIGO,MOSS,AMBER_HI,INK_2][i], .28)).join("")}
+  ${[0,1,2,3,4,5].map(i => `<path d="M${215 + (i%3)*300} ${124 + Math.floor(i/3)*62} Q ${500} ${300} 500 370"
+      fill="none" stroke="${INK}" stroke-width="2.5" opacity=".3"/>`).join("")}
+  <rect x="330" y="370" width="340" height="110" rx="10" fill="${INK}"/>
+  ${chip(370, 402, 180, 20, PAPER, .85)}
+  ${chip(370, 436, 120, 16, PAPER, .35)}
+  ${bolt(600, 385, 80, AMBER_HI)}` }));
+
+/* Paying: the reference number is the key every channel accepts. */
+made.push(plate("plate-rails", 1000, 560, { tex: "rules", body: `
+  <rect x="360" y="70" width="280" height="80" rx="8" fill="${INK}"/>
+  ${chip(395, 98, 210, 24, AMBER_HI, .95)}
+  ${[0,1,2,3].map(i => `<path d="M500 155 Q ${160 + i*227} 250 ${160 + i*227} 330" fill="none" stroke="${INK}" stroke-width="3" opacity=".35"/>
+    <rect x="${100 + i*227}" y="330" width="120" height="120" rx="10" fill="#FFFFFF" stroke="${INK}" stroke-width="4"/>
+    ${chip(120 + i*227, 470, 80, 14, [AMBER,CLAY,INDIGO,MOSS][i], .8)}`).join("")}` }));
+
 console.log(`wrote ${made.length} plates to public/art/:\n  ${made.join("\n  ")}`);

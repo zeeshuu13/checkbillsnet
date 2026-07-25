@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img">
+  <defs>
+  <pattern id="tx" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.6" cy="1.6" r="1.6" fill="#241F2E" opacity="0.18"/>
+  </pattern></defs>
+  <rect width="1000" height="560" fill="#F2ECE1"/>
+  <rect width="1000" height="560" fill="url(#tx)"/>
+  
+  
+    <path d="M140 126 a6 6 0 0 1 6-6 h196.8 l57.2 57.2 v266.8 a6 6 0 0 1-6 6 h-248 a6 6 0 0 1-6-6 z" fill="#FFFFFF"/>
+    <path d="M342.8 120 l57.2 57.2 h-57.2 z" fill="#453C55" opacity=".3"/>
+    <rect x="156" y="219.66666666666666" width="202.8" height="6" rx="1.5" fill="#453C55" opacity="0.9"/><rect x="156" y="262.1333333333333" width="171.6" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="156" y="304.6" width="109.2" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="156" y="347.06666666666666" width="171.6" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="156" y="389.5333333333333" width="202.8" height="6" rx="1.5" fill="#453C55" opacity="0.42"/>
+  
+    <path d="M600 126 a6 6 0 0 1 6-6 h196.8 l57.2 57.2 v266.8 a6 6 0 0 1-6 6 h-248 a6 6 0 0 1-6-6 z" fill="#FFFFFF"/>
+    <path d="M802.8 120 l57.2 57.2 h-57.2 z" fill="#453C55" opacity=".3"/>
+    <rect x="616" y="219.66666666666666" width="202.8" height="6" rx="1.5" fill="#453C55" opacity="0.9"/><rect x="616" y="262.1333333333333" width="171.6" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="616" y="304.6" width="109.2" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="616" y="347.06666666666666" width="171.6" height="6" rx="1.5" fill="#453C55" opacity="0.42"/><rect x="616" y="389.5333333333333" width="202.8" height="6" rx="1.5" fill="#453C55" opacity="0.42"/>
+  <path d="M425 285 h150" stroke="#241F2E" stroke-width="7" stroke-linecap="round"/>
+  <path d="M558 270 l24 15 -24 15 z" fill="#241F2E"/>
+  <circle cx="500" cy="200" r="34" fill="none" stroke="#2F6F4E" stroke-width="7"/>
+  <path d="M485 200 l11 11 21 -23" fill="none" stroke="#2F6F4E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="410" y="400" width="180" height="22" rx="11" fill="#241F2E" opacity="0.12"/>
+</svg>

@@ -179,13 +179,16 @@ const nextConfig: NextConfig = {
       ];
     });
     return [
-      {
-        source: "/sitemap.xml",
-        destination: "/seo/sitemap.xml",
-        permanent: true,
-      },
-      { source: "/SiteMap.xml", destination: "/seo/sitemap.xml", permanent: true },
-      { source: "/sitemap_index.xml", destination: "/seo/sitemap.xml", permanent: true },
+      /**
+       * `/sitemap.xml` is the real route and must never appear as a redirect source — redirects
+       * match before routes, so it would shadow its own handler.
+       *
+       * Note also that Next matches these sources case-insensitively. A `/SiteMap.xml` rule
+       * therefore also matches `/sitemap.xml` and sends the canonical URL into a 308 loop
+       * against itself, which is exactly what happened here. Casing variants need no rule.
+       */
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/seo/sitemap.xml", destination: "/sitemap.xml", permanent: true },
       /** Stray bot-injected or mislinked paths that appear in GSC as 404s. */
       { source: "/register", destination: "/", permanent: true },
       { source: "/bangladesh/:path*", destination: "/", permanent: true },

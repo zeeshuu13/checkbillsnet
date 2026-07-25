@@ -25,6 +25,7 @@ import { HOME_IMAGES } from "@/lib/content/homeImages";
 import { HOME_FAQ_ITEMS } from "@/lib/content/homeFaq";
 import type { HomeBlogPreviewItem } from "@/lib/content/homeBlogPreview";
 import { HomeHero, QuickPills } from "./HomeHero";
+import { HomeSiteIndex } from "./HomeSiteIndex";
 
 /**
  * Company grid is interactive (filter + card selection) but below the fold —
@@ -43,6 +44,253 @@ const HomeCompanies = dynamic(() => import("./HomeCompanies").then(m => m.HomeCo
     </section>
   ),
 });
+
+
+/**
+ * Long-form explainers rendered below the fold as alternating illustrated rows.
+ *
+ * Held as data rather than inline JSX so the ordering, numbering and figure pairing stay obvious,
+ * and so a section can be moved without dragging its markup around.
+ */
+const EXPLAINERS: ReadonlyArray<{
+  id: string;
+  art: string;
+  alt: string;
+  title: string;
+  body: React.ReactNode;
+}> = [
+  {
+    id: "pitc-path",
+    art: "/art/plate-path.svg",
+    alt: "A reference number sent to the PITC system, returning an official bill",
+    title: "WAPDA electricity bill check online, without the paperwork",
+    body: (
+      <>
+        <p>
+        Almost everyone in Pakistan still says <strong>WAPDA bill</strong>, but the document
+        that lands at your door is issued by a distribution company and generated centrally by{" "}
+        <strong>PITC</strong>, the Power Information Technology Company. That central system is
+        what this page talks to. Put in the <strong>reference number</strong> and you get the
+        same <strong>duplicate bill</strong> the counter at your sub-division office would hand
+        over — the real <strong>electricity tariff</strong> applied to your meter, the arrears
+        if there are any, the <strong>FPA</strong> for the month and the <strong>due date</strong>{" "}
+        you actually have to meet. A tube-well account and a house in a 5-marla street go
+        through exactly the same lookup.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "duplicate-bill",
+    art: "/art/plate-lookup.svg",
+    alt: "A duplicate bill located by its reference number",
+    title: "Getting the duplicate bill from a reference number",
+    body: (
+      <>
+        <p>
+        One field does it. The <strong>reference number</strong> is 10 to 14 digits, printed at
+        the top of any bill you have kept; a few regions print a shorter{" "}
+        <strong>consumer number</strong> beside it. There is no account to open and no password
+        to lose. Once the bill is on screen, your browser's print dialog will save it as a{" "}
+        <strong>duplicate PDF</strong> or push it to a printer, and that copy is what banks —
+        HBL, UBL, Meezan, Allied — post offices and the mobile wallets all work from. Landlords,
+        employers and tax filings generally accept it for the same reason: it is the official
+        document, not a reconstruction.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "slab-rates",
+    art: "/art/plate-slabs.svg",
+    alt: "Stepped tariff bands rising with monthly units consumed",
+    title: "Slab rates, NEPRA tariffs and why the total moves",
+    body: (
+      <>
+        <p>
+        What you pay per unit is set by <strong>NEPRA</strong>, and it is not one flat number.
+        The tariff is banded: the first units cost less than the last ones, with the breaks that
+        matter falling around 100 and 200 <strong>units consumed</strong> for domestic accounts.
+        A household that stays at or under 200 units a month is treated as{" "}
+        <strong>protected</strong> and billed at subsidised rates; going over moves you to the
+        unprotected schedule and the jump is bigger than the extra units alone suggest. On top
+        of that, anyone with a <strong>TOU</strong> smart meter pays more during{" "}
+        <strong>peak hours</strong> in the evening than <strong>off-peak</strong>. Between the
+        slab structure, the monthly FPA and the quarterly tariff revisions, three separate
+        things can move your bill in a month when your habits have not changed at all.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "all-discos",
+    art: "/art/band-companies.svg",
+    alt: "Eleven distribution company tiles",
+    title: "Every DISCO on the PITC platform",
+    body: (
+      <>
+        <p>
+        Eleven distribution companies, covering the whole country outside Karachi. In Punjab
+        that is <strong>MEPCO</strong> (Multan, Bahawalpur, Dera Ghazi Khan),{" "}
+        <strong>LESCO</strong> (Lahore, Kasur, Okara), <strong>FESCO</strong> (Faisalabad,
+        Sargodha, Jhang), <strong>GEPCO</strong> (Gujranwala, Sialkot, Gujrat) and{" "}
+        <strong>IESCO</strong> (Islamabad, Rawalpindi, Attock). In Khyber Pakhtunkhwa,{" "}
+        <strong>PESCO</strong> (Peshawar, Mardan, Swat), <strong>HAZECO</strong> across Hazara
+        and <strong>TESCO</strong> in the tribal districts. Sindh is served by{" "}
+        <strong>HESCO</strong> (Hyderabad, Nawabshah) and <strong>SEPCO</strong> (Sukkur,
+        Larkana), and Balochistan by <strong>QESCO</strong> (Quetta, Gwadar, Sibi). Karachi is
+        the exception — K-Electric bills on its own system and cannot be looked up here or
+        anywhere else outside ke.com.pk.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "bill-charges",
+    art: "/art/plate-charges.svg",
+    alt: "A bill with its charge lines itemised down the right side",
+    title: "The charges underneath the total: FPA, GST, TV fee and the rest",
+    body: (
+      <>
+        <p>
+        Very little of a Pakistani electricity bill is the plain cost of the units. The line
+        that moves most is <strong>FPA</strong> — Fuel Price Adjustment, sometimes written{" "}
+        <strong>FCA</strong> — which tracks what furnace oil, coal and imported LNG actually
+        cost the generators that month, and which can be a credit as easily as a charge. Around
+        it sit the PTV <strong>TV fee</strong>, <strong>GST</strong> as a percentage, the
+        Financing Cost surcharge, <strong>meter rent</strong> where it applies, and income tax
+        for commercial and industrial accounts. Your duplicate shows all of them broken out,
+        along with the previous and current <strong>meter reading</strong>, the issue date and
+        the <strong>billing month</strong> — which is the fastest way to work out whether a
+        surprising total came from your usage or from a policy line.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "sector-chain",
+    art: "/art/plate-chain.svg",
+    alt: "Generation, transmission, distribution and household in sequence",
+    title: "Who does what: DISCOs, CPPA, NEPRA and the WAPDA name",
+    body: (
+      <>
+        <p>
+        The chain behind the bill is longer than most people need to care about. Generation
+        companies produce the power, the transmission network moves it, the{" "}
+        <strong>CPPA</strong> handles the purchasing arrangements that feed into tariff and
+        adjustment mechanics, <strong>NEPRA</strong> regulates and sets the rates, and your{" "}
+        <strong>DISCO</strong> delivers the electricity and issues the bill. WAPDA is the older
+        parent name that stuck in everyday speech. It is worth knowing the vocabulary only
+        because tariff notices and news coverage use it — day to day, the job is smaller: find
+        the reference number, check the units, watch the slab, pay before the due date.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "what-we-do",
+    art: "/art/plate-passthrough.svg",
+    alt: "A document passed through unchanged and check-marked",
+    title: "What we do and do not do with your bill",
+    body: (
+      <>
+        <p>
+        PITC decides how a <strong>web bill</strong> renders; we pass your reference through and
+        show the result. Nothing is estimated here — not the <strong>unit price</strong>, not
+        the slab arithmetic, not the arrears. That matters when the document has to satisfy
+        someone else, because what you print carries the same structure and the same figures as
+        the copy your DISCO holds. It also sets the boundary: if a reading is wrong, we cannot
+        fix it, and the honest answer is to take it to your distribution company rather than to
+        a third-party site.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "reference-number",
+    art: "/art/plate-anatomy.svg",
+    alt: "A bill with its key fields called out",
+    title: "Reference number, consumer number, and what else is on the sheet",
+    body: (
+      <>
+        <p>
+        The <strong>reference number</strong> is the key to every <strong>bill check online</strong>{" "}
+        lookup, and because it belongs to the meter rather than to you, an old receipt from
+        years ago usually still works. Bills also carry the feeder name, the sub-division and
+        the <strong>connection type</strong> — single-phase or three-phase. Households can
+        mostly ignore the rest and watch kWh and slab tier, especially through the seasonal
+        swings when cooling or heating is running. Commercial and industrial consumers have
+        more to read: <strong>maximum demand</strong>, power factor, and separate time-of-use
+        registers.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "paying",
+    art: "/art/plate-rails.svg",
+    alt: "One reference number fanning out to four payment channels",
+    title: "Paying: wallets, bank apps, ATMs and counters",
+    body: (
+      <>
+        <p>
+        Once you have the amount, the <strong>reference number</strong> is the only thing any
+        payment channel asks for. <strong>JazzCash</strong> and <strong>Easypaisa</strong> cover
+        most of the country, including over <strong>*786#</strong> on a basic handset; NayaPay
+        and SadaPay work the same way; every mainstream banking app has a bill-payment section;
+        and ATMs and post office counters still take cash against the number. Whichever route
+        you use, keep the transaction ID until the payment shows up on the following month's
+        bill — that receipt is the only quick evidence you have if a payment goes astray.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "reducing-bills",
+    art: "/art/plate-savings.svg",
+    alt: "A consumption line trending downward",
+    title: "Cutting the bill: timing, hardware and the slab boundary",
+    body: (
+      <>
+        <p>
+        If you are on a <strong>TOU</strong> meter, moving flexible load out of the evening{" "}
+        <strong>peak hours</strong> — water heating, laundry, a second air conditioner — is the
+        cheapest change available, because it costs nothing but attention. Everything else is
+        about reducing baseline <strong>units consumed</strong>: inverter cooling instead of
+        conventional, LED lighting, and insulation or shading where the heat is actually
+        getting in. The reason it pays to know roughly where your monthly total lands is the{" "}
+        <strong>slab rate</strong> structure — a household hovering just above a boundary gets
+        back more than the units saved, and is far less exposed when <strong>FPA</strong> rises.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "search-terms",
+    art: "/art/plate-intents.svg",
+    alt: "Many differently-worded searches converging on one lookup",
+    title: "MEPCO, LESCO, QESCO — the same task under different names",
+    body: (
+      <>
+        <p>
+        People arrive here searching for a <strong>MEPCO bill</strong>, a{" "}
+        <strong>LESCO duplicate bill</strong>, a <strong>FESCO online bill</strong>, an{" "}
+        <strong>IESCO bill check</strong>, a <strong>PESCO bill</strong> by reference number,{" "}
+        <strong>GEPCO bill online</strong>, HAZECO, a <strong>HESCO duplicate</strong>, a{" "}
+        <strong>SEPCO bill</strong>, <strong>QESCO bill check online</strong> or a{" "}
+        <strong>TESCO bill</strong> — and behind every one of those phrasings is a single task:
+        retrieve the official duplicate for a valid reference number. The neighbouring questions
+        are just as common. What is the <strong>unit rate</strong> now, what are the fixed and
+        minimum charges, why did a <strong>late payment surcharge</strong> appear, when is the{" "}
+        <strong>load shedding</strong> on this feeder, how does <strong>net metering</strong>{" "}
+        paperwork go, is <strong>solar</strong> worth it at these tariffs. We answer what can be
+        answered accurately — the bill itself, and how tariff, slabs, FPA and peak hours show up
+        on it — and point you at your DISCO for anything that requires access to your account.
+        </p>
+      </>
+    ),
+  },
+];
 
 export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }) {
   return (
@@ -474,157 +722,59 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
         </div>
       </section>
 
-      {/* ═══ 8. SEO TEXT ═══ */}
-      <section className="section section--alt">
+      {/* ═══ 8. LONG-FORM EXPLAINERS ═══ */}
+      {/*
+        Previously one undifferentiated column of ten <h2>+<p> pairs. Restructured as alternating
+        illustrated rows: each section keeps its own heading (so the page still has a real outline
+        for both readers and crawlers) but is paired with a figure that depicts the thing being
+        described, and the reading measure is capped instead of running the full container width.
+      */}
+      <section className="section section--alt hp-explain" aria-labelledby="explain-title">
         <div className="section-inner">
-          <div className="hp-seo-text">
-            <h2>WAPDA electricity bill check online, without the paperwork</h2>
-            <p>
-              Almost everyone in Pakistan still says <strong>WAPDA bill</strong>, but the document
-              that lands at your door is issued by a distribution company and generated centrally by{" "}
-              <strong>PITC</strong>, the Power Information Technology Company. That central system is
-              what this page talks to. Put in the <strong>reference number</strong> and you get the
-              same <strong>duplicate bill</strong> the counter at your sub-division office would hand
-              over — the real <strong>electricity tariff</strong> applied to your meter, the arrears
-              if there are any, the <strong>FPA</strong> for the month and the <strong>due date</strong>{" "}
-              you actually have to meet. A tube-well account and a house in a 5-marla street go
-              through exactly the same lookup.
+          <div className="section-head section-head--center">
+            <p className="eyebrow">The long version</p>
+            <h2 id="explain-title" className="section-title">
+              How billing actually works in Pakistan
+            </h2>
+            <p className="section-deck">
+              Ten things worth understanding about the document you just opened — where it comes
+              from, what sets the number, and who to go to when it looks wrong.
             </p>
+          </div>
 
-            <h2>Getting the duplicate bill from a reference number</h2>
-            <p>
-              One field does it. The <strong>reference number</strong> is 10 to 14 digits, printed at
-              the top of any bill you have kept; a few regions print a shorter{" "}
-              <strong>consumer number</strong> beside it. There is no account to open and no password
-              to lose. Once the bill is on screen, your browser's print dialog will save it as a{" "}
-              <strong>duplicate PDF</strong> or push it to a printer, and that copy is what banks —
-              HBL, UBL, Meezan, Allied — post offices and the mobile wallets all work from. Landlords,
-              employers and tax filings generally accept it for the same reason: it is the official
-              document, not a reconstruction.
-            </p>
-
-            <h2>Slab rates, NEPRA tariffs and why the total moves</h2>
-            <p>
-              What you pay per unit is set by <strong>NEPRA</strong>, and it is not one flat number.
-              The tariff is banded: the first units cost less than the last ones, with the breaks that
-              matter falling around 100 and 200 <strong>units consumed</strong> for domestic accounts.
-              A household that stays at or under 200 units a month is treated as{" "}
-              <strong>protected</strong> and billed at subsidised rates; going over moves you to the
-              unprotected schedule and the jump is bigger than the extra units alone suggest. On top
-              of that, anyone with a <strong>TOU</strong> smart meter pays more during{" "}
-              <strong>peak hours</strong> in the evening than <strong>off-peak</strong>. Between the
-              slab structure, the monthly FPA and the quarterly tariff revisions, three separate
-              things can move your bill in a month when your habits have not changed at all.
-            </p>
-
-            <h2>Every DISCO on the PITC platform</h2>
-            <p>
-              Eleven distribution companies, covering the whole country outside Karachi. In Punjab
-              that is <strong>MEPCO</strong> (Multan, Bahawalpur, Dera Ghazi Khan),{" "}
-              <strong>LESCO</strong> (Lahore, Kasur, Okara), <strong>FESCO</strong> (Faisalabad,
-              Sargodha, Jhang), <strong>GEPCO</strong> (Gujranwala, Sialkot, Gujrat) and{" "}
-              <strong>IESCO</strong> (Islamabad, Rawalpindi, Attock). In Khyber Pakhtunkhwa,{" "}
-              <strong>PESCO</strong> (Peshawar, Mardan, Swat), <strong>HAZECO</strong> across Hazara
-              and <strong>TESCO</strong> in the tribal districts. Sindh is served by{" "}
-              <strong>HESCO</strong> (Hyderabad, Nawabshah) and <strong>SEPCO</strong> (Sukkur,
-              Larkana), and Balochistan by <strong>QESCO</strong> (Quetta, Gwadar, Sibi). Karachi is
-              the exception — K-Electric bills on its own system and cannot be looked up here or
-              anywhere else outside ke.com.pk.
-            </p>
-
-            <h2>The charges underneath the total: FPA, GST, TV fee and the rest</h2>
-            <p>
-              Very little of a Pakistani electricity bill is the plain cost of the units. The line
-              that moves most is <strong>FPA</strong> — Fuel Price Adjustment, sometimes written{" "}
-              <strong>FCA</strong> — which tracks what furnace oil, coal and imported LNG actually
-              cost the generators that month, and which can be a credit as easily as a charge. Around
-              it sit the PTV <strong>TV fee</strong>, <strong>GST</strong> as a percentage, the
-              Financing Cost surcharge, <strong>meter rent</strong> where it applies, and income tax
-              for commercial and industrial accounts. Your duplicate shows all of them broken out,
-              along with the previous and current <strong>meter reading</strong>, the issue date and
-              the <strong>billing month</strong> — which is the fastest way to work out whether a
-              surprising total came from your usage or from a policy line.
-            </p>
-
-            <h2>Who does what: DISCOs, CPPA, NEPRA and the WAPDA name</h2>
-            <p>
-              The chain behind the bill is longer than most people need to care about. Generation
-              companies produce the power, the transmission network moves it, the{" "}
-              <strong>CPPA</strong> handles the purchasing arrangements that feed into tariff and
-              adjustment mechanics, <strong>NEPRA</strong> regulates and sets the rates, and your{" "}
-              <strong>DISCO</strong> delivers the electricity and issues the bill. WAPDA is the older
-              parent name that stuck in everyday speech. It is worth knowing the vocabulary only
-              because tariff notices and news coverage use it — day to day, the job is smaller: find
-              the reference number, check the units, watch the slab, pay before the due date.
-            </p>
-
-            <h2>What we do and do not do with your bill</h2>
-            <p>
-              PITC decides how a <strong>web bill</strong> renders; we pass your reference through and
-              show the result. Nothing is estimated here — not the <strong>unit price</strong>, not
-              the slab arithmetic, not the arrears. That matters when the document has to satisfy
-              someone else, because what you print carries the same structure and the same figures as
-              the copy your DISCO holds. It also sets the boundary: if a reading is wrong, we cannot
-              fix it, and the honest answer is to take it to your distribution company rather than to
-              a third-party site.
-            </p>
-
-            <h2>Reference number, consumer number, and what else is on the sheet</h2>
-            <p>
-              The <strong>reference number</strong> is the key to every <strong>bill check online</strong>{" "}
-              lookup, and because it belongs to the meter rather than to you, an old receipt from
-              years ago usually still works. Bills also carry the feeder name, the sub-division and
-              the <strong>connection type</strong> — single-phase or three-phase. Households can
-              mostly ignore the rest and watch kWh and slab tier, especially through the seasonal
-              swings when cooling or heating is running. Commercial and industrial consumers have
-              more to read: <strong>maximum demand</strong>, power factor, and separate time-of-use
-              registers.
-            </p>
-
-            <h2>Paying: wallets, bank apps, ATMs and counters</h2>
-            <p>
-              Once you have the amount, the <strong>reference number</strong> is the only thing any
-              payment channel asks for. <strong>JazzCash</strong> and <strong>Easypaisa</strong> cover
-              most of the country, including over <strong>*786#</strong> on a basic handset; NayaPay
-              and SadaPay work the same way; every mainstream banking app has a bill-payment section;
-              and ATMs and post office counters still take cash against the number. Whichever route
-              you use, keep the transaction ID until the payment shows up on the following month's
-              bill — that receipt is the only quick evidence you have if a payment goes astray.
-            </p>
-
-            <h2>Cutting the bill: timing, hardware and the slab boundary</h2>
-            <p>
-              If you are on a <strong>TOU</strong> meter, moving flexible load out of the evening{" "}
-              <strong>peak hours</strong> — water heating, laundry, a second air conditioner — is the
-              cheapest change available, because it costs nothing but attention. Everything else is
-              about reducing baseline <strong>units consumed</strong>: inverter cooling instead of
-              conventional, LED lighting, and insulation or shading where the heat is actually
-              getting in. The reason it pays to know roughly where your monthly total lands is the{" "}
-              <strong>slab rate</strong> structure — a household hovering just above a boundary gets
-              back more than the units saved, and is far less exposed when <strong>FPA</strong> rises.
-            </p>
-
-            <h2>MEPCO, LESCO, QESCO — the same task under different names</h2>
-            <p>
-              People arrive here searching for a <strong>MEPCO bill</strong>, a{" "}
-              <strong>LESCO duplicate bill</strong>, a <strong>FESCO online bill</strong>, an{" "}
-              <strong>IESCO bill check</strong>, a <strong>PESCO bill</strong> by reference number,{" "}
-              <strong>GEPCO bill online</strong>, HAZECO, a <strong>HESCO duplicate</strong>, a{" "}
-              <strong>SEPCO bill</strong>, <strong>QESCO bill check online</strong> or a{" "}
-              <strong>TESCO bill</strong> — and behind every one of those phrasings is a single task:
-              retrieve the official duplicate for a valid reference number. The neighbouring questions
-              are just as common. What is the <strong>unit rate</strong> now, what are the fixed and
-              minimum charges, why did a <strong>late payment surcharge</strong> appear, when is the{" "}
-              <strong>load shedding</strong> on this feeder, how does <strong>net metering</strong>{" "}
-              paperwork go, is <strong>solar</strong> worth it at these tariffs. We answer what can be
-              answered accurately — the bill itself, and how tariff, slabs, FPA and peak hours show up
-              on it — and point you at your DISCO for anything that requires access to your account.
-            </p>
+          <div className="hp-explain__list">
+            {EXPLAINERS.map((s, i) => (
+              <article
+                key={s.id}
+                id={s.id}
+                className={`hp-explain__row${i % 2 === 1 ? " hp-explain__row--flip" : ""}`}
+              >
+                <div className="hp-explain__figure">
+                  <Image
+                    src={s.art}
+                    alt={s.alt}
+                    width={1000}
+                    height={560}
+                    className="hp-explain__img"
+                    sizes="(max-width: 900px) 100vw, 46vw"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="hp-explain__body">
+                  <p className="hp-explain__num">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="hp-explain__title">{s.title}</h3>
+                  {s.body}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ═══ 9. CTA ═══ */}
+      {/* ═══ 9. FULL SITE INDEX ═══ */}
+      <HomeSiteIndex />
+
+      {/* ═══ 10. CTA ═══ */}
       <section className="section" style={{ paddingTop: 0, paddingBottom: "3rem" }}>
         <div className="section-inner">
           <div className="hp-cta">
