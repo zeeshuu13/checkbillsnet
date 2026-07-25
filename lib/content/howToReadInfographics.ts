@@ -6,3 +6,9 @@
 export const DISCO_HOW_TO_READ_INFOGRAPHIC: Record<string, string> = {
   mepco: "/how-to-understand-mepco-bill.png",
 };
+
+/** Per-DISCO "how to find your reference number" infographic images, same rule as above. */
+export const DISCO_REFERENCE_NUMBER_INFOGRAPHIC: Record<string, string> = {
+  mepco: "/How-to-find-reference-number.png",
+  lesco: "/How-to-find-reference-number-lesco.png",
+};

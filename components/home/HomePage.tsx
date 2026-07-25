@@ -28,7 +28,7 @@ import { HomeHero, QuickPills } from "./HomeHero";
 import { HomeSiteIndex } from "./HomeSiteIndex";
 import { DISCOS } from "@/lib/data/discos";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
-import { DISCO_HOW_TO_READ_INFOGRAPHIC } from "@/lib/content/howToReadInfographics";
+import { DISCO_HOW_TO_READ_INFOGRAPHIC, DISCO_REFERENCE_NUMBER_INFOGRAPHIC } from "@/lib/content/howToReadInfographics";
 
 /**
  * Company grid is interactive (filter + card selection) but below the fold —
@@ -332,8 +332,48 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
         </div>
       </section>
 
-      {/* ═══ 2a-ii. HOW TO READ YOUR BILL ═══ */}
-      <section className="section" aria-labelledby="how-to-read-title">
+      {/* ═══ 2a-ii. HOW TO FIND YOUR REFERENCE NUMBER ═══ */}
+      <section className="section" aria-labelledby="find-refno-title">
+        <div className="section-inner">
+          <div className="section-head section-head--center">
+            <p className="eyebrow">Step-by-step guide</p>
+            <h2 id="find-refno-title" className="section-title">
+              How to find your reference number
+            </h2>
+            <p className="section-deck">
+              The 10–14 digit reference number is the only thing this site needs — here&apos;s exactly where it
+              sits on the printed bill.
+            </p>
+          </div>
+          <div className="hp-howtoread">
+            <Link href="/mepco-bill-check/how-to-find-reference-number" className="hp-howtoread__figure">
+              <Image
+                src={DISCO_REFERENCE_NUMBER_INFOGRAPHIC.mepco}
+                alt="How to find the reference number on a MEPCO electricity bill — step-by-step infographic"
+                width={1536}
+                height={1024}
+                className="hp-howtoread__img"
+                sizes="(max-width: 700px) 100vw, 340px"
+              />
+              <span className="hp-howtoread__caption">MEPCO bill — reference number, located</span>
+            </Link>
+            <nav className="hp-howtoread__list" aria-label="How to find your reference number, by company">
+              <ul>
+                {DISCOS.map((d) => (
+                  <li key={d.id}>
+                    <Link href={`${billCheckLandingPath(d.id)}/how-to-find-reference-number`}>
+                      Find your {d.acronym} reference number
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 2a-iii. HOW TO READ YOUR BILL ═══ */}
+      <section className="section section--alt" aria-labelledby="how-to-read-title">
         <div className="section-inner">
           <div className="section-head section-head--center">
             <p className="eyebrow">Step-by-step guide</p>

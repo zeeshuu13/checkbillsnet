@@ -26,7 +26,7 @@ type Group = { heading: string; test: (p: string) => boolean };
 /* Ordered — first matching group wins, so narrower tests must come first. */
 const GROUPS: Group[] = [
   { heading: "Electricity bill check", test: (p) => /-bill-check$/.test(p) || p === "/" },
-  { heading: "Company guides", test: (p) => /-bill-check\/(how-to-read|load-shedding)$/.test(p) },
+  { heading: "Company guides", test: (p) => /-bill-check\/(how-to-read|load-shedding|how-to-find-reference-number)$/.test(p) },
   { heading: "Monthly bill pages", test: (p) => /-bill-(january|february|march|april|may|june|july|august|september|october|november|december)/.test(p) },
   { heading: "New connections & applications", test: (p) => p.startsWith("/enc-services") || p.startsWith("/new-connection") || p.startsWith("/track-application") || p.startsWith("/change-application") || /-new-connection|-track-application|-change-application/.test(p) },
   { heading: "Complaints & offices", test: (p) => p.startsWith("/complaints") || p.startsWith("/offices") },
@@ -62,14 +62,14 @@ function topicLabelFor(path: string): string {
     if (disco) return `${disco.acronym} bill check — ${disco.name}`;
   }
 
-  const guideMatch = path.match(/^\/([a-z]+)-bill-check\/(how-to-read|load-shedding)$/);
+  const guideMatch = path.match(/^\/([a-z]+)-bill-check\/(how-to-read|load-shedding|how-to-find-reference-number)$/);
   if (guideMatch) {
     const id = discoIdFromBillCheckSegment(`${guideMatch[1]}-bill-check`);
     const disco = id ? getDiscoBySlug(id) : null;
     if (disco) {
-      return guideMatch[2] === "how-to-read"
-        ? `How to read your ${disco.acronym} bill`
-        : `${disco.acronym} load shedding schedule`;
+      if (guideMatch[2] === "how-to-read") return `How to read your ${disco.acronym} bill`;
+      if (guideMatch[2] === "load-shedding") return `${disco.acronym} load shedding schedule`;
+      return `Find your ${disco.acronym} reference number`;
     }
   }
 

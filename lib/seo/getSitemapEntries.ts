@@ -179,6 +179,7 @@ export function getDiscoSitemapEntries(): MetadataRoute.Sitemap {
   const billCheckMod = gitLastModified("app/(public)/billcheck/[billCheck]/page.tsx", now);
   const howToReadMod = gitLastModified("app/(public)/billcheck/[billCheck]/how-to-read/page.tsx", now);
   const loadSheddingMod = gitLastModified("app/(public)/billcheck/[billCheck]/load-shedding/page.tsx", now);
+  const referenceNumberMod = gitLastModified("app/(public)/billcheck/[billCheck]/how-to-find-reference-number/page.tsx", now);
   const complaintsMod = gitLastModified("app/(public)/complaints/[discoId]/page.tsx", now);
   const officesMod = gitLastModified("app/(public)/offices/[discoId]/page.tsx", now);
   const newConnMod = gitLastModified("app/(public)/new-connection/[disco]/page.tsx", now);
@@ -190,6 +191,7 @@ export function getDiscoSitemapEntries(): MetadataRoute.Sitemap {
     push(`/${d.id}-bill-check`, 0.9, "weekly", billCheckMod);
     push(`/${d.id}-bill-check/how-to-read`, 0.78, "monthly", howToReadMod);
     push(`/${d.id}-bill-check/load-shedding`, 0.78, "weekly", loadSheddingMod);
+    push(`/${d.id}-bill-check/how-to-find-reference-number`, 0.76, "monthly", referenceNumberMod);
     push(`/complaints/${d.id}`, 0.8, "monthly", complaintsMod);
     push(`/offices/${d.id}`, 0.78, "monthly", officesMod);
     // Canonical pretty URLs (see next.config.ts serviceRewrites) — the underlying

@@ -141,6 +141,7 @@ const nextConfig: NextConfig = {
         { source: `/${seg}/bill`,         destination: `/billcheck/${seg}/bill` },
         { source: `/${seg}/how-to-read`,  destination: `/billcheck/${seg}/how-to-read` },
         { source: `/${seg}/load-shedding`,destination: `/billcheck/${seg}/load-shedding` },
+        { source: `/${seg}/how-to-find-reference-number`, destination: `/billcheck/${seg}/how-to-find-reference-number` },
       ];
     });
 

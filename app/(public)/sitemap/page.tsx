@@ -298,8 +298,8 @@ export default function SitemapPage() {
             </h2>
             <p className="sitemap-page__note">
               Open your company page, then enter your reference number. Duplicate bill lookup uses the official
-              PITC flow. Each DISCO also has a <em>How to read your bill</em> and <em>Load shedding schedule</em>{" "}
-              sub-page.
+              PITC flow. Each DISCO also has a <em>How to read your bill</em>, <em>Find reference number</em>, and{" "}
+              <em>Load shedding schedule</em> sub-page.
             </p>
             <ul className="sitemap-page__list sitemap-page__list--disco">
               {DISCOS.map((d) => (
@@ -310,6 +310,8 @@ export default function SitemapPage() {
                   </Link>
                   {" · "}
                   <Link href={`${billCheckLandingPath(d.id)}/how-to-read`}>how to read</Link>
+                  {" · "}
+                  <Link href={`${billCheckLandingPath(d.id)}/how-to-find-reference-number`}>reference number</Link>
                   {" · "}
                   <Link href={`${billCheckLandingPath(d.id)}/load-shedding`}>load shedding</Link>
                 </li>

@@ -259,6 +259,14 @@ export function discoHowToReadLede(id: string): string {
   return `An ${e.acronym} bill packs consumer details, meter readings, tariff codes, and surcharge line items onto one page using layout conventions specific to the PITC billing system — this walks through what each section means, in order.`;
 }
 
+export function discoReferenceNumberLede(id: string): string {
+  const e = getDiscoEntity(id);
+  if (!e) return "";
+  return `Every ${e.acronym} bill printed for a consumer in ${e.regions
+    .slice(0, 2)
+    .join(" or ")} carries a 10-to-14-digit reference number in the "Consumer Detail" box near the top-left corner — that number, not the consumer ID, is what any online bill checker (including this one) uses to pull up the duplicate.`;
+}
+
 /** Organization-level `knowsAbout` list — feeds Organization JSON-LD. */
 export function knowsAboutList(): string[] {
   return [
