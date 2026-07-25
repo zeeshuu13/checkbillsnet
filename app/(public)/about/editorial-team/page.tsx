@@ -54,6 +54,11 @@ export default function EditorialTeamPage() {
     mainEntity: {
       "@type": "Organization",
       "@id": `${base}/#organization`,
+      /* `name` and `url` repeated here on purpose: this page emits no other Organization
+         node, so without them the node resolves to nothing more than an @id and a list of
+         departments — an Organization with no name. */
+      name: "CheckBills.net",
+      url: base,
       department: TEAM.map((t) => ({
         "@type": "OrganizationRole",
         roleName: t.role,
