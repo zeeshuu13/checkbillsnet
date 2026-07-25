@@ -15,12 +15,15 @@ import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 
-const HOME_TITLE = "Electricity Bill Check Online Pakistan";
+const HOME_TITLE = "Electricity Bill Check Online Pakistan | MEPCO, LESCO and All DISCOs";
 const HOME_DESC =
   "Enter the reference number from your bill and the official duplicate opens — every Pakistani DISCO. Read it, print it, save the PDF. No account, no fee.";
 
 export const metadata: Metadata = {
-  title: HOME_TITLE,
+  /* `absolute` bypasses the root layout's "%s | CheckBills.net" template — this title already
+     carries the DISCO qualifier, and letting the template append the brand as well would push
+     the tag past 85 characters. */
+  title: { absolute: HOME_TITLE },
   description: HOME_DESC,
   other: { publisher: "CheckBills.net" },
   alternates: { canonical: base },
