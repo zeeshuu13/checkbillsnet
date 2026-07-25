@@ -8,6 +8,8 @@ import { IconChevronDown } from "@/components/icons/SvgIcon";
 import { DISCOS, discoLogoUrl } from "@/lib/data/discos";
 import { billCheckBillPath, billCheckLandingPath, billCheckSegmentForDiscoId } from "@/lib/seo/billCheck";
 import { HOME_IMAGES } from "@/lib/content/homeImages";
+import { ReferenceHistoryInput } from "@/components/forms/ReferenceHistoryInput";
+import { saveReferenceHistory } from "@/lib/referenceHistory";
 
 function digitsOnly(s: string) { return s.replace(/\D/g, ""); }
 function refOk(ref: string) { return ref.length >= 10 && ref.length <= 14; }
@@ -35,6 +37,9 @@ export function HomeHero() {
       return;
     }
     if (ref) {
+      /* Remember the number *before* opening the tab so the chip is already there
+         when the user comes back to check a second connection. */
+      saveReferenceHistory(ref);
       window.open(
         `${billCheckBillPath(selectedDisco.id)}?refno=${encodeURIComponent(ref)}`,
         "_blank",
@@ -92,11 +97,14 @@ export function HomeHero() {
           <form onSubmit={onSubmit}>
             <div className="hp-search-card__field">
               <label className="hp-search-card__label" htmlFor="refno">Reference number</label>
-              <input
-                id="refno" className="hp-search-card__input"
-                type="text" inputMode="numeric" autoComplete="off" maxLength={14}
+              <ReferenceHistoryInput
+                id="refno"
+                className="hp-search-card__input"
                 placeholder="e.g. 04141234567890"
-                value={value} onChange={e => { setValue(e.target.value); setErr(""); }}
+                value={value}
+                onValueChange={(next) => { setValue(next); setErr(""); }}
+                recentLabel="Recently checked"
+                clearLabel="Clear"
               />
               <p className="hp-search-card__hint">
                 Top-left of your printed bill, 10–14 digits
