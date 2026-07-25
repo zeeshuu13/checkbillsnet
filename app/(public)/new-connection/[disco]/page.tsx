@@ -6,6 +6,7 @@ import { ENC_COMPANIES, getEncCompanyById, getEncApplyUrl, encNewConnLede } from
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { ogImages } from "@/lib/seo/ogTwitter";
+import { EncDiscoSpecifics } from "@/components/enc/EncDiscoSpecifics";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -125,6 +126,8 @@ export default async function NewConnectionDiscoPage({ params }: Props) {
         <span>›</span>
         <span>{company.acronym}</span>
       </nav>
+
+      <EncDiscoSpecifics company={company} flow="new-connection" />
 
       {/* Hero banner */}
       <div style={{ background: "linear-gradient(135deg, var(--accent-wash) 0%, rgba(37,99,235,.06) 100%)", borderBottom: "1px solid var(--border)" }}>

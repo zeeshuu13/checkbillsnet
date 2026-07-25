@@ -2750,6 +2750,46 @@ html.bill-route .site-footer { display:none!important; }
   border-radius:var(--r-lg);
   border:1px solid var(--border-2); box-shadow:var(--sh-sm);
 }
+/* Per-DISCO ENC differentiator block — see components/enc/EncDiscoSpecifics.tsx */
+.enc-specifics {
+  max-width: 820px; margin: 1.75rem auto; padding: 1.5rem 1.75rem;
+  background: var(--surface); border: 1px solid var(--border-2);
+  border-left: 4px solid var(--accent); border-radius: 0 var(--r-md) var(--r-md) 0;
+  box-shadow: var(--sh-sm);
+}
+.enc-specifics__eyebrow {
+  margin: 0 0 .3rem; font-family: var(--font-head);
+  font-size: .7rem; font-weight: 700; color: var(--accent);
+  text-transform: uppercase; letter-spacing: .09em;
+}
+.enc-specifics__title {
+  margin: 0 0 1.1rem; font-family: var(--font-head);
+  font-size: 1.2rem; font-weight: 700; color: var(--ink); line-height: 1.25;
+}
+.enc-specifics__list { margin: 0; display: grid; gap: .85rem; }
+.enc-specifics__row { display: grid; gap: .15rem; }
+@media (min-width: 620px) {
+  .enc-specifics__row { grid-template-columns: 11rem 1fr; gap: 1rem; align-items: start; }
+}
+.enc-specifics__row dt {
+  font-family: var(--font-head); font-size: .78rem; font-weight: 700;
+  color: var(--text-3); text-transform: uppercase; letter-spacing: .05em;
+  padding-top: .1rem;
+}
+.enc-specifics__row dd {
+  margin: 0; font-size: .94rem; line-height: 1.7; color: var(--text-2);
+}
+.enc-specifics__row dd a { color: var(--accent); font-weight: 600; }
+.enc-specifics__mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .9em; background: var(--bg); padding: .05rem .3rem; border-radius: var(--r-sm);
+}
+.enc-specifics__hub {
+  margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--border-2);
+  font-size: .9rem; line-height: 1.7; color: var(--text-3);
+}
+.enc-specifics__hub a { color: var(--accent); font-weight: 600; }
+
 /* Direct-answer callout above the infographic — scannable for readers, extractable for
    answer engines that lift a single self-contained paragraph. */
 .disco-quickanswer {

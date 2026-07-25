@@ -7,6 +7,7 @@ import TrackApplicationClient from "@/components/enc/TrackApplicationClient";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { ogImages } from "@/lib/seo/ogTwitter";
+import { EncDiscoSpecifics } from "@/components/enc/EncDiscoSpecifics";
 
 export async function generateStaticParams() {
   return ENC_COMPANIES.map((c) => ({ disco: c.id }));
@@ -115,6 +116,8 @@ export default async function TrackDiscoPage({ params }: Props) {
         <span>›</span>
         <span>{company.acronym}</span>
       </nav>
+
+      <EncDiscoSpecifics company={company} flow="track-application" />
 
       {/* ── Tracker Tool ── */}
       {company.supportsEncTrack ? (
