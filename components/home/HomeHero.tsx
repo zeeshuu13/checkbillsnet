@@ -124,7 +124,7 @@ export function QuickPills() {
             if (!d || !seg) return null;
             return (
               <Link key={id} href={`/${seg}`} className="hp-pill">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- tiny local PNG; the optimizer adds nothing */}
                 <img
                   src={discoLogoUrl(d.id)}
                   alt=""
@@ -132,7 +132,8 @@ export function QuickPills() {
                   width={20}
                   height={20}
                   className="hp-pill__logo"
-                  onError={(e) => { e.currentTarget.style.display = "none"; }}
+                  loading="lazy"
+                  decoding="async"
                 />
                 {d.acronym} Bill
               </Link>
