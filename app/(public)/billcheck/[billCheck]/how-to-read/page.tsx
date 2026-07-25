@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { BillCheckInterlinkBand } from "@/components/interlink/BillCheckInterlinkBand";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
+import { ZoomableInfographic } from "@/components/seo/ZoomableInfographic";
 import { getDiscoBySlug } from "@/lib/data/discos";
 import { allBillCheckSegments, discoIdFromBillCheckSegment, billCheckLandingPath } from "@/lib/seo/billCheck";
 import { discoHowToReadLede } from "@/lib/seo/topicalAuthority";
@@ -83,13 +83,12 @@ export default async function DiscoHowToReadPage({ params }: Props) {
         <p className="legal-page__p disco-lede">{discoHowToReadLede(disco.id)}</p>
 
         {DISCO_HOW_TO_READ_INFOGRAPHIC[disco.id] ? (
-          <Image
+          <ZoomableInfographic
             src={DISCO_HOW_TO_READ_INFOGRAPHIC[disco.id]}
             alt={`Step-by-step infographic: how to read your ${disco.acronym} electricity bill and check it on the bill check website`}
             width={1024}
             height={1536}
             className="disco-howtoread__infographic"
-            sizes="(max-width: 700px) 100vw, 700px"
           />
         ) : null}
 

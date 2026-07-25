@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { BillCheckInterlinkBand } from "@/components/interlink/BillCheckInterlinkBand";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
+import { ZoomableInfographic } from "@/components/seo/ZoomableInfographic";
 import { getDiscoBySlug } from "@/lib/data/discos";
 import { allBillCheckSegments, discoIdFromBillCheckSegment, billCheckLandingPath, billCheckBillPath } from "@/lib/seo/billCheck";
 import { discoReferenceNumberLede } from "@/lib/seo/topicalAuthority";
@@ -83,13 +83,12 @@ export default async function DiscoReferenceNumberPage({ params }: Props) {
         <p className="legal-page__p disco-lede">{discoReferenceNumberLede(disco.id)}</p>
 
         {infographic ? (
-          <Image
+          <ZoomableInfographic
             src={infographic}
             alt={`How to find the reference number on a ${disco.acronym} electricity bill — step-by-step infographic`}
             width={1536}
             height={1024}
             className="disco-howtoread__infographic"
-            sizes="(max-width: 700px) 100vw, 700px"
           />
         ) : null}
 

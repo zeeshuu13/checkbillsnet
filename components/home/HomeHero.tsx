@@ -94,7 +94,16 @@ export function HomeHero() {
                 placeholder="e.g. 04141234567890"
                 value={value} onChange={e => { setValue(e.target.value); setErr(""); }}
               />
-              <p className="hp-search-card__hint">Top-left of your printed bill, 10–14 digits</p>
+              <p className="hp-search-card__hint">
+                Top-left of your printed bill, 10–14 digits
+                {" "}
+                <Link
+                  href={`${billCheckLandingPath(selectedDisco.id)}/how-to-find-reference-number`}
+                  className="hp-search-card__find-link"
+                >
+                  Find reference number?
+                </Link>
+              </p>
             </div>
             <div className="hp-search-card__field">
               <label className="hp-search-card__label" htmlFor="disco-btn">Distribution company</label>

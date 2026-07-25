@@ -108,8 +108,8 @@ export function SiteFooter() {
                 src="/checkbills-net-mark.svg"
                 alt=""
                 aria-hidden="true"
-                width={34}
-                height={34}
+                width={36}
+                height={36}
                 className="site-footer__mark"
               />
               <span className="site-footer__wordmark">
