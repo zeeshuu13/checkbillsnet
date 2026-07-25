@@ -36,12 +36,18 @@ import { DISCO_HOW_TO_READ_INFOGRAPHIC, DISCO_REFERENCE_NUMBER_INFOGRAPHIC } fro
  */
 const HomeCompanies = dynamic(() => import("./HomeCompanies").then(m => m.HomeCompanies), {
   ssr: true,
+  /*
+    Skeleton only — deliberately carries no `id` or heading. It previously duplicated
+    HomeCompanies' own `id="companies"` and `id="companies-title"`, so the rendered home
+    page contained each id twice: `aria-labelledby="companies-title"` resolved
+    ambiguously and the `/#companies` anchor had two possible targets.
+  */
   loading: () => (
-    <section className="section" id="companies" aria-labelledby="companies-title">
+    <section className="section" aria-hidden="true">
       <div className="section-inner">
         <div className="section-head section-head--center">
-          <p className="eyebrow">All Supported Companies</p>
-          <h2 id="companies-title" className="section-title">All Pakistan DISCOs</h2>
+          <span className="sk sk--line" style={{ width: "12rem", height: ".8rem", margin: "0 auto" }} />
+          <span className="sk sk--line" style={{ width: "min(100%, 22rem)", height: "1.9rem", margin: ".7rem auto 0" }} />
         </div>
       </div>
     </section>

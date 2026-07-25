@@ -92,8 +92,7 @@ export default async function UrduNewConnectionDiscoPage({ params }: Props) {
 
       <div style={{ maxWidth: 820, margin: "0 auto", padding: "2rem 1.5rem 4rem", direction: "rtl", fontFamily: "var(--font-urdu, var(--font-head))" }}>
         <span className="eyebrow">{company.urduAcronym} — نئی بجلی کنکشن</span>
-        <h1 className="section-title" style={{ fontFamily: "var(--font-urdu, var(--font-head))" }}>
-          ⚡ {company.urduAcronym} نئی بجلی کنکشن — آن لائن درخواست
+        <h1 className="section-title" style={{ fontFamily: "var(--font-urdu, var(--font-head))" }}><span aria-hidden="true">⚡</span>{" "}{company.urduAcronym} نئی بجلی کنکشن — آن لائن درخواست
         </h1>
         <p className="section-deck" style={{ marginBottom: "2rem", fontFamily: "var(--font-urdu, var(--font-head))" }}>
           {encNewConnLedeUr(company)}
@@ -153,7 +152,7 @@ export default async function UrduNewConnectionDiscoPage({ params }: Props) {
         </h2>
         <ul style={{ paddingRight: "1.5rem", paddingLeft: 0, color: "var(--text-2)", lineHeight: 2.1, fontSize: ".95rem" }}>
           {REQUIRED_DOCS_UR.map((doc) => (
-            <li key={doc}>✅ {doc}</li>
+            <li key={doc}><span aria-hidden="true">✅</span>{" "}{doc}</li>
           ))}
         </ul>
 

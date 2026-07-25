@@ -123,15 +123,15 @@ export default async function TrackDiscoPage({ params }: Props) {
       {company.supportsEncTrack ? (
         <TrackApplicationClient
           defaultCompany={company.companyValue ?? ""}
-          pageTitle={`🔍 Track ${company.acronym} Application Status`}
+          pageTitle={`Track ${company.acronym} Application Status`}
           pageDesc={`Check the live status of your ${company.acronym} new electricity connection or change application. Enter your Tracking ID or CNIC — results appear in seconds.`}
         />
       ) : (
         <div style={{ maxWidth: 700, margin: "0 auto", padding: "2rem 1.5rem 1rem" }}>
           <span className="eyebrow">{company.acronym} — Application Tracking</span>
-          <h1 className="section-title">🔍 Track {company.acronym} Application</h1>
+          <h1 className="section-title"><span aria-hidden="true">🔍</span>{" "}Track {company.acronym} Application</h1>
           <div style={{ background: "#fef3c7", border: "1px solid #f59e0b", borderRadius: "var(--r-sm)", padding: "1rem 1.25rem", marginBottom: "1.5rem" }}>
-            <p style={{ fontWeight: 700, color: "#92400e", margin: "0 0 .4rem" }}>⚠️ {company.acronym} uses a separate portal</p>
+            <p style={{ fontWeight: 700, color: "#92400e", margin: "0 0 .4rem" }}><span aria-hidden="true">⚠️</span>{" "}{company.acronym} uses a separate portal</p>
             <p style={{ margin: "0 0 .6rem", color: "#78350f", fontSize: ".9rem", lineHeight: 1.65 }}>{company.portalNote}</p>
             {company.alternatePortal && (
               <a href={company.alternatePortal} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", fontWeight: 700, fontSize: ".9rem" }}>
@@ -147,13 +147,12 @@ export default async function TrackDiscoPage({ params }: Props) {
         <div style={{ maxWidth: 820, margin: "0 auto", padding: "1.75rem 1.5rem" }}>
           <span className="eyebrow">Application Tracking Guide — {company.acronym}</span>
           {/* h2, not h1 — TrackApplicationClient above already owns this page's single h1. */}
-          <h2 className="section-title" style={{ marginBottom: ".6rem" }}>
-            🔍 {company.acronym} Application Tracking — Complete Guide
+          <h2 className="section-title" style={{ marginBottom: ".6rem" }}><span aria-hidden="true">🔍</span>{" "}{company.acronym} Application Tracking — Complete Guide
           </h2>
           <p className="section-deck">{encTrackLede(company)}</p>
           {company.helpline && (
             <div style={{ marginTop: "1rem", display: "inline-flex", alignItems: "center", gap: ".5rem", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--r-full)", padding: ".4rem 1rem", fontSize: ".85rem", color: "var(--text-2)" }}>
-              <span>📞</span>
+              <span><span aria-hidden="true">📞</span>{" "}</span>
               <span>{company.acronym} Helpline:</span>
               <a href={`tel:${company.helpline}`} style={{ color: "var(--accent)", fontWeight: 700 }}>{company.helpline}</a>
             </div>
@@ -185,7 +184,7 @@ export default async function TrackDiscoPage({ params }: Props) {
         </div>
         <div style={{ background: "var(--accent-wash)", border: "1px solid rgba(14,165,164,.25)", borderRadius: "var(--r-sm)", padding: "1rem 1.25rem" }}>
           <p style={{ margin: 0, color: "var(--accent-deep)", fontSize: ".88rem", lineHeight: 1.7 }}>
-            <strong>💡 Pro tip:</strong> If you can't find your Tracking ID, try your CNIC. The system links all applications submitted under your identity card number, so you'll see all pending and completed applications at once.
+            <strong><span aria-hidden="true">💡</span>{" "}Pro tip:</strong> If you can't find your Tracking ID, try your CNIC. The system links all applications submitted under your identity card number, so you'll see all pending and completed applications at once.
           </p>
         </div>
 
@@ -366,7 +365,7 @@ export default async function TrackDiscoPage({ params }: Props) {
         <h2 style={h2Style}>About {company.name} ({company.acronym})</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "1rem" }}>
           <div style={cardStyle}>
-            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem", fontSize: ".93rem" }}>🏢 Company Overview</p>
+            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem", fontSize: ".93rem" }}><span aria-hidden="true">🏢</span>{" "}Company Overview</p>
             <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: 0, fontSize: ".88rem" }}>
               {company.name} is one of Pakistan's electricity distribution companies operating as a WAPDA successor entity.
               Regulated by NEPRA, {company.acronym} is responsible for the supply, distribution, and connection services
@@ -374,7 +373,7 @@ export default async function TrackDiscoPage({ params }: Props) {
             </p>
           </div>
           <div style={cardStyle}>
-            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem", fontSize: ".93rem" }}>📍 Service Areas</p>
+            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem", fontSize: ".93rem" }}><span aria-hidden="true">📍</span>{" "}Service Areas</p>
             <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: 0, fontSize: ".88rem" }}>
               {company.regions.join(", ")} and surrounding districts. {company.acronym} manages electricity infrastructure
               and new connection requests for all towns, union councils, and rural areas within these regions.
@@ -382,7 +381,7 @@ export default async function TrackDiscoPage({ params }: Props) {
           </div>
           {company.helpline && (
             <div style={{ ...cardStyle, background: "var(--accent-wash)", border: "1px solid rgba(14,165,164,.25)" }}>
-              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem", fontSize: ".93rem" }}>📞 Customer Helpline</p>
+              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem", fontSize: ".93rem" }}><span aria-hidden="true">📞</span>{" "}Customer Helpline</p>
               <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: "0 0 .6rem", fontSize: ".88rem" }}>
                 For application status queries, demand notice issues, billing complaints, or to escalate a stalled application:
               </p>

@@ -44,7 +44,7 @@ export default function ChangeApplicationPage() {
 
       <div style={{ maxWidth: 820, margin: "0 auto", padding: "2.5rem 1.5rem 4rem" }}>
         <span className="eyebrow">Change Application — Electricity Connection</span>
-        <h1 className="section-title">🔄 Change Application — Name, Tariff &amp; Load</h1>
+        <h1 className="section-title"><span aria-hidden="true">🔄</span>{" "}Change Application — Name, Tariff &amp; Load</h1>
         <p className="section-deck" style={{ marginBottom: "2.5rem" }}>
           Apply for a change on your existing electricity meter connection in Pakistan. Whether you need to transfer
           ownership, update the tariff category, or enhance your sanctioned load — select your electricity company
@@ -61,7 +61,7 @@ export default function ChangeApplicationPage() {
               href={`/${c.id}-change-application`}
               style={{ display: "block", padding: "1rem 1.25rem", background: "var(--bg-alt)", borderRadius: "var(--r-sm)", border: "1px solid var(--border)", color: "inherit", textDecoration: "none" }}
             >
-              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .25rem", fontSize: ".95rem" }}>🔄 {c.acronym} Change Application</p>
+              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .25rem", fontSize: ".95rem" }}><span aria-hidden="true">🔄</span>{" "}{c.acronym} Change Application</p>
               <p style={{ fontSize: ".8rem", color: "var(--text-3)", margin: "0 0 .5rem" }}>{c.regions.slice(0, 2).join(", ")}</p>
               <span style={{ fontSize: ".8rem", color: "var(--accent)", fontWeight: 600 }}>View Guide & Apply →</span>
             </Link>

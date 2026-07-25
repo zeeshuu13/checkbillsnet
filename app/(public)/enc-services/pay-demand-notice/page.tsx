@@ -36,8 +36,7 @@ export default function PayDemandNoticePage() {
       </div>
 
       <div style={{ maxWidth: 580, margin: "1.5rem auto 0", padding: "0 1.25rem" }}>
-        <div style={{ background: "#fef3c7", border: "1.5px solid #f59e0b", borderRadius: "var(--r-md)", padding: ".75rem 1rem", fontSize: ".88rem", color: "#92400e", marginBottom: "1.5rem" }}>
-          ⚠ <strong>LESCO Customers Only:</strong> Online demand notice payment is currently available exclusively for LESCO. Other DISCOs must pay at a designated bank.
+        <div style={{ background: "#fef3c7", border: "1.5px solid #f59e0b", borderRadius: "var(--r-md)", padding: ".75rem 1rem", fontSize: ".88rem", color: "#92400e", marginBottom: "1.5rem" }}><span aria-hidden="true">⚠</span>{" "}<strong>LESCO Customers Only:</strong> Online demand notice payment is currently available exclusively for LESCO. Other DISCOs must pay at a designated bank.
         </div>
       </div>
 

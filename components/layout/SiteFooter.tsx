@@ -136,7 +136,12 @@ export function SiteFooter() {
           <div className="site-footer__cols">
             {GROUPS.map((g) => (
               <nav key={g.heading} aria-label={g.heading}>
-                <h3 className="site-footer__heading">{g.heading}</h3>
+                {/*
+                  h2, not h3: these are top-level groups inside the footer landmark, and on
+                  pages whose only other heading is the h1 (the ENC tool pages, where the
+                  tool component owns the h1) an h3 here produced an h1 -> h3 skip.
+                */}
+                <h2 className="site-footer__heading">{g.heading}</h2>
                 <ul className="site-footer__links">
                   {g.links.map((l) => (
                     <li key={l.href}>

@@ -158,7 +158,7 @@ export default function TrackApplicationClient({
             </div>
 
             {company && COMPANY_NOTES[company] && (
-              <div className="enc-company-note">⚠ {COMPANY_NOTES[company]}</div>
+              <div className="enc-company-note"><span aria-hidden="true">⚠</span>{" "}{COMPANY_NOTES[company]}</div>
             )}
 
             {appType === "new" && (
@@ -213,7 +213,7 @@ export default function TrackApplicationClient({
       {resultHtml !== null && (
         <div className="enc-result-section" ref={resultRef}>
           <div className="enc-result-topbar">
-            <span className="enc-result-label">📋 Application Status</span>
+            <span className="enc-result-label"><span aria-hidden="true">📋</span>{" "}Application Status</span>
             <div style={{ display: "flex", gap: ".5rem" }}>
               <button className="enc-result-btn" onClick={printResult}>🖨 Print</button>
               <button className="enc-result-btn enc-result-btn--close" onClick={() => setResultHtml(null)}>✕ New Search</button>

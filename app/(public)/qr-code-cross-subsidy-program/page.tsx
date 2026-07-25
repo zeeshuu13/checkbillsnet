@@ -86,7 +86,7 @@ export default function QrCodeCrossSubsidyPage() {
         {/* HERO */}
         <section className="css-hero" aria-labelledby="qr-hero-title">
           <div>
-            <span className="css-hero__eyebrow">📱 QR Scan · PITC Cross Subsidy Program</span>
+            <span className="css-hero__eyebrow"><span aria-hidden="true">📱</span>{" "}QR Scan · PITC Cross Subsidy Program</span>
             <h1 id="qr-hero-title" className="css-hero__title">
               QR Code Cross Subsidy Program — Scan &amp; Check Eligibility Instantly
             </h1>

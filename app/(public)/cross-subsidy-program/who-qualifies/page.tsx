@@ -49,7 +49,7 @@ export default function CrossSubsidyWhoQualifiesPage() {
 
         <section className="css-hero" aria-labelledby="wq-hero-title">
           <div>
-            <span className="css-hero__eyebrow">📋 Eligibility Rules</span>
+            <span className="css-hero__eyebrow"><span aria-hidden="true">📋</span>{" "}Eligibility Rules</span>
             <h1 id="wq-hero-title" className="css-hero__title">
               Who qualifies for the Cross Subsidy Program?
             </h1>

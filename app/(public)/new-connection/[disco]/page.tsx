@@ -133,7 +133,7 @@ export default async function NewConnectionDiscoPage({ params }: Props) {
       <div style={{ background: "linear-gradient(135deg, var(--accent-wash) 0%, rgba(37,99,235,.06) 100%)", borderBottom: "1px solid var(--border)" }}>
         <div style={{ maxWidth: 820, margin: "0 auto", padding: "2rem 1.5rem" }}>
           <span className="eyebrow">{company.supportsEncNewConn ? "Official Application Portal" : "Application Guide"} — {company.acronym}</span>
-          <h1 className="section-title" style={{ marginBottom: ".6rem" }}>⚡ {company.acronym} New Electricity Connection — Apply Online</h1>
+          <h1 className="section-title" style={{ marginBottom: ".6rem" }}><span aria-hidden="true">⚡</span>{" "}{company.acronym} New Electricity Connection — Apply Online</h1>
           <p className="section-deck">{encNewConnLede(company)}</p>
           {/* Quick facts strip */}
           <div style={{ display: "flex", gap: ".75rem", marginTop: "1.25rem", flexWrap: "wrap" }}>
@@ -265,14 +265,14 @@ export default async function NewConnectionDiscoPage({ params }: Props) {
         <div style={{ display: "flex", flexDirection: "column", gap: ".9rem" }}>
           {REQUIRED_DOCS.map(({ doc, detail }) => (
             <div key={doc} style={{ ...bCard, borderLeft: "4px solid var(--accent)", borderRadius: "var(--r-sm)" }}>
-              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .35rem", fontSize: ".95rem" }}>✅ {doc}</p>
+              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .35rem", fontSize: ".95rem" }}><span aria-hidden="true">✅</span>{" "}{doc}</p>
               <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: 0, fontSize: ".9rem" }}>{detail}</p>
             </div>
           ))}
         </div>
         <div style={{ background: "#fef3c7", border: "1px solid #f59e0b", borderRadius: "var(--r-sm)", padding: ".9rem 1.1rem", marginTop: "1rem" }}>
           <p style={{ margin: 0, color: "#78350f", fontSize: ".88rem", lineHeight: 1.7 }}>
-            <strong>⚠️ Important:</strong> If your property ownership documents are in someone else's name (e.g., a parent, a landlord, or a deceased family member), {company.acronym} requires either a NOC from the actual owner or a copy of the inheritance succession certificate. Don't assume a verbal agreement is sufficient — it's not.
+            <strong><span aria-hidden="true">⚠️</span>{" "}Important:</strong> If your property ownership documents are in someone else's name (e.g., a parent, a landlord, or a deceased family member), {company.acronym} requires either a NOC from the actual owner or a copy of the inheritance succession certificate. Don't assume a verbal agreement is sufficient — it's not.
           </p>
         </div>
 
@@ -340,7 +340,7 @@ export default async function NewConnectionDiscoPage({ params }: Props) {
         </p>
         <div style={{ background: "var(--accent-wash)", border: "1px solid rgba(14,165,164,.25)", borderRadius: "var(--r-sm)", padding: ".9rem 1.1rem" }}>
           <p style={{ margin: 0, color: "var(--accent-deep)", fontSize: ".88rem", lineHeight: 1.7 }}>
-            <strong>💡 Tip:</strong> You are not required to pay anything before the Demand Notice is issued. If anyone
+            <strong><span aria-hidden="true">💡</span>{" "}Tip:</strong> You are not required to pay anything before the Demand Notice is issued. If anyone
             asks for advance fees at the {company.acronym} office or at the surveyor level, report it to the helpline at{" "}
             <strong>{company.helpline ?? "the official helpline"}</strong> — that is not a legitimate {company.acronym} charge.
           </p>
@@ -351,14 +351,14 @@ export default async function NewConnectionDiscoPage({ params }: Props) {
         <h2 style={h2Sty}>About {company.name} ({company.acronym})</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "1rem" }}>
           <div style={bCard}>
-            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}>🏢 Who They Are</p>
+            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}><span aria-hidden="true">🏢</span>{" "}Who They Are</p>
             <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: 0, fontSize: ".9rem" }}>
               {company.name} is one of Pakistan's electricity distribution companies — a successor entity to WAPDA, now
               regulated by NEPRA. It holds the exclusive licence to distribute electricity across its territory.
             </p>
           </div>
           <div style={bCard}>
-            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}>📍 Service Territory</p>
+            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}><span aria-hidden="true">📍</span>{" "}Service Territory</p>
             <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: 0, fontSize: ".9rem" }}>
               {company.regions.join(", ")} and surrounding districts. All new connection applications in this territory
               must go through {company.acronym} — no alternate licensed distributor exists for this area.
@@ -366,7 +366,7 @@ export default async function NewConnectionDiscoPage({ params }: Props) {
           </div>
           {company.helpline && (
             <div style={{ ...bCard, background: "var(--accent-wash)", border: "1px solid rgba(14,165,164,.25)" }}>
-              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}>📞 Helpline</p>
+              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}><span aria-hidden="true">📞</span>{" "}Helpline</p>
               <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: "0 0 .5rem", fontSize: ".9rem" }}>
                 For application queries, stalled cases, or to escalate a complaint:
               </p>

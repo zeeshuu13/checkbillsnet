@@ -114,7 +114,7 @@ export default function EncServicesPage() {
         <div className="enc-services-grid">
           {SERVICES.map((s) => (
             <Link key={s.href} href={s.href} className="enc-service-card">
-              <span className="enc-service-card__icon">{s.icon}</span>
+              <span className="enc-service-card__icon" aria-hidden="true">{s.icon}</span>
               <h2 className="enc-service-card__title">{s.title}</h2>
               <p className="enc-service-card__desc">{s.en}</p>
               <span className="enc-service-card__cta">Open →</span>

@@ -49,7 +49,7 @@ export default function CrossSubsidyBenefitsPage() {
 
         <section className="css-hero" aria-labelledby="bs-hero-title">
           <div>
-            <span className="css-hero__eyebrow">💰 Savings Breakdown</span>
+            <span className="css-hero__eyebrow"><span aria-hidden="true">💰</span>{" "}Savings Breakdown</span>
             <h1 id="bs-hero-title" className="css-hero__title">
               Cross Subsidy Program — benefits and expected monthly savings
             </h1>

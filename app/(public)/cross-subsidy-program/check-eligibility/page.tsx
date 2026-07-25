@@ -49,7 +49,7 @@ export default function CrossSubsidyCheckEligibilityPage() {
 
         <section className="css-hero" aria-labelledby="ce-hero-title">
           <div>
-            <span className="css-hero__eyebrow">🔍 Eligibility Check · Reference Number Only</span>
+            <span className="css-hero__eyebrow"><span aria-hidden="true">🔍</span>{" "}Eligibility Check · Reference Number Only</span>
             <h1 id="ce-hero-title" className="css-hero__title">
               Check Cross Subsidy Eligibility with Reference Number Only
             </h1>

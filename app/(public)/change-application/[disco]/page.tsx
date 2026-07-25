@@ -106,7 +106,7 @@ export default async function ChangeApplicationDiscoPage({ params }: Props) {
       <div style={{ background: "linear-gradient(135deg, var(--accent-wash) 0%, rgba(37,99,235,.06) 100%)", borderBottom: "1px solid var(--border)" }}>
         <div style={{ maxWidth: 820, margin: "0 auto", padding: "2rem 1.5rem" }}>
           <span className="eyebrow">Change Application — {company.acronym}</span>
-          <h1 className="section-title" style={{ marginBottom: ".6rem" }}>🔄 {company.acronym} Change Application — Name, Tariff &amp; Load</h1>
+          <h1 className="section-title" style={{ marginBottom: ".6rem" }}><span aria-hidden="true">🔄</span>{" "}{company.acronym} Change Application — Name, Tariff &amp; Load</h1>
           <p className="section-deck">{encChangeLede(company)}</p>
           <div style={{ display: "flex", gap: ".75rem", marginTop: "1.25rem", flexWrap: "wrap" }}>
             {[
@@ -258,7 +258,7 @@ export default async function ChangeApplicationDiscoPage({ params }: Props) {
 
         {/* ── OUTSTANDING DUES ── */}
         <div style={{ background: "#fef3c7", border: "1px solid #f59e0b", borderRadius: "var(--r-sm)", padding: "1.1rem 1.3rem", marginBottom: "1.5rem" }}>
-          <p style={{ fontWeight: 700, color: "#92400e", margin: "0 0 .4rem", fontSize: ".95rem" }}>⚠️ Outstanding Dues — The Change Application Blocker</p>
+          <p style={{ fontWeight: 700, color: "#92400e", margin: "0 0 .4rem", fontSize: ".95rem" }}><span aria-hidden="true">⚠️</span>{" "}Outstanding Dues — The Change Application Blocker</p>
           <p style={{ color: "#78350f", lineHeight: 1.8, margin: 0, fontSize: ".9rem" }}>
             {company.acronym} will not process a change of name application if the meter has <strong>any unpaid outstanding balance</strong>.
             This includes current month's bill, reconnection charges, and any penalty amounts. Before applying, check the
@@ -333,7 +333,7 @@ export default async function ChangeApplicationDiscoPage({ params }: Props) {
         <h2 style={h2S}>About {company.name} ({company.acronym})</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "1rem" }}>
           <div style={cCard}>
-            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}>🏢 Overview</p>
+            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}><span aria-hidden="true">🏢</span>{" "}Overview</p>
             <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: 0, fontSize: ".9rem" }}>
               {company.name} ({company.acronym}) is a NEPRA-regulated electricity distribution company covering{" "}
               {company.regions.join(", ")} and surrounding districts. It is the sole licensed distributor for all
@@ -341,7 +341,7 @@ export default async function ChangeApplicationDiscoPage({ params }: Props) {
             </p>
           </div>
           <div style={cCard}>
-            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}>📋 Change Applications</p>
+            <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}><span aria-hidden="true">📋</span>{" "}Change Applications</p>
             <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: 0, fontSize: ".9rem" }}>
               {company.acronym} processes change applications for all consumers in its territory. Applications are submitted
               online through the official portal. Physical office visits are only required if {company.acronym} specifically
@@ -350,7 +350,7 @@ export default async function ChangeApplicationDiscoPage({ params }: Props) {
           </div>
           {company.helpline && (
             <div style={{ ...cCard, background: "var(--accent-wash)", border: "1px solid rgba(14,165,164,.25)" }}>
-              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}>📞 Customer Helpline</p>
+              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .4rem" }}><span aria-hidden="true">📞</span>{" "}Customer Helpline</p>
               <p style={{ color: "var(--text-2)", lineHeight: 1.8, margin: "0 0 .5rem", fontSize: ".9rem" }}>
                 Queries on application status, outstanding dues, or to escalate a stalled change application:
               </p>

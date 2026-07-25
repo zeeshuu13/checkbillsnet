@@ -125,7 +125,7 @@ export default async function UrduEncCompanyHubPage({ params }: Props) {
 
       <div style={{ maxWidth: 920, margin: "0 auto", padding: "2rem 1.5rem 4rem" }}>
         <span className="eyebrow">ENC پورٹل</span>
-        <h1 className="section-title">⚡ {company.acronym} ENC سروسز</h1>
+        <h1 className="section-title"><span aria-hidden="true">⚡</span>{" "}{company.acronym} ENC سروسز</h1>
         <p
           className="section-deck"
           style={{ fontFamily: "var(--font-urdu, var(--font-head))", lineHeight: 1.9 }}
@@ -135,7 +135,7 @@ export default async function UrduEncCompanyHubPage({ params }: Props) {
 
         {company.portalNote && (
           <div className="enc-info-box" style={{ marginBottom: "1.75rem" }}>
-            <strong>ℹ️ {company.acronym} صارفین کے لیے اہم نوٹ</strong>
+            <strong><span aria-hidden="true">ℹ️</span>{" "}{company.acronym} صارفین کے لیے اہم نوٹ</strong>
             <p
               style={{
                 margin: ".4rem 0 .5rem",
@@ -185,7 +185,7 @@ export default async function UrduEncCompanyHubPage({ params }: Props) {
                 boxShadow: "var(--sh-xs)",
               }}
             >
-              <span style={{ fontSize: "1.75rem", lineHeight: 1 }}>{svc.icon}</span>
+              <span aria-hidden="true" style={{ fontSize: "1.75rem", lineHeight: 1 }}>{svc.icon}</span>
               <h2
                 style={{
                   fontFamily: "var(--font-urdu, var(--font-head))",

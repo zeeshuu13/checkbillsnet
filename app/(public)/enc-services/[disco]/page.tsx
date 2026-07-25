@@ -171,7 +171,7 @@ export default async function EncCompanyHubPage({ params }: Props) {
 
       <div style={{ maxWidth: 920, margin: "0 auto", padding: "2rem 1.5rem 4rem" }}>
         <span className="eyebrow">ENC Portal</span>
-        <h1 className="section-title">⚡ {company.acronym} ENC Services</h1>
+        <h1 className="section-title"><span aria-hidden="true">⚡</span>{" "}{company.acronym} ENC Services</h1>
         <p className="section-deck">{encHubLede(company)}</p>
 
         {/* Alternate portal notice */}
@@ -180,7 +180,7 @@ export default async function EncCompanyHubPage({ params }: Props) {
             className="enc-info-box"
             style={{ marginBottom: "1.75rem" }}
           >
-            <strong>ℹ️ Note for {company.acronym} Customers</strong>
+            <strong><span aria-hidden="true">ℹ️</span>{" "}Note for {company.acronym} Customers</strong>
             <p style={{ margin: ".4rem 0 .5rem", color: "var(--text-2)", fontSize: ".9rem", lineHeight: 1.65 }}>
               {company.portalNote}
             </p>
@@ -241,7 +241,7 @@ export default async function EncCompanyHubPage({ params }: Props) {
                   {svc.badge}
                 </span>
               )}
-              <span style={{ fontSize: "1.75rem", lineHeight: 1 }}>{svc.icon}</span>
+              <span aria-hidden="true" style={{ fontSize: "1.75rem", lineHeight: 1 }}>{svc.icon}</span>
               <h2
                 style={{
                   fontFamily: "var(--font-head)",

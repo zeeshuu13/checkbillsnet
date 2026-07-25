@@ -130,8 +130,7 @@ export default async function UrduChangeApplicationDiscoPage({ params }: Props) 
           <h1
             className="section-title"
             style={{ fontFamily: "var(--font-urdu, var(--font-head))", marginBottom: ".6rem", direction: "rtl" }}
-          >
-            🔄 {company.acronym} تبدیلی درخواست — نام، ٹیرف اور لوڈ
+          ><span aria-hidden="true">🔄</span>{" "}{company.acronym} تبدیلی درخواست — نام، ٹیرف اور لوڈ
           </h1>
           <p
             className="section-deck"

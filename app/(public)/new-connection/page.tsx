@@ -44,7 +44,7 @@ export default function NewConnectionPage() {
 
       <div style={{ maxWidth: 820, margin: "0 auto", padding: "2.5rem 1.5rem 4rem" }}>
         <span className="eyebrow">Electricity New Connection — Pakistan</span>
-        <h1 className="section-title">⚡ Apply for New Electricity Connection Online</h1>
+        <h1 className="section-title"><span aria-hidden="true">⚡</span>{" "}Apply for New Electricity Connection Online</h1>
         <p className="section-deck" style={{ marginBottom: "2.5rem" }}>
           Apply for a new electricity meter connection from your local DISCO (distribution company) in Pakistan.
           Select your electricity company below for a complete guide with step-by-step process, required documents,
@@ -62,7 +62,7 @@ export default function NewConnectionPage() {
               href={`/${c.id}-new-connection`}
               style={{ display: "block", padding: "1rem 1.25rem", background: "var(--bg-alt)", borderRadius: "var(--r-sm)", border: "1px solid var(--border)", color: "inherit", textDecoration: "none", transition: "border-color .2s" }}
             >
-              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .25rem", fontSize: ".95rem" }}>⚡ {c.acronym} New Connection</p>
+              <p style={{ fontWeight: 700, color: "var(--ink)", margin: "0 0 .25rem", fontSize: ".95rem" }}><span aria-hidden="true">⚡</span>{" "}{c.acronym} New Connection</p>
               <p style={{ fontSize: ".8rem", color: "var(--text-3)", margin: "0 0 .5rem" }}>{c.regions.slice(0, 2).join(", ")}</p>
               <span style={{ fontSize: ".8rem", color: "var(--accent)", fontWeight: 600 }}>View Guide & Apply →</span>
             </Link>

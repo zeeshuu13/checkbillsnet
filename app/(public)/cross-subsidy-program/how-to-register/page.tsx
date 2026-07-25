@@ -49,7 +49,7 @@ export default function CrossSubsidyHowToRegisterPage() {
 
         <section className="css-hero" aria-labelledby="reg-hero-title">
           <div>
-            <span className="css-hero__eyebrow">📱 Step-by-step Guide</span>
+            <span className="css-hero__eyebrow"><span aria-hidden="true">📱</span>{" "}Step-by-step Guide</span>
             <h1 id="reg-hero-title" className="css-hero__title">
               How to register on the Cross Subsidy Program (step by step)
             </h1>

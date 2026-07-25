@@ -64,7 +64,7 @@ export default function UrduEncServicesPage() {
     <>
       <div style={{ maxWidth: 960, margin: "0 auto", padding: "2rem 1.5rem 4rem" }}>
         <span className="eyebrow">ENC پورٹل</span>
-        <h1 className="section-title">⚡ ENC سروسز</h1>
+        <h1 className="section-title"><span aria-hidden="true">⚡</span>{" "}ENC سروسز</h1>
         <p className="section-deck">
           پاکستان کے تمام بجلی تقسیم کمپنیوں کے لیے ENC پورٹل سروسز — نئے کنکشن کی درخواست، ٹریکنگ،
           ڈیمانڈ نوٹس، اور مزید — ایک جگہ۔
@@ -95,7 +95,7 @@ export default function UrduEncServicesPage() {
                 boxShadow: "var(--sh-xs)",
               }}
             >
-              <span style={{ fontSize: "1.75rem", lineHeight: 1 }}>{svc.icon}</span>
+              <span aria-hidden="true" style={{ fontSize: "1.75rem", lineHeight: 1 }}>{svc.icon}</span>
               <h2
                 style={{
                   fontFamily: "var(--font-urdu, var(--font-head))",

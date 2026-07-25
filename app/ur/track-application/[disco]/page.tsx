@@ -80,13 +80,12 @@ export default async function UrduTrackDiscoPage({ params }: Props) {
       {company.supportsEncTrack ? (
         <TrackApplicationClient
           defaultCompany={company.companyValue ?? ""}
-          pageTitle={`🔍 ${company.urduAcronym} درخواست ٹریکنگ`}
+          pageTitle={`${company.urduAcronym} درخواست ٹریکنگ`}
           pageDesc={`اپنی ${company.urduAcronym} نئی بجلی کنکشن یا تبدیلی درخواست کا اسٹیٹس چیک کریں۔ ٹریکنگ آئی ڈی یا شناختی کارڈ نمبر درج کریں۔`}
         />
       ) : (
         <div style={{ maxWidth: 680, margin: "0 auto", padding: "2rem 1.5rem 1rem", direction: "rtl" }}>
-          <h1 className="section-title" style={{ fontFamily: "var(--font-urdu, var(--font-head))" }}>
-            🔍 {company.urduAcronym} درخواست ٹریکنگ
+          <h1 className="section-title" style={{ fontFamily: "var(--font-urdu, var(--font-head))" }}><span aria-hidden="true">🔍</span>{" "}{company.urduAcronym} درخواست ٹریکنگ
           </h1>
           <div className="enc-info-box">
             <strong>{company.urduAcronym} الگ پورٹل استعمال کرتا ہے</strong>

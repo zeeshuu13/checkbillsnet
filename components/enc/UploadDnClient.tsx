@@ -63,7 +63,7 @@ export default function UploadDnClient() {
     <>
       <div className="enc-tool-wrap">
         <div className="enc-tool-card">
-          <h1 className="enc-tool-title">📤 Upload Paid Demand Notice</h1>
+          <h1 className="enc-tool-title"><span aria-hidden="true">📤</span>{" "}Upload Paid Demand Notice</h1>
           <p className="enc-tool-desc">
             After paying your Demand Notice at a bank, enter your Tracking ID and CNIC
             below. Your application will be verified and the upload page will open here —

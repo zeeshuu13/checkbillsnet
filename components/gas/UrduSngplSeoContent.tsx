@@ -132,8 +132,10 @@ export function UrduSngplSeoContent() {
         </section>
 
         {/* ── 4. SNGPL کنزیومر نمبر ── */}
-        <section className="seo-tool-page__card" aria-labelledby="sngpl-consumer-ur">
-          <h2 id="sngpl-consumer-ur" className="seo-tool-page__h2">4. SNGPL کنزیومر نمبر — یہ کیا ہے اور کہاں ملے گا</h2>
+        {/* Heading id must not collide with the consumer-number input's id in
+            UrduSngplLanding, whose <label htmlFor> otherwise resolves to this h2. */}
+        <section className="seo-tool-page__card" aria-labelledby="sngpl-consumer-heading-ur">
+          <h2 id="sngpl-consumer-heading-ur" className="seo-tool-page__h2">4. SNGPL کنزیومر نمبر — یہ کیا ہے اور کہاں ملے گا</h2>
           <p className="seo-tool-page__p">
             <strong>SNGPL کنزیومر نمبر</strong> ایک <strong>11 ہندسوں والا منفرد شناختی نمبر</strong> ہے جو ہر رجسٹرڈ گیس کنکشن کو دیا جاتا ہے۔
             SNGPL بلنگ سسٹم اسی نمبر سے آپ کے اکاؤنٹ کی تفصیلات حاصل کرتا ہے۔
