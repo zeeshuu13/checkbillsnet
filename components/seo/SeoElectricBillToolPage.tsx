@@ -11,6 +11,7 @@ import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { SeoIllustratedCard } from "@/components/seo/SeoIllustratedCard";
 import { SeoToolKnowledgeSection } from "@/components/seo/SeoToolKnowledgeSection";
 import { DiscoIntentSections } from "@/components/seo/DiscoIntentSections";
+import { DiscoGuideCluster } from "@/components/interlink/DiscoGuideCluster";
 import { getDiscoBillCheckFaqs } from "@/lib/content/discoPageFaq";
 import { SEO_TOOL_SECTION_IMAGES } from "@/lib/content/seoToolImages";
 
@@ -200,6 +201,9 @@ export function SeoElectricBillToolPage({
               ))}
             </div>
           </article>
+
+          {/* Hub-to-cluster: this DISCO's own three guide sub-pages. */}
+          <DiscoGuideCluster disco={disco} />
 
           {/* Search-intent sections — see DiscoIntentSections for the demand each one answers. */}
           <DiscoIntentSections disco={disco} />
