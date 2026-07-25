@@ -359,7 +359,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
                 width={1536}
                 height={1024}
                 className="hp-howtoread__img"
-                sizes="(max-width: 700px) 100vw, 340px"
+                sizes="(min-width: 800px) 340px, 100vw"
               />
               <span className="hp-howtoread__caption">MEPCO bill — reference number, located</span>
             </Link>
@@ -399,7 +399,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
                 width={1024}
                 height={1536}
                 className="hp-howtoread__img"
-                sizes="(max-width: 700px) 100vw, 340px"
+                sizes="(min-width: 800px) 340px, 100vw"
               />
               <span className="hp-howtoread__caption">MEPCO bill, explained line by line</span>
             </Link>

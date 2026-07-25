@@ -7,46 +7,34 @@ import type { Disco } from "@/lib/data/discos";
 import { discoLogoUrl } from "@/lib/data/discos";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
 
-type Props = {
-  disco: Disco;
-  selected: boolean;
-  onSelect: () => void;
-  onCheckBill: () => void;
-};
+type Props = { disco: Disco };
 
-export function CompanyCard({ disco, selected, onSelect, onCheckBill }: Props) {
-  const companyHref = billCheckLandingPath(disco.id);
-
+/**
+ * One DISCO in the "All Pakistan DISCOs" grid.
+ *
+ * The whole card is a single link. It used to be a `div[role="button"][tabIndex=0]` wrapping two
+ * links, a `<button>` and a third link — four overlapping controls that all navigated to the same
+ * URL, held together by `e.stopPropagation()` on every child. That is what produced the failing
+ * touch targets Lighthouse reported, and it nested interactive elements inside a control
+ * (WCAG 4.1.2), so screen readers announced a button containing links.
+ *
+ * The `role="button"` wrapper existed only to toggle a cosmetic "selected" border with no
+ * functional effect, so it is gone along with the state that fed it.
+ */
+export function CompanyCard({ disco }: Props) {
   return (
-    <div
-      className={`hp-company${selected ? " hp-company--selected" : ""}`}
-      onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(); }
-      }}
-      role="button"
-      tabIndex={0}
+    <Link
+      href={billCheckLandingPath(disco.id)}
+      className="hp-company"
       aria-label={`${disco.acronym} — ${disco.name}`}
     >
-      <Link href={companyHref} className="hp-company__logo-wrap" onClick={(e) => e.stopPropagation()} aria-label={`${disco.acronym} bill page`}>
+      <span className="hp-company__logo-wrap">
         <CompanyLogo id={disco.id} acronym={disco.acronym} />
-      </Link>
-      <h3 className="hp-company__name">
-        <Link href={companyHref} onClick={(e) => e.stopPropagation()} style={{ color: "inherit", textDecoration: "none" }}>
-          {disco.name}
-        </Link>
-      </h3>
-      <button
-        type="button"
-        className="hp-company__btn"
-        onClick={(e) => { e.stopPropagation(); onSelect(); onCheckBill(); }}
-      >
-        Check Bill
-      </button>
-      <p className="hp-company__sub">
-        <Link href={companyHref} onClick={(e) => e.stopPropagation()}>Open {disco.acronym} page</Link>
-      </p>
-    </div>
+      </span>
+      <h3 className="hp-company__name">{disco.name}</h3>
+      {/* A span, not a <button> — the card itself is the control. */}
+      <span className="hp-company__btn">Check Bill</span>
+    </Link>
   );
 }
 
@@ -60,12 +48,13 @@ function CompanyLogo({ id, acronym }: { id: string; acronym: string }) {
   return (
     <Image
       src={discoLogoUrl(id)}
-      alt={`${acronym} logo`}
+      /* Decorative: the card's aria-label already names the company. */
+      alt=""
+      aria-hidden="true"
       width={64}
       height={64}
       className="hp-company__logo"
       loading="lazy"
-      unoptimized
       onError={() => setFailed(true)}
     />
   );

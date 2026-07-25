@@ -1,14 +1,10 @@
 "use client";
 
 import { useMemo, useState, startTransition } from "react";
-import { useRouter } from "next/navigation";
 import { CompanyCard } from "./CompanyCard";
-import { DISCOS, type Disco } from "@/lib/data/discos";
-import { billCheckLandingPath } from "@/lib/seo/billCheck";
+import { DISCOS } from "@/lib/data/discos";
 
 export function HomeCompanies() {
-  const router = useRouter();
-  const [selectedId, setSelectedId] = useState("mepco");
   const [gridFilter, setGridFilter] = useState("");
 
   const filteredDiscos = useMemo(() => {
@@ -16,10 +12,6 @@ export function HomeCompanies() {
     if (!q) return DISCOS;
     return DISCOS.filter(d => d.name.toLowerCase().includes(q) || d.acronym.toLowerCase().includes(q));
   }, [gridFilter]);
-
-  const goTo = (disco: Disco) => {
-    router.push(billCheckLandingPath(disco.id));
-  };
 
   return (
     <section className="section" id="companies" aria-labelledby="companies-title">
@@ -45,13 +37,7 @@ export function HomeCompanies() {
         </div>
         <div className="hp-companies">
           {filteredDiscos.map(disco => (
-            <CompanyCard
-              key={disco.id}
-              disco={disco}
-              selected={selectedId === disco.id}
-              onSelect={() => setSelectedId(disco.id)}
-              onCheckBill={() => goTo(disco)}
-            />
+            <CompanyCard key={disco.id} disco={disco} />
           ))}
         </div>
         {filteredDiscos.length === 0 && (

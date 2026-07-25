@@ -120,6 +120,18 @@ const nextConfig: NextConfig = {
     root: projectRoot,
   },
   /** Self-hosted (Hostinger VPS, Docker): one `node server.js` bundle + copied `public`/`.next/static`. */
+  /**
+   * NOT enabling `experimental.inlineCss`.
+   *
+   * Tried it against the render-blocking-CSS finding and measured it as a clear regression: Next
+   * emits the full stylesheet once per nested layout segment, so each document carried three
+   * copies. /tariff went from 103 KB raw (plus a 21 KB gzipped stylesheet cached once and shared
+   * by every route) to 540 KB raw / 86 KB gzipped per document, re-sent on every navigation.
+   *
+   * The 600 ms Lighthouse attributes to that request is dominated by round-trip latency to a
+   * single origin with no CDN in front of it, not by the 21 KB payload. Putting Cloudflare in
+   * front of the VPS is the fix; inlining just moves the bytes and multiplies them.
+   */
   output: "standalone",
   /** Keep undici on the Node runtime (Agent + IPv4); bundling it into the serverless bundle can break PITC fetches on Vercel. */
   serverExternalPackages: ["undici"],
