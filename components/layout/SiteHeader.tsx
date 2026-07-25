@@ -4,6 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { DiscoNavLogo } from "@/components/layout/DiscoNavLogo";
+import {
+  IconBolt,
+  IconChevronDown,
+  IconClose,
+  IconDroplet,
+  IconFlame,
+  IconMenu,
+  IconWifi,
+} from "@/components/icons/SvgIcon";
 import { DISCOS } from "@/lib/data/discos";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
 
@@ -38,6 +47,20 @@ const INTERNET_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: "/internet-bill-check/nayatel", label: "Nayatel bill check" },
   { href: "/internet-bill-check/stormfiber", label: "StormFiber bill check" },
   { href: "/internet-bill-check/transworld", label: "Transworld bill check" },
+];
+
+type MegaLink = { href: string; label: string; hint?: string };
+
+/** Column layout for the Services mega-panel — one utility per column. */
+const MEGA_COLUMNS: ReadonlyArray<{
+  title: string;
+  Icon: (p: { size?: number }) => React.JSX.Element;
+  links: ReadonlyArray<MegaLink>;
+}> = [
+  { title: "Electricity", Icon: IconBolt, links: SERVICE_LINKS },
+  { title: "Gas", Icon: IconFlame, links: GAS_LINKS },
+  { title: "Water", Icon: IconDroplet, links: WATER_LINKS },
+  { title: "Internet", Icon: IconWifi, links: INTERNET_LINKS },
 ];
 
 export function SiteHeader() {
@@ -128,10 +151,8 @@ export function SiteHeader() {
             aria-controls="site-nav-mobile"
             onClick={() => setDrawerOpen((o) => !o)}
           >
-            <span className="visually-hidden">Menu</span>
-            <span className="site-header__menu-icon" aria-hidden>
-              {drawerOpen ? "✕" : "☰"}
-            </span>
+            <span className="visually-hidden">{drawerOpen ? "Close menu" : "Open menu"}</span>
+            {drawerOpen ? <IconClose size={20} /> : <IconMenu size={20} />}
           </button>
         </div>
 
@@ -153,9 +174,7 @@ export function SiteHeader() {
               }}
             >
               Bill check
-              <span className="site-header__dropdown-caret" aria-hidden>
-                {billMenuOpen ? "▲" : "▼"}
-              </span>
+              <IconChevronDown size={15} className="site-header__dropdown-caret" />
             </button>
             <div
               id="bill-check-menu"
@@ -194,7 +213,7 @@ export function SiteHeader() {
               </Link>
             </div>
           </div>
-          <div className="site-header__dropdown" ref={servicesWrapRef}>
+          <div className="site-header__dropdown site-header__dropdown--mega" ref={servicesWrapRef}>
             <button
               type="button"
               className="site-header__nav-link site-header__dropdown-btn"
@@ -208,65 +227,49 @@ export function SiteHeader() {
               }}
             >
               Services
-              <span className="site-header__dropdown-caret" aria-hidden>
-                {servicesMenuOpen ? "▲" : "▼"}
-              </span>
+              <IconChevronDown size={15} className="site-header__dropdown-caret" />
             </button>
+            {/*
+              Mega-panel rather than a single scrolling list: four utilities in four labelled
+              columns, so the electricity services never push gas/water/internet below the fold.
+            */}
             <div
               id="services-menu"
               role="menu"
               aria-labelledby="services-trigger"
-              className="site-header__dropdown-panel"
+              className="site-header__mega"
               hidden={!servicesMenuOpen}
               aria-hidden={!servicesMenuOpen}
             >
-              {SERVICE_LINKS.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="site-header__dropdown-link"
-                  role="menuitem"
-                  onClick={() => setServicesMenuOpen(false)}
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <hr className="site-header__drawer-rule" aria-hidden />
-              {GAS_LINKS.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="site-header__dropdown-link"
-                  role="menuitem"
-                  onClick={() => setServicesMenuOpen(false)}
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <hr className="site-header__drawer-rule" aria-hidden />
-              {WATER_LINKS.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="site-header__dropdown-link"
-                  role="menuitem"
-                  onClick={() => setServicesMenuOpen(false)}
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <hr className="site-header__drawer-rule" aria-hidden />
-              {INTERNET_LINKS.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="site-header__dropdown-link"
-                  role="menuitem"
-                  onClick={() => setServicesMenuOpen(false)}
-                >
-                  {l.label}
-                </Link>
-              ))}
+              <div className="site-header__mega-grid">
+                {MEGA_COLUMNS.map(({ title, Icon, links }) => (
+                  <div key={title} className="site-header__mega-col">
+                    <p className="site-header__mega-head">
+                      <span className="site-header__mega-head-icon" aria-hidden>
+                        <Icon size={15} />
+                      </span>
+                      {title}
+                    </p>
+                    <ul className="site-header__mega-list">
+                      {links.map((l) => (
+                        <li key={l.href}>
+                          <Link
+                            href={l.href}
+                            className="site-header__mega-link"
+                            role="menuitem"
+                            onClick={() => setServicesMenuOpen(false)}
+                          >
+                            <span className="site-header__mega-link-label">{l.label}</span>
+                            {l.hint ? (
+                              <span className="site-header__mega-link-hint">{l.hint}</span>
+                            ) : null}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
           <Link href="/resources" className="site-header__nav-link">
@@ -286,7 +289,7 @@ export function SiteHeader() {
             className="site-header__cta"
             aria-label="Apply for the Cross Subsidy Program"
           >
-            <span aria-hidden>⚡</span> Apply Cross Subsidy
+            <IconBolt size={16} /> Apply Cross Subsidy
           </Link>
         </nav>
       </div>
@@ -303,7 +306,7 @@ export function SiteHeader() {
             onClick={closeDrawer}
             aria-label="Apply for the Cross Subsidy Program"
           >
-            <span aria-hidden>⚡</span> Apply Cross Subsidy Program
+            <IconBolt size={16} /> Apply Cross Subsidy Program
           </Link>
           <Link href="/" className="site-header__drawer-link" onClick={closeDrawer}>
             Home

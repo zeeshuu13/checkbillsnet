@@ -1,6 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import {
+  IconArrowRight,
+  IconBolt,
+  IconBook,
+  IconBuilding,
+  IconCheckCircle,
+  IconChevronRight,
+  IconCoins,
+  IconDocument,
+  IconDownload,
+  IconGauge,
+  IconHeadset,
+  IconLightbulb,
+  IconMeter,
+  IconSearch,
+  IconShieldOff,
+  IconSmartphone,
+  IconSun,
+  IconWallet,
+} from "@/components/icons/SvgIcon";
 import { HOME_IMAGES } from "@/lib/content/homeImages";
 import { HOME_FAQ_ITEMS } from "@/lib/content/homeFaq";
 import type { HomeBlogPreviewItem } from "@/lib/content/homeBlogPreview";
@@ -33,6 +53,34 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
       {/* ═══ 2. QUICK PILLS (client island) ═══ */}
       <QuickPills />
 
+      {/* ═══ 2a. AT A GLANCE ═══ */}
+      {/* Four hard numbers in a ruled row. Every figure is verifiable from the site itself —
+          nothing here is a claimed user count or an invented satisfaction score. */}
+      <section className="hp-stats" aria-label="At a glance">
+        <div className="hp-stats__inner">
+          <div className="hp-stat">
+            <p className="hp-stat__num">11</p>
+            <p className="hp-stat__label">Distribution companies</p>
+            <p className="hp-stat__note">Every DISCO on the PITC platform</p>
+          </div>
+          <div className="hp-stat">
+            <p className="hp-stat__num">10–14</p>
+            <p className="hp-stat__label">Digits needed</p>
+            <p className="hp-stat__note">Your reference number, nothing else</p>
+          </div>
+          <div className="hp-stat">
+            <p className="hp-stat__num">Rs 0</p>
+            <p className="hp-stat__label">Cost to use</p>
+            <p className="hp-stat__note">No account, no subscription</p>
+          </div>
+          <div className="hp-stat">
+            <p className="hp-stat__num">0</p>
+            <p className="hp-stat__label">Tracking scripts</p>
+            <p className="hp-stat__note">No ads, no analytics, no cookies</p>
+          </div>
+        </div>
+      </section>
+
       {/* ═══ 2b. TRUST & CLARITY ═══ */}
       <section className="section section--alt" aria-labelledby="trust-strip-title">
         <div className="section-inner">
@@ -48,7 +96,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
           </div>
           <div className="hp-trust-grid">
             <article className="hp-trust-card">
-              <div className="hp-trust-card__icon" aria-hidden>✓</div>
+              <div className="hp-trust-card__icon" aria-hidden><IconCheckCircle size={22} /></div>
               <h3 className="hp-trust-card__title">Nothing is recalculated</h3>
               <p className="hp-trust-card__text">
                 The document you see is what PITC returned for your reference number. We do not
@@ -57,7 +105,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
               </p>
             </article>
             <article className="hp-trust-card">
-              <div className="hp-trust-card__icon" aria-hidden>◎</div>
+              <div className="hp-trust-card__icon" aria-hidden><IconShieldOff size={22} /></div>
               <h3 className="hp-trust-card__title">No account, no gate</h3>
               <p className="hp-trust-card__text">
                 No sign-up, no password, no subscription that starts free. A reference number and a
@@ -65,7 +113,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
               </p>
             </article>
             <article className="hp-trust-card">
-              <div className="hp-trust-card__icon" aria-hidden>◔</div>
+              <div className="hp-trust-card__icon" aria-hidden><IconBook size={22} /></div>
               <h3 className="hp-trust-card__title">Context beside the number</h3>
               <p className="hp-trust-card__text">
                 A total on its own explains nothing. FPA, slab boundaries and the payment routes are
@@ -92,7 +140,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
                 <Image src={HOME_IMAGES.featureBill} alt="A duplicate bill retrieved by reference number" width={480} height={280} className="hp-feature__img" sizes="(max-width:700px) 100vw, 33vw" loading="lazy" />
               </div>
               <div className="hp-feature__body">
-                <div className="hp-feature__icon">📄</div>
+                <div className="hp-feature__icon" aria-hidden><IconDocument size={24} /></div>
                 <h3 className="hp-feature__title">The duplicate, in seconds</h3>
                 <p className="hp-feature__text">
                   Same line items, same reference, same amount as the printed original. Print it,
@@ -105,7 +153,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
                 <Image src={HOME_IMAGES.featureMobile} alt="Monthly usage compared against slab boundaries" width={480} height={280} className="hp-feature__img" sizes="(max-width:700px) 100vw, 33vw" loading="lazy" />
               </div>
               <div className="hp-feature__body">
-                <div className="hp-feature__icon">📱</div>
+                <div className="hp-feature__icon" aria-hidden><IconSmartphone size={24} /></div>
                 <h3 className="hp-feature__title">Built for the phone first</h3>
                 <p className="hp-feature__text">
                   The bill scales to the screen instead of making you pinch and drag across a
@@ -118,7 +166,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
                 <Image src={HOME_IMAGES.featureSecure} alt="No tracking or advertising scripts on the page" width={480} height={280} className="hp-feature__img" sizes="(max-width:700px) 100vw, 33vw" loading="lazy" />
               </div>
               <div className="hp-feature__body">
-                <div className="hp-feature__icon">🔒</div>
+                <div className="hp-feature__icon" aria-hidden><IconShieldOff size={24} /></div>
                 <h3 className="hp-feature__title">Nobody is watching you read it</h3>
                 <p className="hp-feature__text">
                   No advertising network, no analytics script, no tracking cookie. The only outside
@@ -127,6 +175,151 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      {/* ═══ 3a. BILL ANATOMY ═══ */}
+      {/* The line-by-line breakdown people actually come looking for. Rendered as a two-column
+          reference list — a mock bill with callouts would be prettier but would imply we are
+          showing *your* figures, which we are not until you run a lookup. */}
+      <section className="section section--alt" aria-labelledby="anatomy-title">
+        <div className="section-inner">
+          <div className="section-head section-head--center">
+            <p className="eyebrow">Reading the bill</p>
+            <h2 id="anatomy-title" className="section-title">
+              What every line on your bill means
+            </h2>
+            <p className="section-deck">
+              Nine fields explain almost any total. These are the ones worth checking before you
+              decide a bill is wrong.
+            </p>
+          </div>
+
+          <ul className="hp-anatomy">
+            {[
+              {
+                Icon: IconSearch,
+                term: "Reference number",
+                def: "The 10–14 digit identifier for your meter, printed top-left. It belongs to the connection, not to you, so it survives a change of tenant.",
+              },
+              {
+                Icon: IconMeter,
+                term: "Previous & current reading",
+                def: "The two meter figures this bill is calculated from. Their difference, times any multiplier, is your units.",
+              },
+              {
+                Icon: IconGauge,
+                term: "Units consumed",
+                def: "Total kWh for the cycle. This single number decides which slab you land in, so it is the first thing to compare month to month.",
+              },
+              {
+                Icon: IconCoins,
+                term: "Tariff & slab category",
+                def: "Domestic, commercial, industrial or agricultural — and within domestic, protected or unprotected. It sets the rate applied to every unit.",
+              },
+              {
+                Icon: IconBolt,
+                term: "FPA / Fuel Price Adjustment",
+                def: "NEPRA's monthly correction for what generation actually cost. It moves independently of your usage and can be a credit.",
+              },
+              {
+                Icon: IconDocument,
+                term: "GST, TV fee & surcharges",
+                def: "Government levies stacked on the energy charge: sales tax, the PTV fee, the Financing Cost surcharge and TRS where it applies.",
+              },
+              {
+                Icon: IconMeter,
+                term: "Meter rent",
+                def: "A small fixed charge for the meter hardware. It does not move with consumption — the same figure appears every month.",
+              },
+              {
+                Icon: IconWallet,
+                term: "Arrears",
+                def: "Anything unpaid from an earlier cycle, carried forward. A sudden jump with flat usage is often this rather than a rate change.",
+              },
+              {
+                Icon: IconHeadset,
+                term: "Due date & the after-due amount",
+                def: "Two figures, not one. The second includes the Late Payment Surcharge and applies the moment the first date passes.",
+              },
+            ].map(({ Icon, term, def }) => (
+              <li key={term} className="hp-anatomy__item">
+                <span className="hp-anatomy__icon" aria-hidden>
+                  <Icon size={19} />
+                </span>
+                <div>
+                  <h3 className="hp-anatomy__term">{term}</h3>
+                  <p className="hp-anatomy__def">{def}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <p className="hp-anatomy__foot">
+            Something here not matching your own bill?{" "}
+            <Link href="/help/electricity-problems-solutions">
+              Work through the common causes
+            </Link>{" "}
+            before you queue at the subdivision office.
+          </p>
+        </div>
+      </section>
+
+      {/* ═══ 3a-ii. PAYMENT CHANNELS ═══ */}
+      {/* The natural next step after reading the bill. Deliberately framed as "where to go",
+          not "pay here" — this site takes no payments and should never look like it does. */}
+      <section className="section hp-pay" aria-labelledby="pay-title">
+        <div className="section-inner">
+          <div className="hp-pay__head">
+            <div>
+              <p className="eyebrow">Once you have the amount</p>
+              <h2 id="pay-title" className="section-title">Where to actually pay it</h2>
+              <p className="section-deck">
+                We do not take payments — the reference number is all any of these channels needs.
+              </p>
+            </div>
+            <Link href="/pay" className="hp-pay__all">
+              Full payment guide
+              <IconArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="hp-pay__grid">
+            {[
+              {
+                Icon: IconSmartphone,
+                name: "Mobile wallets",
+                detail: "JazzCash and Easypaisa, in-app or on *786# from a basic handset.",
+              },
+              {
+                Icon: IconWallet,
+                name: "Bank apps",
+                detail: "HBL, UBL, Meezan, MCB, Allied and most others carry a bill-payment section.",
+              },
+              {
+                Icon: IconCoins,
+                name: "ATM & branch",
+                detail: "Bill payment at the ATM menu, or over the counter with cash.",
+              },
+              {
+                Icon: IconBuilding,
+                name: "DISCO & post office",
+                detail: "Your own subdivision office and many Pakistan Post branches accept payment.",
+              },
+            ].map(({ Icon, name, detail }) => (
+              <article key={name} className="hp-pay__card">
+                <span className="hp-pay__icon" aria-hidden><Icon size={20} /></span>
+                <h3 className="hp-pay__name">{name}</h3>
+                <p className="hp-pay__detail">{detail}</p>
+              </article>
+            ))}
+          </div>
+
+          <p className="hp-pay__note">
+            <IconDownload size={15} aria-hidden />
+            Keep the transaction ID until the payment shows on next month&apos;s bill — it is the
+            only quick proof you have if one goes astray.
+          </p>
         </div>
       </section>
 
@@ -145,48 +338,48 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
           </div>
           <div className="hp-res-strip">
             <Link href="/cross-subsidy-program" className="hp-res-card">
-              <p className="hp-res-card__kicker">Subsidy</p>
+              <p className="hp-res-card__kicker"><span className="hp-res-card__icon" aria-hidden><IconCoins size={15} /></span>Subsidy</p>
               <h3 className="hp-res-card__title">Cross Subsidy Program</h3>
               <p className="hp-res-card__desc">
                 Check eligibility for the protected (lifeline) tariff slab on css.pitc.com.pk and lower your monthly bill — free registration via PITC.
               </p>
-            </Link>
+            <span className="hp-res-card__go" aria-hidden><IconArrowRight size={16} /></span></Link>
             <Link href="/help/electricity-problems-solutions" className="hp-res-card">
-              <p className="hp-res-card__kicker">Help</p>
+              <p className="hp-res-card__kicker"><span className="hp-res-card__icon" aria-hidden><IconLightbulb size={15} /></span>Help</p>
               <h3 className="hp-res-card__title">Problems &amp; solutions</h3>
               <p className="hp-res-card__desc">
                 High bills, load errors, missing reference, FPA—practical steps before you call the DISCO.
               </p>
-            </Link>
+            <span className="hp-res-card__go" aria-hidden><IconArrowRight size={16} /></span></Link>
             <Link href="/tools/electricity-bill-calculator" className="hp-res-card">
-              <p className="hp-res-card__kicker">Tool</p>
+              <p className="hp-res-card__kicker"><span className="hp-res-card__icon" aria-hidden><IconGauge size={15} /></span>Tool</p>
               <h3 className="hp-res-card__title">Bill calculator</h3>
               <p className="hp-res-card__desc">
                 Rough PKR estimate from monthly kWh—illustrative slabs, not a substitute for your official
                 bill.
               </p>
-            </Link>
+            <span className="hp-res-card__go" aria-hidden><IconArrowRight size={16} /></span></Link>
             <Link href="/resources/pakistan-electricity-sector" className="hp-res-card">
-              <p className="hp-res-card__kicker">Guide</p>
+              <p className="hp-res-card__kicker"><span className="hp-res-card__icon" aria-hidden><IconBook size={15} /></span>Guide</p>
               <h3 className="hp-res-card__title">Power sector primer</h3>
               <p className="hp-res-card__desc">
                 Generation, DISCOs, NEPRA, and PITC in plain language—how your bill fits the bigger picture.
               </p>
-            </Link>
+            <span className="hp-res-card__go" aria-hidden><IconArrowRight size={16} /></span></Link>
             <Link href="/guides/solar" className="hp-res-card">
-              <p className="hp-res-card__kicker">Solar</p>
+              <p className="hp-res-card__kicker"><span className="hp-res-card__icon" aria-hidden><IconSun size={15} /></span>Solar</p>
               <h3 className="hp-res-card__title">Solar guides hub</h3>
               <p className="hp-res-card__desc">
                 Tariffs, net metering, solar plates (panels), commercial rates, savings, and safety—20+ pages.
               </p>
-            </Link>
+            <span className="hp-res-card__go" aria-hidden><IconArrowRight size={16} /></span></Link>
             <Link href="/resources/electricity-customer-care" className="hp-res-card">
-              <p className="hp-res-card__kicker">Reference</p>
+              <p className="hp-res-card__kicker"><span className="hp-res-card__icon" aria-hidden><IconHeadset size={15} /></span>Reference</p>
               <h3 className="hp-res-card__title">Customer care</h3>
               <p className="hp-res-card__desc">
                 Where helplines and complaints live on a real bill—and what belongs to your company, not us.
               </p>
-            </Link>
+            <span className="hp-res-card__go" aria-hidden><IconArrowRight size={16} /></span></Link>
           </div>
         </div>
       </section>

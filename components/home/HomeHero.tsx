@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { IconChevronDown } from "@/components/icons/SvgIcon";
 import { DISCOS, discoLogoUrl } from "@/lib/data/discos";
 import { billCheckBillPath, billCheckLandingPath, billCheckSegmentForDiscoId } from "@/lib/seo/billCheck";
 import { HOME_IMAGES } from "@/lib/content/homeImages";
@@ -178,9 +179,7 @@ function DiscoSelect({ selectedId, onChange }: { selectedId: string; onChange: (
         <span className="disco-select__label">
           {disco.acronym} — {disco.name}
         </span>
-        <span className="disco-select__arrow" aria-hidden>
-          {open ? "▲" : "▼"}
-        </span>
+        <IconChevronDown size={17} className="disco-select__arrow" />
       </button>
       {open ? (
         <ul id="disco-listbox" className="disco-select__dropdown" role="listbox">

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { IconChevronDown } from "@/components/icons/SvgIcon";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { DISCOS, type Disco, discoLogoUrl } from "@/lib/data/discos";
@@ -460,7 +461,7 @@ function UrduDiscoSelect({ selectedId, onChange }: { selectedId: string; onChang
         <span className="disco-select__label">
           {disco.acronym} - {DISCO_URDU_NAMES[disco.id] ?? disco.name}
         </span>
-        <span className="disco-select__arrow" aria-hidden>{open ? "▲" : "▼"}</span>
+        <IconChevronDown size={17} className="disco-select__arrow" />
       </button>
       {open && (
         <ul id="disco-listbox" className="disco-select__dropdown" role="listbox">
