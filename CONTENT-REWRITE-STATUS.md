@@ -65,6 +65,32 @@ duplication.
 - `components/gas/*`, `components/water/*`, `components/internet/*` — hub and provider templates.
 - JSON-LD `description` fields across `components/seo/*`.
 
+## Icons — separate but related
+
+Emoji used *as icons* have been replaced with real SVG from
+`components/icons/SvgIcon.tsx` on: the home page, header/menu, hero, all 11 DISCO landing pages,
+and the water/internet hub and provider templates. Verified by parsing the served HTML — those
+pages return zero emoji.
+
+Still emoji-based (checked against served HTML, not source — source-level greps produce false
+positives from `═══` comment rules):
+
+| Page | Emoji |
+|---|---|
+| `/track-application/[disco]` | 37 |
+| `/change-application/[disco]` | 36 |
+| `/new-connection/[disco]` | 30 |
+| `/enc-services/[disco]` | 13 |
+| `/enc-services` | 7 |
+| `/ur` and the Urdu subtree | 5 |
+| `/sngpl-bill-check` | 4 |
+
+To convert one: give the data an icon *name* from `ICON_MAP` instead of an emoji string, render it
+through `ICON_MAP[x.icon]`, and check the slot's CSS — several of these rules size the glyph with
+`font-size`, which has no effect on an SVG and must become an explicit tile (`width`/`height` +
+`display:flex`). The two established tile treatments are ink + `--accent-bright` for primary and
+`--accent-wash` + `--accent-deep` for secondary.
+
 ## How to rewrite
 
 Keep: the URL, the H1's keyword target, the meta keyword focus, all facts, and every disclaimer

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { IconBuilding, IconClipboard, IconCoins, IconLightbulb, IconSmartphone } from "@/components/icons/SvgIcon";
 import Link from "next/link";
 import { CompanyLanding } from "@/components/company/CompanyLanding";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
@@ -42,7 +43,7 @@ export function SeoElectricBillToolPage({
 
           <SeoIllustratedCard
             title={`About ${disco.name} bills`}
-            icon="🏢"
+            icon={<IconBuilding size={20} />}
             imageSrc={SEO_TOOL_SECTION_IMAGES.about}
             imageAlt={`Electricity distribution and ${disco.acronym} service area`}
           >
@@ -60,7 +61,7 @@ export function SeoElectricBillToolPage({
 
           <SeoIllustratedCard
             title={`Anatomy of your ${disco.acronym} duplicate bill`}
-            icon="📋"
+            icon={<IconClipboard size={20} />}
             imageSrc={SEO_TOOL_SECTION_IMAGES.anatomy}
             imageAlt={`Reading line items on a ${disco.acronym} electricity bill`}
             imageRight
@@ -91,7 +92,7 @@ export function SeoElectricBillToolPage({
 
           <SeoIllustratedCard
             title={`${disco.acronym} taxes, FPA & surcharges`}
-            icon="💸"
+            icon={<IconCoins size={20} />}
             imageSrc={SEO_TOOL_SECTION_IMAGES.charges}
             imageAlt={`Taxes and charges on ${disco.acronym} electricity bills`}
           >
@@ -120,7 +121,7 @@ export function SeoElectricBillToolPage({
 
           <SeoIllustratedCard
             title={`How to pay your ${disco.acronym} online bill`}
-            icon="📱"
+            icon={<IconSmartphone size={20} />}
             imageSrc={SEO_TOOL_SECTION_IMAGES.payment}
             imageAlt={`Paying ${disco.acronym} bill with mobile wallet or bank app`}
             imageRight
@@ -147,7 +148,7 @@ export function SeoElectricBillToolPage({
 
           <SeoIllustratedCard
             title={`Strategies to reduce your ${disco.acronym} bill`}
-            icon="💡"
+            icon={<IconLightbulb size={20} />}
             imageSrc={SEO_TOOL_SECTION_IMAGES.savings}
             imageAlt={`Energy saving and lower ${disco.acronym} electricity costs`}
           >

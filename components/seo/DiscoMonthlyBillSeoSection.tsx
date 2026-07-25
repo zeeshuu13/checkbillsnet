@@ -1,4 +1,5 @@
 import type { Disco } from "@/lib/data/discos";
+import { IconCalendar } from "@/components/icons/SvgIcon";
 import { SEO_TOOL_SECTION_IMAGES } from "@/lib/content/seoToolImages";
 import { SeoIllustratedCard } from "./SeoIllustratedCard";
 
@@ -11,7 +12,7 @@ export function DiscoMonthlyBillSeoSection({ disco }: { disco: Disco }) {
   return (
     <SeoIllustratedCard
       title={`${disco.acronym} bill check by month (January–December)`}
-      icon="📅"
+      icon={<IconCalendar size={20} />}
       imageSrc={SEO_TOOL_SECTION_IMAGES.monthly}
       imageAlt={`Calendar and billing months for ${disco.acronym} electricity bills`}
       imageRight

@@ -1870,9 +1870,9 @@ html.bill-route .site-footer { display:none!important; }
 .seo-tool-page__card--faq-wide { padding:0; overflow:hidden; }
 .seo-tool-page__card-header { display:flex; align-items:center; gap:.9rem; margin-bottom:1.25rem; }
 .seo-tool-page__card-icon {
-  width:44px; height:44px; border-radius:12px; flex-shrink:0;
-  background:var(--grad-card); border:1px solid var(--border);
-  display:flex; align-items:center; justify-content:center; font-size:1.3rem;
+  width:42px; height:42px; border-radius:var(--r-md); flex-shrink:0;
+  background:var(--ink); color:var(--accent-bright);
+  display:flex; align-items:center; justify-content:center;
 }
 .seo-tool-page__h2 {
   font-family:var(--font-head); font-size:1.25rem; font-weight:800;
