@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { BillCheckInterlinkBand } from "@/components/interlink/BillCheckInterlinkBand";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
@@ -7,6 +8,7 @@ import { getDiscoBySlug } from "@/lib/data/discos";
 import { allBillCheckSegments, discoIdFromBillCheckSegment, billCheckLandingPath } from "@/lib/seo/billCheck";
 import { discoHowToReadLede } from "@/lib/seo/topicalAuthority";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { DISCO_HOW_TO_READ_INFOGRAPHIC } from "@/lib/content/howToReadInfographics";
 
 type Props = { params: Promise<{ billCheck: string }> };
 
@@ -65,6 +67,17 @@ export default async function DiscoHowToReadPage({ params }: Props) {
 
         <h1 className="legal-page__title">{title}</h1>
         <p className="legal-page__p disco-lede">{discoHowToReadLede(disco.id)}</p>
+
+        {DISCO_HOW_TO_READ_INFOGRAPHIC[disco.id] ? (
+          <Image
+            src={DISCO_HOW_TO_READ_INFOGRAPHIC[disco.id]}
+            alt={`Step-by-step infographic: how to read your ${disco.acronym} electricity bill and check it on the bill check website`}
+            width={1024}
+            height={1536}
+            className="disco-howtoread__infographic"
+            sizes="(max-width: 700px) 100vw, 700px"
+          />
+        ) : null}
 
         <h2 className="legal-page__h2">Top of the bill — who, where, when</h2>
         <p className="legal-page__p">

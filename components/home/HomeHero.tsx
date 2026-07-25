@@ -124,6 +124,16 @@ export function QuickPills() {
             if (!d || !seg) return null;
             return (
               <Link key={id} href={`/${seg}`} className="hp-pill">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={discoLogoUrl(d.id)}
+                  alt=""
+                  aria-hidden="true"
+                  width={20}
+                  height={20}
+                  className="hp-pill__logo"
+                  onError={(e) => { e.currentTarget.style.display = "none"; }}
+                />
                 {d.acronym} Bill
               </Link>
             );

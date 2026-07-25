@@ -26,6 +26,9 @@ import { HOME_FAQ_ITEMS } from "@/lib/content/homeFaq";
 import type { HomeBlogPreviewItem } from "@/lib/content/homeBlogPreview";
 import { HomeHero, QuickPills } from "./HomeHero";
 import { HomeSiteIndex } from "./HomeSiteIndex";
+import { DISCOS } from "@/lib/data/discos";
+import { billCheckLandingPath } from "@/lib/seo/billCheck";
+import { DISCO_HOW_TO_READ_INFOGRAPHIC } from "@/lib/content/howToReadInfographics";
 
 /**
  * Company grid is interactive (filter + card selection) but below the fold —
@@ -325,6 +328,46 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
             <p className="hp-stat__num">0</p>
             <p className="hp-stat__label">Tracking scripts</p>
             <p className="hp-stat__note">No ads, no analytics, no cookies</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 2a-ii. HOW TO READ YOUR BILL ═══ */}
+      <section className="section" aria-labelledby="how-to-read-title">
+        <div className="section-inner">
+          <div className="section-head section-head--center">
+            <p className="eyebrow">Step-by-step guide</p>
+            <h2 id="how-to-read-title" className="section-title">
+              How to read your electricity bill
+            </h2>
+            <p className="section-deck">
+              A field-by-field walk-through of your DISCO bill — reference number, units, tariff,
+              due date and how to check it on this site.
+            </p>
+          </div>
+          <div className="hp-howtoread">
+            <Link href="/mepco-bill-check/how-to-read" className="hp-howtoread__figure">
+              <Image
+                src={DISCO_HOW_TO_READ_INFOGRAPHIC.mepco}
+                alt="How to read your MEPCO electricity bill — step-by-step infographic"
+                width={1024}
+                height={1536}
+                className="hp-howtoread__img"
+                sizes="(max-width: 700px) 100vw, 340px"
+              />
+              <span className="hp-howtoread__caption">MEPCO bill, explained line by line</span>
+            </Link>
+            <nav className="hp-howtoread__list" aria-label="How to read your bill, by company">
+              <ul>
+                {DISCOS.map((d) => (
+                  <li key={d.id}>
+                    <Link href={`${billCheckLandingPath(d.id)}/how-to-read`}>
+                      How to read your {d.acronym} bill
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </section>

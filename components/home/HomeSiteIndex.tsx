@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { getSitemapEntries } from "@/lib/seo/getSitemapEntries";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { getDiscoBySlug } from "@/lib/data/discos";
+import { discoIdFromBillCheckSegment } from "@/lib/seo/billCheck";
+import { parseMonthlySlug } from "@/lib/content/monthlyBillContent";
 
 /**
  * Complete index of every indexable URL, rendered on the home page.
@@ -38,6 +41,51 @@ const GROUPS: Group[] = [
   { heading: "Urdu (اردو)", test: (p) => p === "/ur" || p.startsWith("/ur/") },
   { heading: "About & legal", test: (p) => p.startsWith("/about") || p.startsWith("/contact") || p.startsWith("/privacy") || p.startsWith("/terms") || p.startsWith("/disclaimer") || p.startsWith("/sitemap") },
 ];
+
+/**
+ * Topic-style label for known page patterns — what the page is actually about, rather than a
+ * mechanical title-case of its last URL segment. Falls back to {@link labelFor} for anything that
+ * doesn't match a known pattern. The href stays exactly the path passed in either way.
+ */
+function topicLabelFor(path: string): string {
+  const last = path.replace(/\/$/, "").split("/").filter(Boolean).pop() ?? "";
+
+  const month = parseMonthlySlug(last);
+  if (month) {
+    return `${month.month.name}${month.year ? ` ${month.year}` : ""} electricity bill check`;
+  }
+
+  const discoBillCheckMatch = last.match(/^([a-z]+)-bill-check$/);
+  if (discoBillCheckMatch) {
+    const id = discoIdFromBillCheckSegment(last);
+    const disco = id ? getDiscoBySlug(id) : null;
+    if (disco) return `${disco.acronym} bill check — ${disco.name}`;
+  }
+
+  const guideMatch = path.match(/^\/([a-z]+)-bill-check\/(how-to-read|load-shedding)$/);
+  if (guideMatch) {
+    const id = discoIdFromBillCheckSegment(`${guideMatch[1]}-bill-check`);
+    const disco = id ? getDiscoBySlug(id) : null;
+    if (disco) {
+      return guideMatch[2] === "how-to-read"
+        ? `How to read your ${disco.acronym} bill`
+        : `${disco.acronym} load shedding schedule`;
+    }
+  }
+
+  const perDiscoMatch = path.match(/^\/(complaints|offices|enc-services)\/([a-z]+)$/);
+  if (perDiscoMatch) {
+    const disco = getDiscoBySlug(perDiscoMatch[2]);
+    if (disco) {
+      const kind = perDiscoMatch[1] === "complaints" ? "complaints & helpline"
+        : perDiscoMatch[1] === "offices" ? "office directory"
+        : "new connection (ENC) services";
+      return `${disco.acronym} ${kind}`;
+    }
+  }
+
+  return labelFor(path);
+}
 
 /** Turns a path into a readable label without needing a per-URL title table. */
 function labelFor(path: string): string {
@@ -107,7 +155,7 @@ export function HomeSiteIndex() {
                   <ul className="hp-index__list">
                     {b.items.map((p) => (
                       <li key={p}>
-                        <Link href={p}>{labelFor(p)}</Link>
+                        <Link href={p}>{topicLabelFor(p)}</Link>
                       </li>
                     ))}
                   </ul>

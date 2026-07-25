@@ -1604,7 +1604,8 @@ html.bill-route .site-footer { display:none!important; }
   display:flex; flex-wrap:wrap; justify-content:center; gap:.65rem;
 }
 .hp-pill {
-  padding:.7rem 1.5rem; font-family:var(--font-head);
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.6rem 1.5rem .6rem 1rem; font-family:var(--font-head);
   font-size:.82rem; font-weight:700; letter-spacing:.06em;
   text-transform:uppercase; color:#7A3705;
   background:var(--surface); border:1.5px solid var(--accent);
@@ -1616,6 +1617,40 @@ html.bill-route .site-footer { display:none!important; }
   box-shadow:var(--sh-accent); transform:translateY(-2px);
   text-decoration:none;
 }
+.hp-pill__logo {
+  width:20px; height:20px; border-radius:50%;
+  object-fit:contain; background:#fff; flex:none;
+}
+
+/* How to read your bill — home promo */
+.hp-howtoread {
+  display:grid; gap:2rem; align-items:start;
+  grid-template-columns:1fr;
+}
+@media(min-width:800px) { .hp-howtoread { grid-template-columns:340px 1fr; } }
+.hp-howtoread__figure {
+  display:block; text-decoration:none; color:inherit;
+  border:1px solid var(--border-2); border-radius:var(--r-lg);
+  overflow:hidden; background:var(--surface); box-shadow:var(--sh-sm);
+  transition:transform var(--dur) var(--ease), box-shadow var(--dur);
+}
+.hp-howtoread__figure:hover { transform:translateY(-4px); box-shadow:var(--sh-md); }
+.hp-howtoread__img { display:block; width:100%; height:auto; }
+.hp-howtoread__caption {
+  display:block; padding:.85rem 1rem; font-family:var(--font-head);
+  font-weight:700; font-size:.9rem; color:var(--accent); text-align:center;
+}
+.hp-howtoread__list ul {
+  list-style:none; margin:0; padding:0;
+  display:grid; gap:.6rem;
+  grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+}
+.hp-howtoread__list a {
+  display:block; padding:.75rem 1rem; border:1px solid var(--border-2);
+  border-radius:var(--r-md); color:var(--text); text-decoration:none;
+  font-size:.92rem; transition:border-color var(--dur), background var(--dur);
+}
+.hp-howtoread__list a:hover { border-color:var(--accent); background:var(--bg); }
 
 /* 3 — Features */
 .hp-features { display:grid; gap:1.75rem; }
@@ -2703,6 +2738,11 @@ html.bill-route .site-footer { display:none!important; }
 .legal-page__title { font-family:var(--font-head); font-size:clamp(1.8rem,4vw,2.4rem); font-weight:800; color:var(--ink); margin:0 0 1.75rem; }
 .legal-page__h2 { font-family:var(--font-head); font-size:1.25rem; font-weight:700; color:var(--accent-deep); margin:2rem 0 .75rem; }
 .legal-page__p { font-size:1rem; color:var(--text-2); line-height:1.8; margin:0 0 1.25rem; }
+.disco-howtoread__infographic {
+  display:block; width:100%; max-width:700px; height:auto;
+  margin:0 auto 1.75rem; border-radius:var(--r-lg);
+  border:1px solid var(--border-2); box-shadow:var(--sh-sm);
+}
 .legal-page__p a { font-weight:700; color:var(--accent); }
 .legal-page__ul { margin:0 0 1.25rem; padding-left:1.5rem; color:var(--text-2); line-height:1.8; font-size:1rem; }
 .legal-page__ul li { margin-bottom:.5rem; }
