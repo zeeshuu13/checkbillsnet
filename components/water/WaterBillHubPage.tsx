@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ICON_MAP, IconAlert, IconCheckCircle, IconDroplet, IconLock } from "@/components/icons/SvgIcon";
 import { WATER_PROVIDERS, waterProviderPath } from "@/lib/data/waterProviders";
 import { WaterBillChecker } from "@/components/water/WaterBillChecker";
 
@@ -47,32 +48,32 @@ const WATER_FAQ_ITEMS = [
 
 const BILL_COMPONENTS = [
   {
-    icon: "💧",
+    icon: "droplet",
     title: "Water Supply Charge",
     desc: "The metered consumption charge — cubic metres consumed multiplied by the applicable slab rate. The largest line item on any domestic WASA bill. Rates are reviewed by the respective provincial government.",
   },
   {
-    icon: "🚿",
+    icon: "droplet",
     title: "Sewerage & Sanitation",
     desc: "A fixed percentage (typically 25–40%) of the water supply charge, applied to cover wastewater collection and treatment infrastructure. Billed alongside the water supply charge on the same statement.",
   },
   {
-    icon: "🔧",
+    icon: "meter",
     title: "Meter Rent",
     desc: "A small monthly maintenance fee for the water meter installed at your premises. Some WASAs bundle this into the connection fee; others show it as a separate line. It does not vary with consumption.",
   },
   {
-    icon: "📋",
+    icon: "clipboard",
     title: "Arrears & Taxes",
     desc: "Any amount unpaid from previous months is carried forward as arrears. GST at 17% applies to commercial connections. Domestic consumers may be fully or partially exempt depending on the WASA authority.",
   },
 ];
 
 const SAVING_TIPS = [
-  { icon: "🪠", title: "Fix Leaks Immediately", desc: "A single dripping tap can waste 70+ litres per day. Fix taps, flush valves, and underground pipe leaks to avoid inflated meter readings." },
-  { icon: "⏰", title: "Water at Off-Peak Hours", desc: "Use washing machines and dishwashers at night or early morning. Some WASAs offer lower pressure at peak hours, meaning off-peak usage reads lower on the meter." },
-  { icon: "📊", title: "Monitor Your Meter", desc: "Take monthly photographs of your meter reading before and after the WASA meter-reader visits. Disputes backed by your own meter photos are resolved faster." },
-  { icon: "♻️", title: "Harvest Rainwater", desc: "Install a rooftop rainwater tank to supplement domestic uses like gardening and car-washing. This reduces metered consumption without affecting drinking water quality." },
+  { icon: "meter", title: "Fix Leaks Immediately", desc: "A single dripping tap can waste 70+ litres per day. Fix taps, flush valves, and underground pipe leaks to avoid inflated meter readings." },
+  { icon: "clock", title: "Water at Off-Peak Hours", desc: "Use washing machines and dishwashers at night or early morning. Some WASAs offer lower pressure at peak hours, meaning off-peak usage reads lower on the meter." },
+  { icon: "chart", title: "Monitor Your Meter", desc: "Take monthly photographs of your meter reading before and after the WASA meter-reader visits. Disputes backed by your own meter photos are resolved faster." },
+  { icon: "refresh", title: "Harvest Rainwater", desc: "Install a rooftop rainwater tank to supplement domestic uses like gardening and car-washing. This reduces metered consumption without affecting drinking water quality." },
 ];
 
 export const WATER_FAQ_EXPORT = WATER_FAQ_ITEMS;
@@ -99,9 +100,9 @@ export function WaterBillHubPage() {
             to the official billing portal, view your current charges, due date, and payment history.
           </p>
           <div className="water-hub__hero-badges">
-            <span className="water-hub__badge">💧 8 Cities Covered</span>
-            <span className="water-hub__badge">🔒 Official Portals Only</span>
-            <span className="water-hub__badge">✅ Free to Use</span>
+            <span className="water-hub__badge"><IconDroplet size={15} /> 8 Cities Covered</span>
+            <span className="water-hub__badge"><IconLock size={15} /> Official Portals Only</span>
+            <span className="water-hub__badge"><IconCheckCircle size={15} /> Free to Use</span>
           </div>
           <WaterBillChecker mode="hub" />
         </div>
@@ -130,7 +131,7 @@ export function WaterBillHubPage() {
                 aria-label={`Check ${p.name} water bill online`}
               >
                 <div className="water-hub__card-icon" aria-hidden>
-                  {p.icon}
+                  {(() => { const I = ICON_MAP[p.icon]; return I ? <I size={20} /> : null; })()}
                 </div>
                 <div className="water-hub__card-body">
                   <h3 className="water-hub__card-title">{p.acronym}</h3>
@@ -161,7 +162,7 @@ export function WaterBillHubPage() {
           <div className="water-hub__components-grid">
             {BILL_COMPONENTS.map((c) => (
               <div key={c.title} className="water-hub__component-card">
-                <div className="water-hub__component-icon" aria-hidden>{c.icon}</div>
+                <div className="water-hub__component-icon" aria-hidden>{(() => { const I = ICON_MAP[c.icon]; return I ? <I size={20} /> : null; })()}</div>
                 <h3 className="water-hub__component-title">{c.title}</h3>
                 <p className="water-hub__component-desc">{c.desc}</p>
               </div>
@@ -201,8 +202,7 @@ export function WaterBillHubPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ marginTop: "1rem", fontSize: ".85rem", color: "var(--text-3)", textAlign: "center" }}>
-            ⚠️ Tariff rates are indicative and subject to revision by provincial governments. Visit your
+          <p style={{ marginTop: "1rem", fontSize: ".85rem", color: "var(--text-3)", textAlign: "center" }}><IconAlert size={15} /> Tariff rates are indicative and subject to revision by provincial governments. Visit your
             city's WASA portal for the latest official rates.
           </p>
         </div>
@@ -220,7 +220,7 @@ export function WaterBillHubPage() {
           <div className="water-hub__tips-grid">
             {SAVING_TIPS.map((t) => (
               <div key={t.title} className="water-hub__tip-card">
-                <div className="water-hub__tip-icon" aria-hidden>{t.icon}</div>
+                <div className="water-hub__tip-icon" aria-hidden>{(() => { const I = ICON_MAP[t.icon]; return I ? <I size={20} /> : null; })()}</div>
                 <h3 className="water-hub__tip-title">{t.title}</h3>
                 <p className="water-hub__tip-desc">{t.desc}</p>
               </div>
@@ -258,14 +258,14 @@ export function WaterBillHubPage() {
           </div>
           <div className="water-hub__related-grid">
             {[
-              { href: "/", label: "Electricity Bill Check", icon: "⚡", desc: "Check MEPCO, LESCO, FESCO, IESCO & all DISCO bills" },
-              { href: "/internet-bill-check", label: "Internet Bill Check", icon: "📡", desc: "PTCL, Nayatel, StormFiber & other ISP bills" },
-              { href: "/sngpl-bill-check", label: "SNGPL Gas Bill", icon: "🔥", desc: "Check Sui Northern gas bill by consumer number" },
-              { href: "/tools/electricity-bill-calculator", label: "Electricity Calculator", icon: "🧮", desc: "Calculate your monthly electricity bill by units" },
-              { href: "/pay", label: "Ways to Pay Bills", icon: "💳", desc: "JazzCash, Easypaisa, ATM, bank app, and more" },
+              { href: "/", label: "Electricity Bill Check", icon: "bolt", desc: "Check MEPCO, LESCO, FESCO, IESCO & all DISCO bills" },
+              { href: "/internet-bill-check", label: "Internet Bill Check", icon: "wifi", desc: "PTCL, Nayatel, StormFiber & other ISP bills" },
+              { href: "/sngpl-bill-check", label: "SNGPL Gas Bill", icon: "flame", desc: "Check Sui Northern gas bill by consumer number" },
+              { href: "/tools/electricity-bill-calculator", label: "Electricity Calculator", icon: "gauge", desc: "Calculate your monthly electricity bill by units" },
+              { href: "/pay", label: "Ways to Pay Bills", icon: "wallet", desc: "JazzCash, Easypaisa, ATM, bank app, and more" },
             ].map((r) => (
               <Link key={r.href} href={r.href} className="water-hub__related-card">
-                <span className="water-hub__related-icon" aria-hidden>{r.icon}</span>
+                <span className="water-hub__related-icon" aria-hidden>{(() => { const I = ICON_MAP[r.icon]; return I ? <I size={20} /> : null; })()}</span>
                 <div>
                   <p className="water-hub__related-label">{r.label}</p>
                   <p className="water-hub__related-desc">{r.desc}</p>

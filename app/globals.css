@@ -3516,7 +3516,7 @@ html.bill-route .site-footer { display:none!important; }
   color: var(--text);
 }
 .water-hub__card-icon {
-  font-size: 2.2rem;
+  background: var(--ink); color: var(--accent-bright); border-radius: var(--r-md);
   flex-shrink: 0;
   width: 52px;
   height: 52px;
@@ -3571,9 +3571,9 @@ html.bill-route .site-footer { display:none!important; }
 }
 .water-hub__component-card:hover { box-shadow: var(--sh-sm); }
 .water-hub__component-icon {
-  font-size: 2rem;
-  margin-bottom: .85rem;
-  display: block;
+  width: 40px; height: 40px; margin-bottom: .85rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--accent-bright); border-radius: var(--r-md);
 }
 .water-hub__component-title {
   font-family: var(--font-head);
@@ -3635,9 +3635,9 @@ html.bill-route .site-footer { display:none!important; }
   box-shadow: var(--sh-xs);
 }
 .water-hub__tip-icon {
-  font-size: 1.75rem;
-  margin-bottom: .75rem;
-  display: block;
+  width: 38px; height: 38px; margin-bottom: .75rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-wash); color: var(--accent-deep); border-radius: var(--r-md);
 }
 .water-hub__tip-title {
   font-family: var(--font-head);
@@ -3724,7 +3724,7 @@ html.bill-route .site-footer { display:none!important; }
   color: var(--text);
 }
 .water-hub__related-icon {
-  font-size: 1.5rem;
+  color: var(--accent-deep);
   flex-shrink: 0;
   width: 42px;
   height: 42px;
@@ -3762,10 +3762,10 @@ html.bill-route .site-footer { display:none!important; }
   margin: 0 auto;
 }
 .water-provider__hero-icon {
-  font-size: 3rem;
-  margin-bottom: .75rem;
-  display: block;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,.2));
+  width: 46px; height: 46px; margin-bottom: .85rem;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(250,247,242,.12); color: var(--accent-bright);
+  border: 1px solid rgba(250,247,242,.2); border-radius: var(--r-md);
 }
 .water-provider__h1 {
   font-family: var(--font-head);
@@ -4030,7 +4030,7 @@ html.bill-route .site-footer { display:none!important; }
   margin-bottom: .5rem;
 }
 .isp-hub__card-icon {
-  font-size: 2rem;
+  background: var(--ink); color: var(--accent-bright); border-radius: var(--r-md);
   width: 46px;
   height: 46px;
   display: flex;
@@ -4144,10 +4144,10 @@ html.bill-route .site-footer { display:none!important; }
   margin: 0 auto;
 }
 .isp-provider__hero-icon {
-  font-size: 3rem;
-  margin-bottom: .75rem;
-  display: block;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,.2));
+  width: 46px; height: 46px; margin-bottom: .85rem;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(250,247,242,.12); color: var(--accent-bright);
+  border: 1px solid rgba(250,247,242,.2); border-radius: var(--r-md);
 }
 .isp-provider__h1 {
   font-family: var(--font-head);
@@ -4345,3 +4345,22 @@ html.bill-route .site-footer { display:none!important; }
   font-size: .86rem; color: var(--text-2); line-height: 1.55;
 }
 .hp-pay__note svg { flex-shrink: 0; margin-top: .15rem; color: var(--ink); }
+
+/* Inline icon + label alignment for the hub/provider meta rows and badges. */
+.water-provider__meta span, .isp-provider__meta span,
+.water-hub__badge, .isp-hub__badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+}
+.water-provider__meta svg, .isp-provider__meta svg,
+.water-hub__badge svg, .isp-hub__badge svg { flex-shrink: 0; opacity: .9; }
+
+/* Icons used inline inside table cells and prose need to sit on the text baseline,
+   not on the box baseline, or they push the row height. */
+.water-provider__table td svg,
+.isp-provider__table td svg,
+.resource-table td svg,
+.partner-table td svg {
+  vertical-align: -0.18em; margin-right: .1rem; color: var(--accent-deep);
+}
+.water-checker__title { display: flex; align-items: center; gap: .45rem; }
+.water-checker__title svg { flex-shrink: 0; color: var(--accent); }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ICON_MAP, IconBolt, IconBuilding, IconClipboard, IconDroplet, IconFlame, IconMail, IconMeter, IconPhone, IconPin, IconWifi } from "@/components/icons/SvgIcon";
 import type { WaterProvider } from "@/lib/data/waterProviders";
 import { WaterBillChecker } from "@/components/water/WaterBillChecker";
 
@@ -54,16 +55,16 @@ export function WaterProviderPage({ provider }: { provider: WaterProvider }) {
               <li aria-current="page" style={{ color: "#fff" }}>{provider.name}</li>
             </ol>
           </nav>
-          <div className="water-provider__hero-icon" aria-hidden>{provider.icon}</div>
+          <div className="water-provider__hero-icon" aria-hidden>{(() => { const I = ICON_MAP[provider.icon]; return I ? <I size={20} /> : null; })()}</div>
           <p className="hp-hero__eyebrow" style={{ marginBottom: ".65rem" }}>{provider.province} — Water Bill Online</p>
           <h1 id="water-provider-title" className="water-provider__h1">
             {provider.name} Water Bill Check
           </h1>
           <p className="water-provider__lead">{provider.description}</p>
           <div className="water-provider__meta">
-            <span>📍 {provider.region}</span>
-            <span>📞 {provider.helpline}</span>
-            {provider.email && <span>✉️ {provider.email}</span>}
+            <span><IconPin size={15} /> {provider.region}</span>
+            <span><IconPhone size={15} /> {provider.helpline}</span>
+            {provider.email && <span><IconMail size={15} /> {provider.email}</span>}
           </div>
           <WaterBillChecker mode="provider" provider={provider} />
         </div>
@@ -121,11 +122,11 @@ export function WaterProviderPage({ provider }: { provider: WaterProvider }) {
                 </tr>
               </thead>
               <tbody>
-                <tr><td>💧 Water Supply Charge</td><td>Metered consumption × slab rate (m³)</td><td>Varies by usage</td></tr>
-                <tr><td>🚿 Sewerage Charge</td><td>25–40% of water supply charge</td><td>Fixed %</td></tr>
-                <tr><td>🔧 Meter Rent</td><td>Monthly meter maintenance fee</td><td>Rs 30–80</td></tr>
-                <tr><td>📋 Arrears</td><td>Unpaid amounts from prior months</td><td>As applicable</td></tr>
-                <tr><td>🏛️ GST (Commercial)</td><td>17% on commercial connections</td><td>Commercial only</td></tr>
+                <tr><td><IconDroplet size={15} /> Water Supply Charge</td><td>Metered consumption × slab rate (m³)</td><td>Varies by usage</td></tr>
+                <tr><td><IconDroplet size={15} /> Sewerage Charge</td><td>25–40% of water supply charge</td><td>Fixed %</td></tr>
+                <tr><td><IconMeter size={15} /> Meter Rent</td><td>Monthly meter maintenance fee</td><td>Rs 30–80</td></tr>
+                <tr><td><IconClipboard size={15} /> Arrears</td><td>Unpaid amounts from prior months</td><td>As applicable</td></tr>
+                <tr><td><IconBuilding size={15} /> GST (Commercial)</td><td>17% on commercial connections</td><td>Commercial only</td></tr>
               </tbody>
             </table>
           </div>
@@ -161,28 +162,28 @@ export function WaterProviderPage({ provider }: { provider: WaterProvider }) {
           </div>
           <div className="water-hub__related-grid">
             <Link href="/water-bill-check" className="water-hub__related-card">
-              <span className="water-hub__related-icon" aria-hidden>🗺️</span>
+              <span className="water-hub__related-icon" aria-hidden><IconPin size={19} /></span>
               <div>
                 <p className="water-hub__related-label">All Water Providers</p>
                 <p className="water-hub__related-desc">WASA Lahore, Faisalabad, Rawalpindi, Multan, Gujranwala &amp; KWSB</p>
               </div>
             </Link>
             <Link href="/" className="water-hub__related-card">
-              <span className="water-hub__related-icon" aria-hidden>⚡</span>
+              <span className="water-hub__related-icon" aria-hidden><IconBolt size={19} /></span>
               <div>
                 <p className="water-hub__related-label">Electricity Bill Check</p>
                 <p className="water-hub__related-desc">MEPCO, LESCO, FESCO, IESCO &amp; all 11 DISCOs</p>
               </div>
             </Link>
             <Link href="/internet-bill-check" className="water-hub__related-card">
-              <span className="water-hub__related-icon" aria-hidden>📡</span>
+              <span className="water-hub__related-icon" aria-hidden><IconWifi size={19} /></span>
               <div>
                 <p className="water-hub__related-label">Internet Bill Check</p>
                 <p className="water-hub__related-desc">PTCL, Nayatel, StormFiber, Transworld &amp; more</p>
               </div>
             </Link>
             <Link href="/sngpl-bill-check" className="water-hub__related-card">
-              <span className="water-hub__related-icon" aria-hidden>🔥</span>
+              <span className="water-hub__related-icon" aria-hidden><IconFlame size={19} /></span>
               <div>
                 <p className="water-hub__related-label">SNGPL Gas Bill</p>
                 <p className="water-hub__related-desc">Sui Northern gas bill by consumer number</p>

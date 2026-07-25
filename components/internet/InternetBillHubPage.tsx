@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ICON_MAP, IconCheckCircle, IconLightbulb, IconLock, IconPin, IconWifi } from "@/components/icons/SvgIcon";
 import { INTERNET_PROVIDERS, internetProviderPath } from "@/lib/data/internetProviders";
 
 export const INTERNET_FAQ_ITEMS = [
@@ -46,22 +47,22 @@ export const INTERNET_FAQ_ITEMS = [
 
 const BILL_COMPONENTS = [
   {
-    icon: "📶",
+    icon: "wifi",
     title: "Subscription Charge",
     desc: "Your monthly broadband plan fee based on the speed tier selected. This is the largest line item — from an 8 Mbps DSL package to a 1 Gbps fibre plan, the cost varies widely.",
   },
   {
-    icon: "☎️",
+    icon: "phone",
     title: "Line Rent",
     desc: "Applies to PTCL DSL customers. A fixed monthly fee for maintaining the physical copper telephone line regardless of whether the voice service is actively used.",
   },
   {
-    icon: "🏛️",
+    icon: "building",
     title: "FED + Withholding Tax",
     desc: "Federal Excise Duty (FED) at 19.5% plus Withholding Tax (12.5% for filers, 25% for non-filers) are statutory levies on all Pakistani telecom and internet bills.",
   },
   {
-    icon: "📋",
+    icon: "clipboard",
     title: "Arrears & Late Fee",
     desc: "Any unpaid amounts from prior billing cycles carry forward as arrears. Most ISPs charge a late payment fee and may suspend service after two consecutive missed payments.",
   },
@@ -96,9 +97,9 @@ export function InternetBillHubPage() {
             portal, view current charges, outstanding balance, FED, and payment history.
           </p>
           <div className="isp-hub__hero-badges">
-            <span className="isp-hub__badge">📡 8 ISPs Covered</span>
-            <span className="isp-hub__badge">🔒 Official Portals Only</span>
-            <span className="isp-hub__badge">✅ Free to Use</span>
+            <span className="isp-hub__badge"><IconWifi size={15} /> 8 ISPs Covered</span>
+            <span className="isp-hub__badge"><IconLock size={15} /> Official Portals Only</span>
+            <span className="isp-hub__badge"><IconCheckCircle size={15} /> Free to Use</span>
           </div>
         </div>
       </section>
@@ -126,12 +127,12 @@ export function InternetBillHubPage() {
                 aria-label={`Check ${p.name} internet bill online`}
               >
                 <div className="isp-hub__card-header">
-                  <div className="isp-hub__card-icon" aria-hidden>{p.icon}</div>
+                  <div className="isp-hub__card-icon" aria-hidden>{(() => { const I = ICON_MAP[p.icon]; return I ? <I size={20} /> : null; })()}</div>
                   <span className="isp-hub__card-type">{p.type}</span>
                 </div>
                 <h3 className="isp-hub__card-title">{p.name}</h3>
                 <p className="isp-hub__card-sub">{p.fullName}</p>
-                <p className="isp-hub__card-coverage">📍 {p.coverage} · Up to {p.maxSpeed}</p>
+                <p className="isp-hub__card-coverage"><IconPin size={15} /> {p.coverage} · Up to {p.maxSpeed}</p>
                 <span className="isp-hub__card-cta" aria-hidden>Check Bill →</span>
               </Link>
             ))}
@@ -155,7 +156,7 @@ export function InternetBillHubPage() {
           <div className="water-hub__components-grid">
             {BILL_COMPONENTS.map((c) => (
               <div key={c.title} className="water-hub__component-card isp-hub__component-card">
-                <div className="water-hub__component-icon" aria-hidden>{c.icon}</div>
+                <div className="water-hub__component-icon" aria-hidden>{(() => { const I = ICON_MAP[c.icon]; return I ? <I size={20} /> : null; })()}</div>
                 <h3 className="water-hub__component-title">{c.title}</h3>
                 <p className="water-hub__component-desc">{c.desc}</p>
               </div>
@@ -227,8 +228,7 @@ export function InternetBillHubPage() {
               </div>
             ))}
           </div>
-          <p className="isp-hub__tax-disclaimer">
-            💡 <strong>Tip:</strong> Filing your FBR tax return before the deadline and appearing on
+          <p className="isp-hub__tax-disclaimer"><IconLightbulb size={15} /> <strong>Tip:</strong> Filing your FBR tax return before the deadline and appearing on
             the Active Taxpayer List (ATL) reduces your WHT from 25% to 12.5%, saving you thousands
             on annual internet bills.
           </p>
@@ -264,11 +264,11 @@ export function InternetBillHubPage() {
           </div>
           <div className="water-hub__related-grid">
             {[
-              { href: "/", label: "Electricity Bill Check", icon: "⚡", desc: "MEPCO, LESCO, FESCO, IESCO &amp; all 11 DISCOs" },
-              { href: "/water-bill-check", label: "Water Bill Check", icon: "💧", desc: "WASA Lahore, Faisalabad, Rawalpindi, Multan, Gujranwala &amp; KWSB" },
-              { href: "/sngpl-bill-check", label: "SNGPL Gas Bill", icon: "🔥", desc: "Sui Northern gas bill by consumer number" },
-              { href: "/tools/electricity-bill-calculator", label: "Bill Calculator", icon: "🧮", desc: "Calculate monthly electricity bill by units" },
-              { href: "/pay", label: "Ways to Pay Bills", icon: "💳", desc: "JazzCash, Easypaisa, ATM, bank app &amp; more" },
+              { href: "/", label: "Electricity Bill Check", icon: "bolt", desc: "MEPCO, LESCO, FESCO, IESCO &amp; all 11 DISCOs" },
+              { href: "/water-bill-check", label: "Water Bill Check", icon: "droplet", desc: "WASA Lahore, Faisalabad, Rawalpindi, Multan, Gujranwala &amp; KWSB" },
+              { href: "/sngpl-bill-check", label: "SNGPL Gas Bill", icon: "flame", desc: "Sui Northern gas bill by consumer number" },
+              { href: "/tools/electricity-bill-calculator", label: "Bill Calculator", icon: "gauge", desc: "Calculate monthly electricity bill by units" },
+              { href: "/pay", label: "Ways to Pay Bills", icon: "wallet", desc: "JazzCash, Easypaisa, ATM, bank app &amp; more" },
             ].map((r) => (
               <Link key={r.href} href={r.href} className="water-hub__related-card">
                 <span className="water-hub__related-icon" aria-hidden dangerouslySetInnerHTML={{ __html: r.icon }} />

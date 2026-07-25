@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ICON_MAP, IconBolt, IconBuilding, IconCalendar, IconChart, IconClipboard, IconDroplet, IconFlame, IconGauge, IconLightbulb, IconMail, IconPhone, IconPin, IconPlug, IconWallet, IconWifi } from "@/components/icons/SvgIcon";
 import type { InternetProvider } from "@/lib/data/internetProviders";
 
 function buildProviderFaqs(p: InternetProvider) {
@@ -57,21 +58,21 @@ export function InternetProviderPage({ provider }: { provider: InternetProvider 
               <li aria-current="page" style={{ color: "#fff" }}>{provider.name}</li>
             </ol>
           </nav>
-          <div className="isp-provider__hero-icon" aria-hidden>{provider.icon}</div>
+          <div className="isp-provider__hero-icon" aria-hidden>{(() => { const I = ICON_MAP[provider.icon]; return I ? <I size={20} /> : null; })()}</div>
           <p className="hp-hero__eyebrow" style={{ marginBottom: ".65rem" }}>{provider.type} · {provider.coverage}</p>
           <h1 id="isp-provider-title" className="isp-provider__h1">
             {provider.name} Internet Bill Check
           </h1>
           <p className="isp-provider__lead">{provider.description}</p>
           <div className="isp-provider__meta">
-            <span>📍 {provider.cities}</span>
-            <span>📞 {provider.helpline}</span>
-            {provider.email && <span>✉️ {provider.email}</span>}
+            <span><IconPin size={15} /> {provider.cities}</span>
+            <span><IconPhone size={15} /> {provider.helpline}</span>
+            {provider.email && <span><IconMail size={15} /> {provider.email}</span>}
           </div>
           <div className="isp-provider__meta" style={{ marginTop: ".75rem" }}>
-            <span>🚀 Up to {provider.maxSpeed}</span>
-            <span>📅 {provider.billFrequency} billing</span>
-            <span>🔌 {provider.technology}</span>
+            <span><IconGauge size={15} /> Up to {provider.maxSpeed}</span>
+            <span><IconCalendar size={15} /> {provider.billFrequency} billing</span>
+            <span><IconPlug size={15} /> {provider.technology}</span>
           </div>
           <a
             href={provider.portalUrl}
@@ -79,7 +80,7 @@ export function InternetProviderPage({ provider }: { provider: InternetProvider 
             rel="noopener noreferrer"
             className="btn btn-white isp-provider__cta"
           >
-            📡 Check My {provider.name} Bill
+            <IconWifi size={15} /> Check My {provider.name} Bill
           </a>
         </div>
       </section>
@@ -136,19 +137,18 @@ export function InternetProviderPage({ provider }: { provider: InternetProvider 
                 </tr>
               </thead>
               <tbody>
-                <tr><td>📶 Subscription Charge</td><td>Monthly plan fee for chosen speed tier</td><td>Per package</td></tr>
+                <tr><td><IconWifi size={15} /> Subscription Charge</td><td>Monthly plan fee for chosen speed tier</td><td>Per package</td></tr>
                 {provider.type === "DSL" || provider.id === "ptcl" ? (
-                  <tr><td>☎️ Line Rent</td><td>Copper telephone line maintenance fee</td><td>Fixed monthly</td></tr>
+                  <tr><td><IconPhone size={15} /> Line Rent</td><td>Copper telephone line maintenance fee</td><td>Fixed monthly</td></tr>
                 ) : null}
-                <tr><td>🏛️ Federal Excise Duty (FED)</td><td>Statutory government levy on telecom services</td><td>19.5%</td></tr>
-                <tr><td>💼 Withholding Tax (WHT)</td><td>FBR filers: 12.5% · Non-filers: 25%</td><td>12.5% / 25%</td></tr>
-                <tr><td>📊 Advance Income Tax (AIT)</td><td>Income tax advance collected by ISP</td><td>Varies</td></tr>
-                <tr><td>📋 Arrears</td><td>Unpaid amounts from previous billing cycle</td><td>As applicable</td></tr>
+                <tr><td><IconBuilding size={15} /> Federal Excise Duty (FED)</td><td>Statutory government levy on telecom services</td><td>19.5%</td></tr>
+                <tr><td><IconWallet size={15} /> Withholding Tax (WHT)</td><td>FBR filers: 12.5% · Non-filers: 25%</td><td>12.5% / 25%</td></tr>
+                <tr><td><IconChart size={15} /> Advance Income Tax (AIT)</td><td>Income tax advance collected by ISP</td><td>Varies</td></tr>
+                <tr><td><IconClipboard size={15} /> Arrears</td><td>Unpaid amounts from previous billing cycle</td><td>As applicable</td></tr>
               </tbody>
             </table>
           </div>
-          <p style={{ marginTop: "1rem", fontSize: ".85rem", color: "var(--text-3)", textAlign: "center" }}>
-            💡 File your FBR income tax return to get on the Active Taxpayer List and reduce WHT
+          <p style={{ marginTop: "1rem", fontSize: ".85rem", color: "var(--text-3)", textAlign: "center" }}><IconLightbulb size={15} /> File your FBR income tax return to get on the Active Taxpayer List and reduce WHT
             from 25% to 12.5%.
           </p>
         </div>
@@ -183,28 +183,28 @@ export function InternetProviderPage({ provider }: { provider: InternetProvider 
           </div>
           <div className="water-hub__related-grid">
             <Link href="/internet-bill-check" className="water-hub__related-card">
-              <span className="water-hub__related-icon" aria-hidden>🗺️</span>
+              <span className="water-hub__related-icon" aria-hidden><IconPin size={19} /></span>
               <div>
                 <p className="water-hub__related-label">All Internet Providers</p>
                 <p className="water-hub__related-desc">PTCL, Nayatel, StormFiber, Transworld, Wateen &amp; more</p>
               </div>
             </Link>
             <Link href="/" className="water-hub__related-card">
-              <span className="water-hub__related-icon" aria-hidden>⚡</span>
+              <span className="water-hub__related-icon" aria-hidden><IconBolt size={19} /></span>
               <div>
                 <p className="water-hub__related-label">Electricity Bill Check</p>
                 <p className="water-hub__related-desc">MEPCO, LESCO, FESCO, IESCO &amp; all 11 DISCOs</p>
               </div>
             </Link>
             <Link href="/water-bill-check" className="water-hub__related-card">
-              <span className="water-hub__related-icon" aria-hidden>💧</span>
+              <span className="water-hub__related-icon" aria-hidden><IconDroplet size={19} /></span>
               <div>
                 <p className="water-hub__related-label">Water Bill Check</p>
                 <p className="water-hub__related-desc">WASA Lahore, Faisalabad, Rawalpindi, Multan &amp; KWSB</p>
               </div>
             </Link>
             <Link href="/sngpl-bill-check" className="water-hub__related-card">
-              <span className="water-hub__related-icon" aria-hidden>🔥</span>
+              <span className="water-hub__related-icon" aria-hidden><IconFlame size={19} /></span>
               <div>
                 <p className="water-hub__related-label">SNGPL Gas Bill</p>
                 <p className="water-hub__related-desc">Sui Northern gas bill by consumer number</p>

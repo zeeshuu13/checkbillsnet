@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { IconDroplet } from "@/components/icons/SvgIcon";
 import { WATER_PROVIDERS, type WaterProvider } from "@/lib/data/waterProviders";
 
 type Props =
@@ -31,7 +32,9 @@ export function WaterBillChecker(props: Props) {
   return (
     <div className="water-checker">
       <div className="water-checker__inner">
-        <p className="water-checker__title">💧 Get Your Water Bill</p>
+        <p className="water-checker__title">
+          <IconDroplet size={18} /> Get Your Water Bill
+        </p>
         <p className="water-checker__sub">{activeProvider.fullName} — Customer Portal</p>
 
         <form onSubmit={handleSubmit} className="water-checker__form">
