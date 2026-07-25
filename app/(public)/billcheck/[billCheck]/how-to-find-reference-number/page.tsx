@@ -82,6 +82,15 @@ export default async function DiscoReferenceNumberPage({ params }: Props) {
         <h1 className="legal-page__title">{title}</h1>
         <p className="legal-page__p disco-lede">{discoReferenceNumberLede(disco.id)}</p>
 
+        <div className="disco-quickanswer" role="note" aria-label="Quick answer">
+          <p className="disco-quickanswer__label">Quick answer</p>
+          <p className="disco-quickanswer__text">
+            Look at the top-left <strong>Consumer Detail</strong> box on your {disco.acronym} bill for the row
+            labelled <strong>Reference No.</strong>{" "}— a 10 to 14 digit number, no spaces or dashes. That&apos;s
+            what you type into the {disco.acronym} bill checker.
+          </p>
+        </div>
+
         {infographic ? (
           <ZoomableInfographic
             src={infographic}

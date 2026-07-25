@@ -2750,6 +2750,25 @@ html.bill-route .site-footer { display:none!important; }
   border-radius:var(--r-lg);
   border:1px solid var(--border-2); box-shadow:var(--sh-sm);
 }
+/* Direct-answer callout above the infographic — scannable for readers, extractable for
+   answer engines that lift a single self-contained paragraph. */
+.disco-quickanswer {
+  margin: 0 0 1.75rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--border-2);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+.disco-quickanswer__label {
+  margin: 0 0 .4rem; font-family: var(--font-head);
+  font-size: .7rem; font-weight: 700; color: var(--accent);
+  text-transform: uppercase; letter-spacing: .09em;
+}
+.disco-quickanswer__text {
+  margin: 0; font-size: .97rem; line-height: 1.75; color: var(--text);
+}
+
 .disco-howtoread__zoom-trigger {
   display:block; width:100%; max-width:700px; margin:0 auto 1.75rem;
   padding:0; border:none; background:none; cursor:zoom-in; position:relative;

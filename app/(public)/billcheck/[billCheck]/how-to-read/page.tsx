@@ -82,6 +82,15 @@ export default async function DiscoHowToReadPage({ params }: Props) {
         <h1 className="legal-page__title">{title}</h1>
         <p className="legal-page__p disco-lede">{discoHowToReadLede(disco.id)}</p>
 
+        <div className="disco-quickanswer" role="note" aria-label="Quick answer">
+          <p className="disco-quickanswer__label">Quick answer</p>
+          <p className="disco-quickanswer__text">
+            A {disco.acronym} bill reads top to bottom in five blocks: who the connection belongs to and its tariff
+            code, the meter readings and units consumed, the charges breakdown (energy charge, FPA, duty, TRS, GST,
+            PTV fee), the payable amount with its due date, and finally any arrears or adjustments.
+          </p>
+        </div>
+
         {DISCO_HOW_TO_READ_INFOGRAPHIC[disco.id] ? (
           <ZoomableInfographic
             src={DISCO_HOW_TO_READ_INFOGRAPHIC[disco.id]}
