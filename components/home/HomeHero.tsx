@@ -12,7 +12,11 @@ import { HOME_IMAGES } from "@/lib/content/homeImages";
 function digitsOnly(s: string) { return s.replace(/\D/g, ""); }
 function refOk(ref: string) { return ref.length >= 10 && ref.length <= 14; }
 
-const QUICK_DISCOS = ["mepco", "lesco", "fesco", "iesco", "pesco", "gepco", "hesco", "qesco"] as const;
+/* All 11 DISCOs — every company gets the same home page visibility and internal-link equity. */
+const QUICK_DISCOS = [
+  "mepco", "lesco", "fesco", "iesco", "pesco", "gepco",
+  "hesco", "qesco", "hazeco", "sepco", "tesco",
+] as const;
 
 export function HomeHero() {
   const router = useRouter();

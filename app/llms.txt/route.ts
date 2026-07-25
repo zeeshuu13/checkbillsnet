@@ -230,6 +230,9 @@ Fixed monthly charges (regardless of units): GST (~17%), FPA (variable — can b
 **Q: How do I check my electricity bill online in Pakistan?**
 A: Visit ${base}, enter your 10–14 digit reference number from your printed bill, select your DISCO (distribution company), and click Check Bill. The official PITC duplicate bill loads instantly. No login required. Free service.
 
+**Q: Where do I find the reference number on my electricity bill?**
+A: The reference number is a 10–14 digit number printed in the "Consumer Detail" box near the top-left of any PITC-issued electricity bill (MEPCO, LESCO, FESCO, and all other DISCOs use the same layout convention), labelled "Reference No." It sits just above the shorter Consumer ID, which identifies the connection rather than one specific bill. Per-DISCO illustrated guides: ${DISCOS.map((d) => `[${d.acronym}](${u(`${billCheckLandingPath(d.id)}/how-to-find-reference-number`)})`).join(", ")}.
+
 **Q: What is FPA on my Pakistan electricity bill?**
 A: FPA (Fuel Price Adjustment) is a monthly variable surcharge or credit set by NEPRA (National Electric Power Regulatory Authority) based on changes in power generation fuel costs (furnace oil, coal, LNG). It is the primary reason bill amounts change month-to-month even when unit consumption is unchanged. FPA can be positive (you pay more) or negative (you pay less).
 
@@ -286,7 +289,11 @@ CheckBills.net is a **bill viewing tool only** — it does not process payments.
 ${DISCOS.map((d) => {
     const m = DISCO_META[d.id];
     const areaNote = m ? ` Serves ${m.cities.split(", ").slice(0, 3).join(", ")} (${m.province}).` : "";
-    return `- [${d.acronym} Bill Check](${u(billCheckLandingPath(d.id))}): View, download & print a duplicate ${d.name} electricity bill by reference number.${areaNote}`;
+    const base_ = billCheckLandingPath(d.id);
+    return `- [${d.acronym} Bill Check](${u(base_)}): View, download & print a duplicate ${d.name} electricity bill by reference number.${areaNote}
+  - [How to read a ${d.acronym} bill](${u(`${base_}/how-to-read`)}): Field-by-field explanation of every line on a ${d.acronym} bill.
+  - [Find your ${d.acronym} reference number](${u(`${base_}/how-to-find-reference-number`)}): Exactly where the 10–14 digit reference number sits on a ${d.acronym} bill.
+  - [${d.acronym} load shedding schedule](${u(`${base_}/load-shedding`)}): How to look up the feeder-level outage schedule for a ${d.acronym} connection.`;
   }).join("\n")}
 - [SNGPL Bill Check](${u("/sngpl-bill-check")}): Check and download a duplicate Sui Northern gas bill by 11-digit consumer number.
 
