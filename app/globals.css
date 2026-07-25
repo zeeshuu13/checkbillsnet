@@ -675,7 +675,7 @@ html.bill-route .site-footer { display:none!important; }
    no background plate or object-fit correction needed behind them. */
 .site-header__disco-logo-img {
   flex-shrink:0; width:30px; height:30px; min-width:30px;
-  display:block; border-radius:var(--r-sm);
+  display:block; border-radius:var(--r-sm); object-fit:contain;
 }
 .site-header__dropdown-link-text {
   display:flex; flex-direction:column; gap:.05rem; min-width:0; flex:1;
@@ -1335,7 +1335,12 @@ html.bill-route .site-footer { display:none!important; }
   font-family: var(--font-head); font-size: .78rem; font-weight: 600;
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
-.site-footer__disco img { flex-shrink: 0; border-radius: 4px; }
+/* The official marks are transparent PNGs drawn for white paper — they disappear on ink,
+   so they sit on their own light plate rather than being recoloured. */
+.site-footer__disco img {
+  flex-shrink: 0; border-radius: 4px;
+  background: #fff; padding: 2px; object-fit: contain;
+}
 .site-footer__disco:hover {
   background: rgba(250,247,242,.07); border-color: var(--accent-bright);
   color: #fff; text-decoration: none;
@@ -4573,3 +4578,49 @@ html.bill-route .site-footer { display:none!important; }
   display: block; padding: .1rem 0;
 }
 .hp-index__list a:hover { color: var(--accent-deep); text-decoration: underline; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   DISCO landing — search-intent sections
+   Plain ruled blocks rather than cards: these sit after a run of illustrated
+   cards and the change of texture signals "reference material, read as needed".
+   ══════════════════════════════════════════════════════════════════════ */
+.disco-intent {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  padding: 1.6rem 1.5rem;
+  margin-bottom: 1.1rem;
+}
+.disco-intent__h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem); font-weight: 700;
+  color: var(--ink); letter-spacing: -.022em; line-height: 1.25;
+  margin: 0 0 .85rem;
+}
+.disco-intent__p {
+  font-size: .95rem; color: var(--text-2); line-height: 1.75; margin: 0 0 .9rem;
+}
+.disco-intent__p:last-child { margin-bottom: 0; }
+.disco-intent__p strong { color: var(--ink); font-weight: 600; }
+.disco-intent__ul {
+  margin: 0 0 .9rem; padding: 0; list-style: none;
+  display: grid; gap: .55rem;
+}
+.disco-intent__ul li {
+  font-size: .93rem; color: var(--text-2); line-height: 1.65;
+  padding-left: 1.1rem; position: relative;
+}
+.disco-intent__ul li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: 5px; height: 5px; border-radius: 1px; background: var(--accent);
+}
+.disco-intent__ul strong { color: var(--ink); font-weight: 600; }
+.disco-intent__link { font-weight: 600; color: var(--accent); }
+/* The Urdu block mixes scripts, so give the RTL paragraph room and its own face. */
+.disco-intent--ur [dir="rtl"] {
+  font-family: var(--font-urdu), serif;
+  font-size: 1.05rem; line-height: 2.4; text-align: right;
+  background: var(--bg-alt); border-radius: var(--r-md);
+  padding: 1rem 1.1rem; margin-bottom: .9rem;
+}

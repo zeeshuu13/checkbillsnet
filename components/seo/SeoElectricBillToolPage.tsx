@@ -10,6 +10,7 @@ import { DiscoMonthlyBillSeoSection } from "@/components/seo/DiscoMonthlyBillSeo
 import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { SeoIllustratedCard } from "@/components/seo/SeoIllustratedCard";
 import { SeoToolKnowledgeSection } from "@/components/seo/SeoToolKnowledgeSection";
+import { DiscoIntentSections } from "@/components/seo/DiscoIntentSections";
 import { getDiscoBillCheckFaqs } from "@/lib/content/discoPageFaq";
 import { SEO_TOOL_SECTION_IMAGES } from "@/lib/content/seoToolImages";
 
@@ -199,6 +200,9 @@ export function SeoElectricBillToolPage({
               ))}
             </div>
           </article>
+
+          {/* Search-intent sections — see DiscoIntentSections for the demand each one answers. */}
+          <DiscoIntentSections disco={disco} />
 
           <section className="seo-tool-other-discos" aria-labelledby="other-discos-title">
             <h2 id="other-discos-title" className="seo-tool-other-discos__title">

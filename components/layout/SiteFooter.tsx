@@ -90,8 +90,8 @@ export function SiteFooter() {
                   className="site-footer__disco"
                   title={d.name}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- local 1KB SVG */}
-                  <img src={`/disco/${d.id}.svg`} alt="" aria-hidden="true" width={30} height={30} loading="lazy" />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small local PNG, already sized */}
+                  <img src={`/disco/${d.id}.png`} alt="" aria-hidden="true" width={30} height={30} loading="lazy" />
                   <span>{d.acronym}</span>
                 </Link>
               </li>

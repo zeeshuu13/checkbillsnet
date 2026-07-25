@@ -103,7 +103,8 @@ export default function AboutPage() {
           <p className="about-page__p">
             <strong>We do</strong> route your reference number through the official bill presentation flow
             so you can view, print, or save a duplicate bill on modern phones and desktops.{" "}
-            <strong>We don&apos;t</strong> alter line items, guarantee payment clearance, or act as a
+            <strong>We don&apos;t</strong>{" "}
+            alter line items, guarantee payment clearance, or act as a
             substitute for your DISCO&apos;s helpline when power is out, the meter is wrong, or a bill
             dispute needs a formal trail.
           </p>
@@ -121,7 +122,8 @@ export default function AboutPage() {
           </h2>
           <p className="about-page__p">
             The site supports lookups aligned with Pakistan&apos;s major{" "}
-            <strong>11 distribution companies</strong> on the centralized bill system consumers know as
+            <strong>11 distribution companies</strong>{" "}
+            on the centralized bill system consumers know as
             the PITC duplicate flow. That includes consumers who still say &quot;WAPDA bill&quot; in everyday
             language—while technically their retailer is their DISCO.
           </p>
@@ -181,7 +183,8 @@ export default function AboutPage() {
 
 
         <div className="about-page__note" role="note">
-          <strong>Important:</strong> CheckBills.net is an independent service. It is not officially
+          <strong>Important:</strong>{" "}
+          CheckBills.net is an independent service. It is not officially
           affiliated with any single DISCO, WAPDA, NEPRA, PITC, or the Government of Pakistan. For
           authoritative decisions on tariffs, outages, metering, and account adjustments, rely on your
           DISCO&apos;s official channels.
