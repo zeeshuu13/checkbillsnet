@@ -15,8 +15,18 @@
 
 :root {
   /* Brand */
-  /* #B4530A — 4.9:1 on paper, clears WCAG AA at every text size */
-  --accent: #B4530A;
+  /**
+   * #A84C08 — contrast against every background this site actually uses:
+   *   --bg      #FAF7F2  5.31:1
+   *   --bg-alt  #F2ECE1  4.82:1   <- the one that matters
+   *   --surface #FFFFFF  5.67:1
+   *
+   * Was #B4530A, whose comment claimed it "clears WCAG AA at every text size". That held on
+   * --bg (4.70) but not on --bg-alt, where it measured 4.27 — under the 4.5 threshold. Every
+   * contrast failure Lighthouse reported was an accent-coloured link inside a `.section--alt`
+   * block, which is exactly that pairing. Darkened just enough to clear AA on all three.
+   */
+  --accent: #A84C08;
   --accent-deep: #8C3F06;
   /* Large text, icons and fills only — 3.1:1, not for body copy */
   --accent-bright: #E8760F;
@@ -1449,7 +1459,8 @@ html.bill-route .site-footer { display:none!important; }
 }
 .site-footer__legal-links a:hover { color: #fff; text-decoration: underline; }
 .site-footer__legal-urdu { font-family: var(--font-urdu), serif; font-size: .9rem; }
-.site-footer__copy { font-size: .78rem; color: rgba(250,247,242,.45); margin: 0; }
+/* .58 not .45 — over --ink, .45 composites to 4.13:1 and fails AA; .58 gives 5.92:1. */
+.site-footer__copy { font-size: .78rem; color: rgba(250,247,242,.58); margin: 0; }
 
 /* ══════════════════════════════════════════════════
    HOMEPAGE DESIGN
@@ -4855,7 +4866,8 @@ html.bill-route .site-footer { display:none!important; }
 }
 .notify__note {
   display: flex; gap: .4rem; align-items: flex-start; margin: 0;
-  font-size: .72rem; line-height: 1.5; color: rgba(250,247,242,.45);
+  /* .58 not .45 — over --ink, .45 composites to 4.13:1 and fails AA. */
+  font-size: .72rem; line-height: 1.5; color: rgba(250,247,242,.58);
 }
 .notify__note svg { flex-shrink: 0; margin-top: .15em; }
 

@@ -83,11 +83,33 @@ const nextConfig: NextConfig = {
       },
       {
         /**
+         * DISCO marks and brand assets. These were falling through to the generic page rule and
+         * getting a 4-hour TTL, which Lighthouse flagged as 76 KiB of avoidable repeat-visit
+         * transfer. They are company logos that change roughly never, so 30 days with background
+         * revalidation is safe — and not `immutable`, since the filenames carry no content hash
+         * and a logo refresh has to be able to propagate.
+         */
+        source: "/disco/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
+        ],
+      },
+      {
+        /** Brand marks — same reasoning as the DISCO logos above. */
+        source: "/:file(checkbills-net-logo\\.png|checkbills-net-mark\\.svg|checkbills-net-icon\\.png|favicon\\.png)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
+        ],
+      },
+      {
+        /**
          * Static pages (all public routes except API, _next, images, bill result pages).
          * s-maxage=600 lets CDN/edge serve stale for 10 min; SWR revalidates in background.
          * Bill result pages are intentionally excluded — they're noindex and reference-specific.
          */
-        source: "/((?!api|_next|images|.*\\/bill$).*)",
+        /* `disco` and the brand files are excluded like `images`: they have their own long-lived
+           rule below, and this one would otherwise override it with s-maxage=600. */
+        source: "/((?!api|_next|images|disco|checkbills-net-|favicon\\.png|.*\\/bill$).*)",
         headers: [
           { key: "Cache-Control", value: "public, s-maxage=600, stale-while-revalidate=86400" },
         ],

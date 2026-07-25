@@ -144,8 +144,13 @@ export function QuickPills() {
             if (!d || !seg) return null;
             return (
               <Link key={id} href={`/${seg}`} className="hp-pill">
-                {/* eslint-disable-next-line @next/next/no-img-element -- tiny local PNG; the optimizer adds nothing */}
-                <img
+                {/*
+                  next/image, not a raw <img>. The source marks are 128x128 PNGs (~10 KB each)
+                  and this slot renders them at 20px, so serving the original shipped ~112 KB of
+                  logo across the 11 pills for ~11 KB of actual pixels. Lighthouse flagged 96 KiB
+                  of waste here. The optimizer emits a 20/40px AVIF instead.
+                */}
+                <Image
                   src={discoLogoUrl(d.id)}
                   alt=""
                   aria-hidden="true"
@@ -153,7 +158,6 @@ export function QuickPills() {
                   height={20}
                   className="hp-pill__logo"
                   loading="lazy"
-                  decoding="async"
                 />
                 {d.acronym} Bill
               </Link>
@@ -250,8 +254,7 @@ function DiscoLogo({ id, acronym }: { id: string; acronym: string }) {
   }
   return (
     <span className="disco-select__logo-wrap">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={discoLogoUrl(id)}
         alt={`${acronym} logo`}
         width={28}

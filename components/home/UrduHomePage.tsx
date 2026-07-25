@@ -525,8 +525,7 @@ function UrduDiscoLogo({ id, acronym }: { id: string; acronym: string }) {
   if (failed) return <span className="disco-select__badge" aria-label={acronym}>{acronym.slice(0, 2)}</span>;
   return (
     <span className="disco-select__logo-wrap">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={discoLogoUrl(id)} alt={`${acronym} لوگو`} width={28} height={28} className="disco-select__logo-img" onError={() => setFailed(true)} />
+      <Image src={discoLogoUrl(id)} alt={`${acronym} لوگو`} width={28} height={28} className="disco-select__logo-img" onError={() => setFailed(true)} />
     </span>
   );
 }
