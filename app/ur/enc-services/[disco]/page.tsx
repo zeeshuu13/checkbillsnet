@@ -64,7 +64,7 @@ export default async function UrduEncCompanyHubPage({ params }: Props) {
       desc: `${company.acronym} کے لیے آن لائن نئے بجلی کنکشن کی درخواست دیں۔`,
     },
     {
-      href: `/${disco}-change-application`,
+      href: `/ur/${disco}-change-application`,
       icon: "🔄",
       title: "نام / ٹیرف / لوڈ تبدیل کریں",
       desc: `موجودہ ${company.acronym} کنکشن پر تبدیلی کی درخواست دیں۔`,

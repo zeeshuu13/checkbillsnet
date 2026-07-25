@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ICON_MAP, IconBolt, IconBuilding, IconClipboard, IconDroplet, IconFlame, IconMail, IconMeter, IconPhone, IconPin, IconWifi } from "@/components/icons/SvgIcon";
 import type { WaterProvider } from "@/lib/data/waterProviders";
+import { WATER_PROVIDERS, waterProviderPath } from "@/lib/data/waterProviders";
 import { WaterBillChecker } from "@/components/water/WaterBillChecker";
+import { SiblingProviders } from "@/components/interlink/SiblingProviders";
 
 function buildProviderFaqs(p: WaterProvider) {
   return [
@@ -152,6 +154,17 @@ export function WaterProviderPage({ provider }: { provider: WaterProvider }) {
           </div>
         </div>
       </section>
+
+      {/* ── Sibling providers (sideways links, not just up to the hub) ── */}
+      <SiblingProviders
+        heading="Other water utilities"
+        lead="Billing portals and account-number formats differ by city, so each utility has its own page."
+        siblings={WATER_PROVIDERS.filter((p) => p.id !== provider.id).map((p) => ({
+          href: waterProviderPath(p.id),
+          name: p.name,
+          note: p.region,
+        }))}
+      />
 
       {/* ── Related ── */}
       <section className="section section--alt" aria-labelledby="water-provider-related-heading">

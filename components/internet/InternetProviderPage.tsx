@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ICON_MAP, IconBolt, IconBuilding, IconCalendar, IconChart, IconClipboard, IconDroplet, IconFlame, IconGauge, IconLightbulb, IconMail, IconPhone, IconPin, IconPlug, IconWallet, IconWifi } from "@/components/icons/SvgIcon";
 import type { InternetProvider } from "@/lib/data/internetProviders";
+import { INTERNET_PROVIDERS, internetProviderPath } from "@/lib/data/internetProviders";
+import { SiblingProviders } from "@/components/interlink/SiblingProviders";
 
 function buildProviderFaqs(p: InternetProvider) {
   return [
@@ -173,6 +175,17 @@ export function InternetProviderPage({ provider }: { provider: InternetProvider 
           </div>
         </div>
       </section>
+
+      {/* ── Sibling providers (sideways links, not just up to the hub) ── */}
+      <SiblingProviders
+        heading="Other broadband providers"
+        lead="Account-number formats and billing cycles differ by ISP, so each one has its own page."
+        siblings={INTERNET_PROVIDERS.filter((p) => p.id !== provider.id).map((p) => ({
+          href: internetProviderPath(p.id),
+          name: p.name,
+          note: `${p.technology} · ${p.coverage}`,
+        }))}
+      />
 
       {/* ── Related ── */}
       <section className="section section--alt" aria-labelledby="isp-provider-related-heading">

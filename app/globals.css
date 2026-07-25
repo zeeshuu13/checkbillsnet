@@ -2878,6 +2878,34 @@ html.bill-route .site-footer { display:none!important; }
   border-radius:var(--r-lg);
   border:1px solid var(--border-2); box-shadow:var(--sh-sm);
 }
+/* Sideways provider links — components/interlink/SiblingProviders.tsx */
+.sibling-providers { padding: 2.5rem 1.5rem; border-top: 1px solid var(--border-2); }
+.sibling-providers__title {
+  font-family: var(--font-head); font-size: 1.25rem; font-weight: 700;
+  color: var(--ink); margin: 0 0 .3rem;
+}
+.sibling-providers__lead {
+  margin: 0 0 1.1rem; font-size: .9rem; color: var(--text-2); line-height: 1.7;
+}
+.sibling-providers__grid {
+  display: grid; gap: .6rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.sibling-providers__card {
+  display: flex; flex-direction: column; gap: .18rem;
+  padding: .8rem 1rem; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--border-2);
+  border-radius: var(--r-md);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.sibling-providers__card:hover {
+  border-color: var(--accent); box-shadow: var(--sh-sm); text-decoration: none;
+}
+.sibling-providers__name {
+  font-family: var(--font-head); font-size: .93rem; font-weight: 700; color: var(--ink);
+}
+.sibling-providers__note { font-size: .8rem; color: var(--text-3); line-height: 1.5; }
+
 /* Hub-to-cluster guide links on a DISCO landing page — components/interlink/DiscoGuideCluster.tsx */
 .disco-cluster { margin: 2.75rem 0 0; }
 .disco-cluster__title {
