@@ -5,7 +5,7 @@ import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
 const path = "/gas-bill-online";
-const title = "Gas Bill Online in Pakistan | SNGPL Bill Check Guide";
+const title = "Gas Bill Online — SNGPL Guide";
 const description = "Gas bill online page for SNGPL users. Learn the official process to check gas bill, verify due date, and open duplicate bill view.";
 
 export const metadata: Metadata = {

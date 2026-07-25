@@ -7,9 +7,9 @@ import { PAY_FAQ } from "@/lib/content/payFaq";
 import { buildAlternates } from "@/lib/seo/hreflang";
 import { ogImages } from "@/lib/seo/ogTwitter";
 
-const PAGE_TITLE = "How to Pay Your Pakistan Electricity Bill — All Channels";
+const PAGE_TITLE = "How to Pay Your Electricity Bill";
 const PAGE_DESC =
-  "Every way to pay a DISCO electricity bill in Pakistan: JazzCash, Easypaisa, mobile banking apps, 1Link, ATM, and branch counter — with step-by-step guides for each.";
+  "Every way to pay a Pakistani electricity bill: wallets, bank apps, 1Link, ATM and branch counter.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

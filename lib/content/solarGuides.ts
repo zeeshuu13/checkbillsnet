@@ -14,9 +14,9 @@ export type SolarGuide = {
 export const SOLAR_GUIDES: SolarGuide[] = [
   {
     slug: "solar-power-basics-pakistan",
-    title: "Solar Power Basics in Pakistan — PV, Grid & Your Bill",
+    title: "Solar Power Basics — PV, Grid & Your Bill",
     description:
-      "Introductory guide to rooftop solar in Pakistan: how PV turns sunlight into usable AC power, how grid-tied systems interact with your DISCO meter, and how to think about savings alongside your official electricity bill.",
+      "Introductory guide to rooftop solar in Pakistan: how PV turns sunlight into AC power, and how grid-tied systems interact with your DISCO meter.",
     datePublished: "2026-03-01",
     sections: [
       {
@@ -43,9 +43,9 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "nepra-net-metering-overview",
-    title: "NEPRA Net Metering in Pakistan — Overview for Consumers",
+    title: "NEPRA Net Metering — Consumer Overview",
     description:
-      "High-level explanation of net metering under Pakistan’s regulatory framework: what gets exported, how credits are conceptualised, and why DISCO-level implementation matters.",
+      "How net metering works under Pakistan’s regulatory framework: what gets exported, how credits are counted, and why DISCO rules matter.",
     datePublished: "2026-03-01",
     sections: [
       {
@@ -132,7 +132,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "solar-net-metering-policy-consumer",
-    title: "Solar Net Metering Policy — What Consumers Should Know",
+    title: "Solar Net Metering Policy Explained",
     description:
       "Consumer-friendly summary of net metering policy themes: eligibility, capacity limits, and the importance of approved equipment and DISCO inspection.",
     datePublished: "2026-03-01",
@@ -154,7 +154,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "net-metering-application-checklist",
-    title: "Net Metering Application — Document & Step Checklist",
+    title: "Net Metering Application Checklist",
     description:
       "Checklist-style guide for preparing a net metering application: typical documents, single-line diagrams, and coordination with your installer and DISCO.",
     datePublished: "2026-03-01",
@@ -176,7 +176,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "solar-panels-plates-explained-beginners",
-    title: "Solar Plates (Panels) Explained — Beginner’s Guide",
+    title: "Solar Plates (Panels) Explained",
     description:
       "What people mean by solar plates in Pakistan, how modules are rated, and how to compare basic specifications before buying.",
     datePublished: "2026-03-01",
@@ -198,7 +198,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "solar-panel-types-mono-poly-perc",
-    title: "Solar Panel Types — Mono, Poly & PERC in Pakistan",
+    title: "Solar Panel Types: Mono, Poly & PERC",
     description:
       "Compare monocrystalline, polycrystalline, and PERC technologies for rooftop projects: efficiency, aesthetics, and heat behaviour.",
     datePublished: "2026-03-01",
@@ -220,7 +220,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "solar-inverter-sizing-home-pakistan",
-    title: "Solar Inverter Sizing for Homes in Pakistan",
+    title: "Solar Inverter Sizing for Homes",
     description:
       "How inverter AC output relates to module DC capacity, clipping, and grid limits for residential net-metered systems.",
     datePublished: "2026-03-01",
@@ -286,7 +286,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "solar-payback-period-pakistan",
-    title: "Solar Payback Period in Pakistan — What Affects ROI",
+    title: "Solar Payback Period & What Drives ROI",
     description:
       "Factors that shorten or lengthen payback: tariff escalation assumptions, system cost, financing cost, and maintenance.",
     datePublished: "2026-03-01",
@@ -308,9 +308,9 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "peak-hours-solar-self-consumption",
-    title: "Peak Hours & Solar Self-Consumption in Pakistan",
+    title: "Peak Hours & Solar Self-Consumption",
     description:
-      "Why evening peak tariffs matter even when solar peaks at noon—and how load shifting, appliance scheduling, and small storage choices affect what you actually save.",
+      "Why evening peak tariffs still bite when solar peaks at noon, and how load shifting and small storage change what you pay.",
     datePublished: "2026-03-01",
     sections: [
       {
@@ -338,7 +338,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "net-metering-bill-credit-adjustments",
-    title: "Net Metering on Your Bill — Credits & Adjustments",
+    title: "Net Metering Credits on Your Bill",
     description:
       "How net-metering results may appear on DISCO bills: import/export registers, net energy, reconciliation concepts, and what to do when the numbers look wrong.",
     datePublished: "2026-03-01",
@@ -370,7 +370,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
     slug: "feed-in-tariff-vs-net-metering-pakistan",
     title: "Feed-in Tariff vs Net Metering",
     description:
-      "Clarify the difference between selling all energy at a feed-in rate versus netting imports and exports under net-metering rules, and which one typically applies to a household rooftop system.",
+      "The difference between selling all energy at a feed-in rate and netting imports against exports — and which applies in Pakistan.",
     datePublished: "2026-03-01",
     sections: [
       {
@@ -397,7 +397,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "rooftop-solar-maintenance-home",
-    title: "Rooftop Solar Maintenance for Homes in Pakistan",
+    title: "Rooftop Solar Maintenance at Home",
     description:
       "Cleaning dust, seasonal checks, inspecting mounts, monitoring inverter alerts, and when to call a professional for a residential rooftop system.",
     datePublished: "2026-03-01",
@@ -426,9 +426,9 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "solar-electrical-safety-ac-dc",
-    title: "Solar Electrical Safety — AC, DC & Shutdown Basics",
+    title: "Solar Electrical Safety: AC & DC",
     description:
-      "Non-technical safety basics for homeowners: why DC wiring is not DIY, common hazard signs, emergency shutdown steps, and what shutdown procedures mean during maintenance.",
+      "Non-technical safety basics for homeowners: why DC wiring is not DIY, common hazard signs, emergency shutdown steps, and what shutdown procedures mean.",
     datePublished: "2026-03-01",
     sections: [
       {
@@ -458,7 +458,7 @@ export const SOLAR_GUIDES: SolarGuide[] = [
     slug: "commercial-rooftop-solar-pakistan",
     title: "Commercial Rooftop Solar Planning",
     description:
-      "Higher-level planning for shops, offices, and warehouses: structural checks, load profiles, coordination with DISCO demand charges, O&M, and insurance considerations.",
+      "Higher-level planning for shops, offices, and warehouses: structural checks, load profiles, coordination with DISCO demand charges, O&M, and insurance.",
     datePublished: "2026-03-01",
     sections: [
       {
@@ -486,9 +486,9 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "solar-financing-options-pakistan",
-    title: "Solar Financing & Leasing Options in Pakistan — Overview",
+    title: "Solar Financing & Leasing Options",
     description:
-      "How bank loans, leases, installer instalment plans, and green financing schemes may affect ownership, warranty responsibility, and payback for a rooftop solar purchase.",
+      "How bank loans, leases, installer instalment plans and green financing affect ownership, warranty responsibility and payback.",
     datePublished: "2026-03-01",
     sections: [
       {
@@ -515,9 +515,9 @@ export const SOLAR_GUIDES: SolarGuide[] = [
   },
   {
     slug: "nepra-renewable-energy-policy-context",
-    title: "NEPRA & Renewable Energy Policy — Context for Consumers",
+    title: "NEPRA Renewable Energy Policy",
     description:
-      "High-level context on how NEPRA fits into renewable energy policy, how policy changes may affect existing net-metering consumers, and where to find authoritative updates, without substituting legal advice.",
+      "High-level context on how NEPRA fits into renewable energy policy, how policy changes may affect existing net-metering consumers, and where to find.",
     datePublished: "2026-03-01",
     sections: [
       {

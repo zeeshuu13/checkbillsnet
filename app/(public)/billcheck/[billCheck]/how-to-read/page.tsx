@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const disco = getDiscoBySlug(id);
   if (!disco) return { title: "Not found" };
 
-  const title = `How to Read Your ${disco.acronym} Bill — Every Line Explained`;
+  const title = `How to Read Your ${disco.acronym} Bill`;
   const desc = `Every field on a ${disco.acronym} electricity bill in plain English: reference number, units, tariff slab, FPA, taxes and due date.`;
   return {
     title,

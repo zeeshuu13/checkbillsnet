@@ -9,7 +9,7 @@ const PATH = "/k-electric-subsidy";
 const PAGE_TITLE =
   "K-Electric Subsidy & Lifeline Tariff";
 const PAGE_DESC =
-  "Complete guide to K-Electric (KE) subsidy and lifeline tariff in Karachi. Learn who qualifies, current tariff slabs, how to check your KE bill online at ke.com.pk, and how to file a K-Electric complaint.";
+  "Who qualifies for K-Electric's lifeline tariff in Karachi, the current slabs, and how to check a KE bill or file a complaint.";
 
 const base = getSiteUrl();
 

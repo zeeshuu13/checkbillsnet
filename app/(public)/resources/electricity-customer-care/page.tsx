@@ -9,9 +9,9 @@ import { billCheckLandingPath } from "@/lib/seo/billCheck";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const PAGE_TITLE = "Electricity Customer Care & DISCO Complaints — Pakistan";
+const PAGE_TITLE = "Electricity Customer Care & Complaints";
 const PAGE_DESC =
-  "How to contact your distribution company for outages, wrong meter readings, and billing disputes. Links to each DISCO bill check and official PITC portal context.";
+  "How to reach your DISCO about outages, wrong meter readings and billing disputes.";
 
 const base = getSiteUrl();
 

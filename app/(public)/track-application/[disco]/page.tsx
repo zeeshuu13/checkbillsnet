@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!company) return {};
 
   const title = `Track Your ${company.acronym} Application Status`;
-  const desc = `Check where a ${company.acronym} new-connection or change application has reached using your Tracking ID or CNIC, and what each stage — survey, demand notice, payment, installation — means.`;
+  const desc = `Check where a ${company.acronym} new-connection or change application has reached, using your Tracking ID or CNIC.`;
 
   return {
     title,

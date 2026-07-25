@@ -7,7 +7,7 @@ import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 
 const TITLE = "Pay an Electricity Demand Notice Online";
 const DESC =
-  "Pay your LESCO electricity new connection Demand Notice (DN) online using your Tracking ID or CNIC. Check LESCO demand notice fee, LESCO demand notice tracking and payment status via the official ENC portal."
+  "Pay a new-connection Demand Notice with your Tracking ID or CNIC, and check the fee and payment status."
 
 export const metadata: Metadata = {
   title: TITLE,

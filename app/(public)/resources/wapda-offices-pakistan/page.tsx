@@ -9,7 +9,7 @@ import { billCheckLandingPath } from "@/lib/seo/billCheck";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const PAGE_TITLE = "WAPDA Offices & DISCO Regional Offices — Pakistan";
+const PAGE_TITLE = "WAPDA & DISCO Regional Offices";
 const PAGE_DESC =
   "Understand WAPDA vs DISCOs, where subdivision offices fit in, and how to find your company’s service area. Links to each DISCO bill check on CheckBills.net.";
 

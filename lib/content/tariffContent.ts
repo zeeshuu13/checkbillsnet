@@ -146,7 +146,7 @@ export const TARIFF_ARTICLES: TariffArticle[] = [
   },
   {
     slug: "tv-fee-gst-trs",
-    title: "TV Fee, GST, ET, and TRS on Pakistan Electricity Bills",
+    title: "TV Fee, GST, ET & TRS Explained",
     description:
       "Plain-English breakdown of the other lines on your Pakistani electricity bill: PTV TV licence fee, GST, Electricity Duty, Tariff Rationalization Surcharge (TRS), Neelum-Jhelum surcharge, and financing cost surcharge.",
     subIntent: "Understand every tax and surcharge line so I know what I'm really paying for.",

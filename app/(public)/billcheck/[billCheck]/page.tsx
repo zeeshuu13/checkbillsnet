@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const base = getSiteUrl();
   const canonical = `${base}/${billCheck}`;
   const year = new Date().getFullYear();
-  const title = `${d.acronym} Online Bill Check ${year} — Free Duplicate Bill`;
+  const title = `${d.acronym} Bill Check ${year} — Free Duplicate`;
   const description = `Check your ${d.acronym} electricity bill online free — enter your reference number and get an instant official duplicate bill. No login required.`;
   return {
     title,

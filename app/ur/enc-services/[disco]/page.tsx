@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!company) return {};
 
   const title = `${company.urduAcronym} ENC سروسز — نیا کنکشن اور ٹریکنگ`;
-  const desc = `${company.acronym} (${company.urduAcronym}) کے لیے ENC سروسز: نئے بجلی کنکشن کی درخواست آن لائن دیں، اپنی درخواست ٹریک کریں، ڈیمانڈ نوٹس پرنٹ کریں۔ ${company.regions.slice(0, 2).join("، ")} اور گرد و نواح کے علاقوں کے صارفین کے لیے۔`;
+  const desc = `${company.urduAcronym} کے صارفین کے لیے ENC سروسز — نئے کنکشن کی درخواست، ٹریکنگ اور ڈیمانڈ نوٹس۔`;
 
   return {
     title,

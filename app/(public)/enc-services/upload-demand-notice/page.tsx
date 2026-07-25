@@ -7,7 +7,7 @@ import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 
 const TITLE = "Upload a Paid Demand Notice";
 const DESC =
-  "Upload your paid Demand Notice (DN) bank receipt for a new electricity connection or change application. Available for LESCO, MEPCO, FESCO, IESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO and TESCO. Enter your Tracking ID and CNIC to proceed on the official ENC portal."
+  "Upload a paid Demand Notice bank receipt for a new connection or change application, using your Tracking ID and CNIC."
 
 export const metadata: Metadata = {
   title: TITLE,

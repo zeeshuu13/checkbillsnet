@@ -7,9 +7,9 @@ import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
 const base = getSiteUrl();
 const PATH = "/water-bill-check";
 const YEAR = new Date().getFullYear();
-const PAGE_TITLE = `Water Bill Check Pakistan ${YEAR} — WASA & KWSB`;
+const PAGE_TITLE = `Water Bill Check — WASA & KWSB`;
 const PAGE_DESC =
-  "Check your WASA or KWSB water bill online — select your city (Lahore, Faisalabad, Rawalpindi, Multan, Gujranwala, Karachi) to view the current bill, due date, and payment history for free.";
+  "Check a WASA or KWSB water bill by city — current amount, due date and payment history, free.";
 
 const PAGE_KEYWORDS = [
   "water bill check online Pakistan",

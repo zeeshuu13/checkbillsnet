@@ -9,7 +9,7 @@ const PATH = "/internet-bill-check";
 const YEAR = new Date().getFullYear();
 const PAGE_TITLE = `Internet Bill Check Pakistan ${YEAR}`;
 const PAGE_DESC =
-  "Check your internet or broadband bill online in Pakistan — select your ISP (PTCL, Nayatel, StormFiber, Transworld, Wateen, Optix) to view charges, FED, withholding tax, and due date for free.";
+  "Check a Pakistani broadband bill by provider — charges, FED, withholding tax and due date, free.";
 
 const PAGE_KEYWORDS = [
   "internet bill check online Pakistan",

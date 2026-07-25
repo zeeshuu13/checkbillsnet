@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!company) return {};
 
   const year = new Date().getFullYear();
-  const title = `${company.acronym} ENC Portal ${year} — New Connection & Tracking`;
+  const title = `${company.acronym} ENC Portal ${year}`;
   const desc = `Apply for a ${company.acronym} new electricity connection online free, track your application, or pay your demand notice — official ENC portal.`;
 
   return {

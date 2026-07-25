@@ -7,7 +7,7 @@ import { SITE_WIDE_FAQ_ITEMS } from "@/lib/content/siteWideFaq";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const PAGE_TITLE = "Electricity Bill Resources — WAPDA, DISCOs & Tools";
+const PAGE_TITLE = "Electricity Bill Resources & Tools";
 const PAGE_DESC =
   "Guides to WAPDA and DISCO offices, customer care, Pakistan’s power sector, and the electricity bill calculator.";
 

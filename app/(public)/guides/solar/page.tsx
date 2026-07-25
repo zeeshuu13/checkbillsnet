@@ -10,7 +10,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PAGE_TITLE = "Solar Guides — Tariffs & Net Metering";
 const PAGE_DESC =
-  "Educational guides on solar tariffs, commercial and industrial electricity categories, net metering policy, solar plates (panels), inverters, bill savings, and safety—aligned with how Pakistani DISCO bills work.";
+  "Guides on solar tariffs, net metering, panels, inverters and bill savings — written around how Pakistani DISCO bills actually work.";
 
 const base = getSiteUrl();
 

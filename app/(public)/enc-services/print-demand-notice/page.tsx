@@ -7,7 +7,7 @@ import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 
 const TITLE = "Print Your Electricity Demand Notice";
 const DESC =
-  "Print your electricity new connection Demand Notice (DN) online using your Tracking ID or CNIC. Check and download demand notice for LESCO, MEPCO, FESCO, IESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO and TESCO via the official ENC portal."
+  "Print a new-connection Demand Notice using your Tracking ID or CNIC, for any DISCO on the official ENC portal."
 
 export const metadata: Metadata = {
   title: TITLE,

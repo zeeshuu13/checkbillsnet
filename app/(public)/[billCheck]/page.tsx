@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pageSlug = `${month.slug}${year ? `-${year}` : ""}-bill-check`;
   const pageUrl = `${base}/${pageSlug}`;
 
-  const title = `${month.name}${year ? " " + Y : ""} Electricity Bill Check Online — Pakistan`;
+  const title = `${month.name}${year ? " " + Y : ""} Bill Check — Pakistan`;
   const description = `Open your ${month.name}${year ? " " + Y : ""} electricity bill for any Pakistani DISCO — view, download or print the official duplicate from your reference number.`;
 
   return {
