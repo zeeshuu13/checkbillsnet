@@ -158,7 +158,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "how-to-pay-electricity-bill-jazzcash-easypaisa",
-    title: "How to Pay Electricity Bill with JazzCash or Easypaisa (Step-by-Step 2026)",
+    title: "Pay Electricity Bill via JazzCash or Easypaisa",
     date: "2026-03-10",
     description:
       "Complete guide to paying Pakistani electricity bills through JazzCash and Easypaisa mobile wallets. Works for MEPCO, LESCO, and all DISCOs.",

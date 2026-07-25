@@ -9,6 +9,7 @@ import { allBillCheckSegments, discoIdFromBillCheckSegment, billCheckLandingPath
 import { discoHowToReadLede } from "@/lib/seo/topicalAuthority";
 import { buildAlternates } from "@/lib/seo/hreflang";
 import { DISCO_HOW_TO_READ_INFOGRAPHIC } from "@/lib/content/howToReadInfographics";
+import { DiscoHowToJsonLd } from "@/components/seo/DiscoHowToJsonLd";
 
 type Props = { params: Promise<{ billCheck: string }> };
 
@@ -54,6 +55,19 @@ export default async function DiscoHowToReadPage({ params }: Props) {
           { name: "Home", path: "/" },
           { name: `${disco.acronym} bill check`, path: billCheckLandingPath(disco.id) },
           { name: "How to read", path: `/${billCheck}/how-to-read` },
+        ]}
+      />
+      <DiscoHowToJsonLd
+        path={`/${billCheck}/how-to-read`}
+        name={`How to read your ${disco.acronym} electricity bill`}
+        description={desc}
+        totalTime="PT3M"
+        steps={[
+          { name: "Find the consumer detail box", text: `Look at the top-left of the ${disco.acronym} bill for the consumer name, address, sub-division office, and tariff code.` },
+          { name: "Check the reading and consumption block", text: "Locate Previous Reading, Current Reading, and Units Consumed to see what drove the bill." },
+          { name: "Read the charges breakdown", text: "Review energy charge, FPA, electricity duty, TRS, GST, and the PTV fee — each is a separate line." },
+          { name: "Confirm the payable amount and due date", text: "Check the payable-within-due-date amount against the payable-after-due-date amount and surcharge." },
+          { name: "Check arrears and adjustments", text: "Look for arrears, adjustment, or instalment lines that explain a change from a typical month." },
         ]}
       />
       <article className="legal-page">

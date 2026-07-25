@@ -9,6 +9,7 @@ import { allBillCheckSegments, discoIdFromBillCheckSegment, billCheckLandingPath
 import { discoReferenceNumberLede } from "@/lib/seo/topicalAuthority";
 import { buildAlternates } from "@/lib/seo/hreflang";
 import { DISCO_REFERENCE_NUMBER_INFOGRAPHIC } from "@/lib/content/howToReadInfographics";
+import { DiscoHowToJsonLd } from "@/components/seo/DiscoHowToJsonLd";
 
 type Props = { params: Promise<{ billCheck: string }> };
 
@@ -55,6 +56,18 @@ export default async function DiscoReferenceNumberPage({ params }: Props) {
           { name: "Home", path: "/" },
           { name: `${disco.acronym} bill check`, path: billCheckLandingPath(disco.id) },
           { name: "Find reference number", path: `/${billCheck}/how-to-find-reference-number` },
+        ]}
+      />
+      <DiscoHowToJsonLd
+        path={`/${billCheck}/how-to-find-reference-number`}
+        name={`How to find your ${disco.acronym} reference number`}
+        description={desc}
+        totalTime="PT1M"
+        steps={[
+          { name: "Open the Consumer Detail box", text: `Look at the top-left of the ${disco.acronym} bill for the box headed "Consumer Detail".` },
+          { name: "Find the Reference No. row", text: "The first row in that box is labelled Reference No. — 10 to 14 digits with no spaces or dashes." },
+          { name: "Don't confuse it with the Consumer ID", text: "The shorter Consumer ID just below it identifies the connection, not this specific bill." },
+          { name: "Enter it on the bill checker", text: `Type the digits into the ${disco.acronym} bill checker to open the duplicate bill.` },
         ]}
       />
       <article className="legal-page">

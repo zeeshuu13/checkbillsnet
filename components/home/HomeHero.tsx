@@ -51,7 +51,6 @@ export function HomeHero() {
         priority
         fetchPriority="high"
         loading="eager"
-        quality={70}
         sizes="100vw"
         style={{ pointerEvents: "none" }}
       />

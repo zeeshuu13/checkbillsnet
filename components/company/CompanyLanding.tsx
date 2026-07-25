@@ -25,7 +25,6 @@ export function CompanyLanding({ disco, defaultRefno }: Props) {
           priority
           fetchPriority="high"
           loading="eager"
-          quality={70}
           sizes="100vw"
           style={{ pointerEvents: "none" }}
         />
@@ -49,8 +48,6 @@ export function CompanyLanding({ disco, defaultRefno }: Props) {
                   alt={`${disco.acronym} logo`}
                   width={64}
                   height={64}
-                  priority
-                  fetchPriority="high"
                   sizes="64px"
                   unoptimized
                   style={{ objectFit: "contain" }}

@@ -76,7 +76,6 @@ export function WebSiteJsonLd() {
       { "@type": "WebPage", name: "Electricity Complaints & Helplines", url: `${base}/complaints` },
       { "@type": "WebPage", name: "Pakistan Electricity Tariff & Bill Components", url: `${base}/tariff` },
       { "@type": "WebPage", name: "How to Pay Electricity Bill Pakistan", url: `${base}/pay` },
-      { "@type": "WebPage", name: "SNGPL Gas Bill Check Online", url: `${base}/sngpl-bill-check` },
       { "@type": "WebPage", name: "Water Bill Check Online Pakistan", url: `${base}/water-bill-check` },
       { "@type": "WebPage", name: "Internet Bill Check Online Pakistan", url: `${base}/internet-bill-check` },
       { "@type": "WebPage", name: "Pakistan Electricity Bill Guides & Blog", url: `${base}/blog` },

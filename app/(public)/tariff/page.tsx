@@ -6,7 +6,7 @@ import { TARIFF_ARTICLES } from "@/lib/content/tariffContent";
 import { TARIFF_FAQ } from "@/lib/content/tariffFaq";
 import { buildAlternates } from "@/lib/seo/hreflang";
 
-const PAGE_TITLE = "Pakistan Electricity Tariff Guide — Slabs, FPA & Bill Charges";
+const PAGE_TITLE = "Pakistan Electricity Tariff & Slab Guide";
 const PAGE_DESC =
   "Understand every charge on your Pakistan electricity bill — slab rates, protected vs unprotected status, FPA, taxes and surcharges, explained in plain English.";
 
