@@ -18,6 +18,18 @@ function isAuthorized(req: NextRequest): boolean {
 }
 
 export async function POST(req: NextRequest) {
+  /* An unset INDEXNOW_SECRET and a wrong header both used to surface as a bare 401, which is
+     indistinguishable from the caller's side. Report the misconfiguration separately — it leaks
+     no secret and the endpoint still fails closed either way. Note that in standalone output the
+     env comes from `.next/standalone/.env.production`, copied at build time; editing the repo's
+     own .env.production and restarting is not enough. */
+  if (!process.env.INDEXNOW_SECRET) {
+    return NextResponse.json(
+      { error: "INDEXNOW_SECRET is not set in the server environment" },
+      { status: 500 }
+    );
+  }
+
   if (!isAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -56,5 +68,12 @@ export async function GET() {
     keyLocation: `${getSiteUrl()}/${INDEXNOW_KEY}.txt`,
     totalUrls: getSitemapEntries().length,
     endpoint: INDEXNOW_ENDPOINT,
+    /* Whether the shared secret reached the running process — the value itself is never
+       exposed. Lets you tell a deployment problem apart from a wrong header without
+       shell access to the box. */
+    secretConfigured: Boolean(process.env.INDEXNOW_SECRET),
   });
 }
+
+/* process.env must be read per-request, not baked in at build time. */
+export const dynamic = "force-dynamic";
