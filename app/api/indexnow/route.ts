@@ -2,7 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSitemapEntries } from "@/lib/seo/getSitemapEntries";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 
-const INDEXNOW_KEY = "e7c3b0b911f34feeb639bead6523f2eb";
+/* Must match the filename served at `${siteUrl}/${INDEXNOW_KEY}.txt` — IndexNow fetches that
+   file to verify domain ownership and silently rejects the whole submission if it 404s. Changing
+   this constant without renaming the file in public/ breaks every submission. The key is public
+   by design, so it lives in the source rather than an env var. */
+const INDEXNOW_KEY = "d88e89919f194d3fac69c8d771484eb9";
+/* api.indexnow.org fans a single submission out to every participating engine — Bing (and so
+   Edge), Yandex, Seznam, Naver, Yep. There is no need to POST each one separately. */
 const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 
 // Only allow internal/cron calls with a shared secret
