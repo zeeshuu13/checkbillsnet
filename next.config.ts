@@ -138,6 +138,10 @@ const nextConfig: NextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },
+  experimental: {
+    /** Let SWC read the package.json browserslist so it skips polyfills already in every target browser */
+    browsersListForSwc: true,
+  },
   images: {
     /** Serve AVIF first (smaller than WebP), fall back to WebP. Saves 30–50% vs JPEG/PNG. */
     formats: ["image/avif", "image/webp"],

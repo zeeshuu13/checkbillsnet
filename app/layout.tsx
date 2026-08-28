@@ -11,7 +11,7 @@ import "./globals.css";
 const plex = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "600"],
-  display: "swap",
+  display: "optional",
   variable: "--font-body-face",
   preload: false,
   adjustFontFallback: true,
