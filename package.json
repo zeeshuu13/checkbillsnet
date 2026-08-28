@@ -19,11 +19,11 @@
     "undici": "^6.21.3"
   },
   "browserslist": [
-    "> 0.5%",
-    "last 2 years",
-    "Firefox ESR",
-    "not dead",
-    "not ie 11"
+    "chrome >= 92",
+    "edge >= 92",
+    "firefox >= 90",
+    "safari >= 15",
+    "not dead"
   ],
   "devDependencies": {
     "@types/node": "^20.0.0",

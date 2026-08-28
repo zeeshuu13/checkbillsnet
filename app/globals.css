@@ -648,7 +648,7 @@ html.bill-route .site-footer { display:none!important; }
 @media (min-width: 1440px) { .site-header__nav { gap: .3rem; } }
 .site-header__nav-link {
   font-family: var(--font-head);
-  font-size: .84rem; font-weight: 500; color: var(--text-2);
+  font-size: .84rem; font-weight: 400; color: var(--text-2);
   padding: .5rem .7rem; border-radius: var(--r-md);
   border: 1px solid transparent;
   transition: color var(--dur) var(--ease), background var(--dur) var(--ease),
@@ -666,7 +666,7 @@ html.bill-route .site-footer { display:none!important; }
 
 .site-header__dropdown-btn {
   border: 1px solid transparent; background: none; cursor: pointer;
-  font-family: var(--font-head); font-size: .84rem; font-weight: 500; color: var(--text-2);
+  font-family: var(--font-head); font-size: .84rem; font-weight: 400; color: var(--text-2);
   padding: .5rem .6rem .5rem .7rem; border-radius: var(--r-md);
   display: inline-flex; align-items: center; gap: .3rem;
   white-space: nowrap;
@@ -696,7 +696,7 @@ html.bill-route .site-footer { display:none!important; }
   border-radius: var(--r-lg); box-shadow: 5px 5px 0 rgba(36,31,46,.14); z-index: 60;
 }
 .site-header__dropdown-link {
-  display: block; padding: .5rem .7rem; font-size: .83rem; font-weight: 500;
+  display: block; padding: .5rem .7rem; font-size: .83rem; font-weight: 400;
   color: var(--text); text-decoration: none; border-radius: var(--r-sm);
 }
 .site-header__dropdown-link:hover { background: var(--accent-wash); color: var(--accent-deep); text-decoration: none; }
@@ -1309,7 +1309,7 @@ html.bill-route .site-footer { display:none!important; }
 }
 .sitemap-page__list--compact a {
   font-size: 0.84rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 .sitemap-page__list--two-col {
   columns: 1;
@@ -1334,7 +1334,7 @@ html.bill-route .site-footer { display:none!important; }
   }
 }
 .sitemap-page__disco-name {
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-3);
   font-size: 0.82rem;
 }

@@ -109,6 +109,7 @@ export function SiteHeader() {
         <div className="site-header__strip-inner">
           <div
             className="site-header__ticker"
+            role="region"
             aria-label="Independent service. CheckBills.net is not affiliated with, endorsed by or operated by WAPDA, NEPRA, PITC, any distribution company or the Government of Pakistan."
           >
             <div className="site-header__ticker-track" aria-hidden="true">

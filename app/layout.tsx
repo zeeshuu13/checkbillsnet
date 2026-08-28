@@ -10,10 +10,10 @@ import "./globals.css";
  */
 const plex = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
   display: "swap",
   variable: "--font-body-face",
-  preload: true,
+  preload: false,
   adjustFontFallback: true,
 });
 
@@ -144,7 +144,8 @@ export default function RootLayout({
           bill. No analytics, advertising or tag-manager origins are involved, so this is the single
           preconnect worth spending a connection on.
         */}
-        <link rel="preconnect" href="https://bill.pitc.com.pk" crossOrigin="" />
+        {/* dns-prefetch is enough — the connection is only opened when the user submits the form */}
+        <link rel="dns-prefetch" href="https://bill.pitc.com.pk" />
       </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
