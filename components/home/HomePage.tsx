@@ -310,31 +310,237 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
       {/* ═══ 2. QUICK PILLS (client island) ═══ */}
       <QuickPills />
 
-      {/* ═══ 2a. AT A GLANCE ═══ */}
-      {/* Four hard numbers in a ruled row. Every figure is verifiable from the site itself —
-          nothing here is a claimed user count or an invented satisfaction score. */}
-      <section className="hp-stats" aria-label="At a glance">
-        <div className="hp-stats__inner">
-          <div className="hp-stat">
-            <p className="hp-stat__num">11</p>
-            <p className="hp-stat__label">Distribution companies</p>
-            <p className="hp-stat__note">Every DISCO on the PITC platform</p>
+      {/* ═══ 2a. HOW TO CHECK — 3-STEP GUIDE ═══ */}
+      <section className="hp-steps" aria-label="How to check your electricity bill">
+        <div className="hp-steps__inner">
+          <div className="hp-step">
+            <span className="hp-step__num" aria-hidden="true">1</span>
+            <div className="hp-step__body">
+              <strong className="hp-step__title">Find your reference number</strong>
+              <p className="hp-step__text">Look at the top-left of any electricity bill you have. The 10–14 digit number printed there — labeled &ldquo;Reference No.&rdquo; — is all this site needs. It stays the same even if you change tenants.</p>
+            </div>
           </div>
-          <div className="hp-stat">
-            <p className="hp-stat__num">10–14</p>
-            <p className="hp-stat__label">Digits needed</p>
-            <p className="hp-stat__note">Your reference number, nothing else</p>
+          <div className="hp-step">
+            <span className="hp-step__num" aria-hidden="true">2</span>
+            <div className="hp-step__body">
+              <strong className="hp-step__title">Enter the number and pick your DISCO</strong>
+              <p className="hp-step__text">Type the reference number into the search box above, then choose your distribution company — MEPCO, LESCO, FESCO, IESCO, or any of the other 11 DISCOs connected to Pakistan&apos;s central PITC billing system.</p>
+            </div>
           </div>
-          <div className="hp-stat">
-            <p className="hp-stat__num">Rs 0</p>
-            <p className="hp-stat__label">Cost to use</p>
-            <p className="hp-stat__note">No account, no subscription</p>
+          <div className="hp-step">
+            <span className="hp-step__num" aria-hidden="true">3</span>
+            <div className="hp-step__body">
+              <strong className="hp-step__title">Read, print, or pay from your bill</strong>
+              <p className="hp-step__text">Your official duplicate opens directly from PITC — the same document your DISCO holds. Use it to verify the amount due, check the due date, print it for a bank or landlord, or pay with JazzCash, Easypaisa, or your bank app.</p>
+            </div>
           </div>
-          <div className="hp-stat">
-            <p className="hp-stat__num">0</p>
-            <p className="hp-stat__label">Tracking scripts</p>
-            <p className="hp-stat__note">No ads, no analytics, no cookies</p>
+        </div>
+      </section>
+
+      {/* ═══ 2b. BILL SPIKE EXPLAINER ═══
+          Common, real causes without fabricated numbers. Helps with AdSense content quality
+          and gives AEO something concrete to extract for voice / AI answers. */}
+      <section className="section section--alt" aria-labelledby="spike-title">
+        <div className="section-inner">
+          <div className="section-head section-head--center">
+            <p className="eyebrow">Troubleshooting</p>
+            <h2 id="spike-title" className="section-title">Why did my electricity bill suddenly go up?</h2>
+            <p className="section-deck">
+              Six real causes — not vague advice. Check them in order before calling your DISCO.
+            </p>
           </div>
+          <ul className="hp-spike-grid">
+            <li className="hp-spike-card">
+              <span className="hp-spike-card__icon" aria-hidden><IconBolt size={20} /></span>
+              <h3 className="hp-spike-card__title">A higher FPA this month</h3>
+              <p className="hp-spike-card__text">NEPRA approves a monthly Fuel Price Adjustment based on what the generators actually spent on fuel. A high FPA month adds a per-unit surcharge to every consumer's bill — your usage may be identical but the total still rises.</p>
+            </li>
+            <li className="hp-spike-card">
+              <span className="hp-spike-card__icon" aria-hidden><IconGauge size={20} /></span>
+              <h3 className="hp-spike-card__title">You crossed a slab boundary</h3>
+              <p className="hp-spike-card__text">Pakistan uses a progressive tariff. Crossing 100, 200, or 300 units moves you into a higher rate band — not just on the extra units, but on all the units in that band. Going from 195 to 210 units in a summer month typically costs far more than 15 extra units suggest.</p>
+            </li>
+            <li className="hp-spike-card">
+              <span className="hp-spike-card__icon" aria-hidden><IconMeter size={20} /></span>
+              <h3 className="hp-spike-card__title">Arrears carried forward</h3>
+              <p className="hp-spike-card__text">If a previous bill was only partially paid, or a payment was not posted in time, the outstanding balance appears as arrears on the next bill. The current month's consumption is unchanged — the spike is last month's gap resurfacing.</p>
+            </li>
+            <li className="hp-spike-card">
+              <span className="hp-spike-card__icon" aria-hidden><IconCoins size={20} /></span>
+              <h3 className="hp-spike-card__title">You lost protected status</h3>
+              <p className="hp-spike-card__text">Consumers who use 200 units or less for six consecutive months are "protected" and pay lower slab rates. Exceeding 200 units in any one of those months removes that status for the next six bills — the difference in rates can be significant.</p>
+            </li>
+            <li className="hp-spike-card">
+              <span className="hp-spike-card__icon" aria-hidden><IconSearch size={20} /></span>
+              <h3 className="hp-spike-card__title">Estimated reading corrected</h3>
+              <p className="hp-spike-card__text">When a meter reader cannot access a property, DISCOs record an estimated reading. The next physical reading catches up all the uncounted units at once — creating a one-off high bill that is technically correct but feels like a spike.</p>
+            </li>
+            <li className="hp-spike-card">
+              <span className="hp-spike-card__icon" aria-hidden><IconLightbulb size={20} /></span>
+              <h3 className="hp-spike-card__title">Seasonal load increase</h3>
+              <p className="hp-spike-card__text">Air conditioning in summer and water heating in winter are the two biggest seasonal drivers. Running one split AC for an extra 4–6 hours a day through a hot billing cycle can push a household from one slab tier to the next.</p>
+            </li>
+          </ul>
+          <p style={{ textAlign: "center", marginTop: "2rem" }}>
+            <Link href="/help/electricity-problems-solutions" className="hp-qa-more">Full troubleshooting guide →</Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ═══ AEO — DIRECT ANSWERS STRIP ═══
+          Structured for AI assistants (voice search, Perplexity, ChatGPT citations).
+          Short factual answers to the highest-volume consumer questions. */}
+      <section className="section" aria-labelledby="direct-answers-title">
+        <div className="section-inner">
+          <div className="section-head section-head--center">
+            <p className="eyebrow">Quick answers</p>
+            <h2 id="direct-answers-title" className="section-title">
+              Common electricity bill questions, answered
+            </h2>
+            <p className="section-deck">
+              Concise, verified answers to the questions Pakistani consumers ask most.
+            </p>
+          </div>
+          <dl className="hp-qa-grid">
+            <div className="hp-qa-item">
+              <dt className="hp-qa-q">How do I check my electricity bill online in Pakistan?</dt>
+              <dd className="hp-qa-a">Enter the 10–14 digit reference number from your printed bill above, select your distribution company (MEPCO, LESCO, FESCO, etc.), and click &quot;Open bill&quot;. Your official duplicate bill loads directly from PITC in seconds — no account required.</dd>
+            </div>
+            <div className="hp-qa-item">
+              <dt className="hp-qa-q">Where is the reference number on my electricity bill?</dt>
+              <dd className="hp-qa-a">The reference number is a 10–14 digit numeric code printed at the top-left of your electricity bill, near your name and address. It may be labeled &quot;Reference No.&quot; or &quot;Consumer Reference&quot;. It belongs to your meter, not to you, so it stays the same even if you move.</dd>
+            </div>
+            <div className="hp-qa-item">
+              <dt className="hp-qa-q">Which electricity companies can I check on CheckBills.net?</dt>
+              <dd className="hp-qa-a">All 11 DISCOs connected to Pakistan&apos;s PITC billing system: MEPCO, LESCO, FESCO, IESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, TESCO, and HAZECO. K-Electric (Karachi) is not on the PITC network and cannot be checked here.</dd>
+            </div>
+            <div className="hp-qa-item">
+              <dt className="hp-qa-q">What is FPA on my electricity bill?</dt>
+              <dd className="hp-qa-a">FPA stands for Fuel Price Adjustment. It is a monthly per-unit charge (or credit) approved by NEPRA that reflects the actual cost of fuel used to generate electricity that month versus the reference cost built into the base tariff. It can raise or lower your bill independently of how many units you used.</dd>
+            </div>
+            <div className="hp-qa-item">
+              <dt className="hp-qa-q">What is a protected consumer in Pakistan electricity billing?</dt>
+              <dd className="hp-qa-a">A protected consumer is a domestic (residential) user whose monthly electricity consumption has not exceeded 200 units in any of the previous six billing months. Protected consumers pay lower per-unit slab rates and are generally exempt from FPA on the first 50 units — a NEPRA-determined benefit for low-income households.</dd>
+            </div>
+            <div className="hp-qa-item">
+              <dt className="hp-qa-q">How can I pay my electricity bill in Pakistan?</dt>
+              <dd className="hp-qa-a">You can pay using JazzCash (in-app or *786#), Easypaisa, any major bank&apos;s mobile app (HBL, UBL, Meezan, MCB, Allied), ATMs, or in person at your DISCO&apos;s office or a Pakistan Post branch. Your reference number is the only identifier every channel needs.</dd>
+            </div>
+          </dl>
+          <p style={{ textAlign: "center", marginTop: "2rem" }}>
+            <Link href="/help/electricity-problems-solutions" className="hp-qa-more">More problems &amp; answers →</Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ═══ GEO — TARIFF QUICK REFERENCE ═══
+          Structured table for AI extraction: exact slab thresholds
+          consumers search for. */}
+      <section className="section section--alt" aria-labelledby="tariff-ref-title">
+        <div className="section-inner">
+          <div className="section-head section-head--center">
+            <p className="eyebrow">Tariff reference</p>
+            <h2 id="tariff-ref-title" className="section-title">
+              How domestic electricity slabs work in Pakistan
+            </h2>
+            <p className="section-deck">
+              Pakistan uses a progressive slab tariff set by NEPRA — the per-unit rate rises as monthly consumption increases. Key thresholds every household should know:
+            </p>
+          </div>
+          <div className="hp-slab-table-wrap">
+            <table className="hp-slab-table">
+              <caption className="hp-slab-table__caption">Domestic (A-1) tariff slab thresholds — indicative structure</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Monthly units (kWh)</th>
+                  <th scope="col">Consumer type</th>
+                  <th scope="col">Key effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1 – 50</td>
+                  <td>Protected (lifeline)</td>
+                  <td>Lowest rate, generally FPA-exempt on these units</td>
+                </tr>
+                <tr>
+                  <td>51 – 100</td>
+                  <td>Protected</td>
+                  <td>Low rate; slab benefit still applies</td>
+                </tr>
+                <tr>
+                  <td>101 – 200</td>
+                  <td>Protected / Unprotected</td>
+                  <td>Crossing 100 units triggers slab benefit removal for unprotected consumers</td>
+                </tr>
+                <tr>
+                  <td>201 – 300</td>
+                  <td>Unprotected</td>
+                  <td>Higher per-unit rate; exceeding 200 ends protected status for 6 months</td>
+                </tr>
+                <tr>
+                  <td>301 – 700</td>
+                  <td>Unprotected</td>
+                  <td>Progressively higher slab rates; summer AC usage typically lands here</td>
+                </tr>
+                <tr>
+                  <td>700 +</td>
+                  <td>Unprotected</td>
+                  <td>Highest domestic slab rate applies to all units above threshold</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="hp-slab-table__note">
+              Exact per-unit rates are set by NEPRA and revised periodically. Check your official duplicate bill for the exact rate applied to your account.{" "}
+              <Link href="/tariff">Full tariff &amp; slab guide →</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ GEO — KEY FACTS STRIP ═══
+          Factual, citable statements about Pakistan electricity billing.
+          Format AI assistants can easily extract and attribute. */}
+      <section className="section" aria-labelledby="key-facts-title">
+        <div className="section-inner">
+          <div className="section-head section-head--center">
+            <p className="eyebrow">Key facts</p>
+            <h2 id="key-facts-title" className="section-title">
+              Pakistan electricity billing — facts at a glance
+            </h2>
+          </div>
+          <ul className="hp-facts-grid">
+            <li className="hp-fact">
+              <span className="hp-fact__icon" aria-hidden><IconBolt size={20} /></span>
+              <strong className="hp-fact__label">Pakistan has 11 DISCOs</strong>
+              <span className="hp-fact__text">Distribution companies covering all provinces: MEPCO, LESCO, FESCO, IESCO, GEPCO (Punjab), PESCO, HAZECO, TESCO (KPK), HESCO, SEPCO (Sindh), QESCO (Balochistan).</span>
+            </li>
+            <li className="hp-fact">
+              <span className="hp-fact__icon" aria-hidden><IconDocument size={20} /></span>
+              <strong className="hp-fact__label">PITC generates every DISCO bill</strong>
+              <span className="hp-fact__text">The Power Information Technology Company (PITC) at bill.pitc.com.pk is the central system behind all DISCO bills. CheckBills.net queries this same system.</span>
+            </li>
+            <li className="hp-fact">
+              <span className="hp-fact__icon" aria-hidden><IconCoins size={20} /></span>
+              <strong className="hp-fact__label">FPA changes every month</strong>
+              <span className="hp-fact__text">NEPRA approves a monthly Fuel Price Adjustment based on CPPA-G fuel cost data. A high FPA month can add hundreds of rupees to an otherwise identical bill.</span>
+            </li>
+            <li className="hp-fact">
+              <span className="hp-fact__icon" aria-hidden><IconGauge size={20} /></span>
+              <strong className="hp-fact__label">200 units is the protected threshold</strong>
+              <span className="hp-fact__text">Domestic consumers who stay at or below 200 units for 6 consecutive months are classified as &quot;protected&quot; and receive lower NEPRA slab rates.</span>
+            </li>
+            <li className="hp-fact">
+              <span className="hp-fact__icon" aria-hidden><IconMeter size={20} /></span>
+              <strong className="hp-fact__label">Reference numbers are meter-tied</strong>
+              <span className="hp-fact__text">Your 10–14 digit reference number belongs to the meter installation, not to you personally. An old receipt from years ago typically still works for looking up your bill.</span>
+            </li>
+            <li className="hp-fact">
+              <span className="hp-fact__icon" aria-hidden><IconSmartphone size={20} /></span>
+              <strong className="hp-fact__label">JazzCash and Easypaisa work on basic phones</strong>
+              <span className="hp-fact__text">Both mobile wallets accept electricity bill payments via USSD (*786# for JazzCash) — no smartphone or internet required, only a reference number and mobile credit.</span>
+            </li>
+          </ul>
         </div>
       </section>
 

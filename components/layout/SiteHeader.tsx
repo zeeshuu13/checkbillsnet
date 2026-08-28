@@ -107,14 +107,21 @@ export function SiteHeader() {
       */}
       <div className="site-header__strip">
         <div className="site-header__strip-inner">
-          <p className="site-header__strip-note">
-            <IconInfo size={14} aria-hidden />
-            <span>
-              <strong>Independent service.</strong> CheckBills.net is not affiliated with, endorsed
-              by or operated by WAPDA, NEPRA, PITC, any distribution company or the Government of
-              Pakistan.
-            </span>
-          </p>
+          <div
+            className="site-header__ticker"
+            aria-label="Independent service. CheckBills.net is not affiliated with, endorsed by or operated by WAPDA, NEPRA, PITC, any distribution company or the Government of Pakistan."
+          >
+            <div className="site-header__ticker-track" aria-hidden="true">
+              <span className="site-header__ticker-item">
+                <IconInfo size={12} />
+                <strong>Independent service.</strong>&nbsp;CheckBills.net is not affiliated with, endorsed by or operated by WAPDA, NEPRA, PITC, any distribution company or the Government of Pakistan.
+              </span>
+              <span className="site-header__ticker-item">
+                <IconInfo size={12} />
+                <strong>Independent service.</strong>&nbsp;CheckBills.net is not affiliated with, endorsed by or operated by WAPDA, NEPRA, PITC, any distribution company or the Government of Pakistan.
+              </span>
+            </div>
+          </div>
           <Link href="/ur" className="site-header__strip-lang" hrefLang="ur">
             اردو میں دیکھیں
           </Link>

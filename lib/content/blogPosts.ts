@@ -815,6 +815,363 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-to-file-electricity-complaint-pakistan",
+    title: "How to File an Electricity Complaint in Pakistan",
+    date: "2026-07-05",
+    description:
+      "Step-by-step guide to filing an electricity complaint in Pakistan — DISCO helplines, NEPRA consumer portal, Citizens Portal, and what to do when your complaint stalls.",
+    keywords: [
+      "electricity complaint Pakistan",
+      "bijli complaint kaise karein",
+      "NEPRA complaint",
+      "DISCO complaint portal",
+      "Citizens Portal electricity",
+      "electricity bill dispute Pakistan",
+    ],
+    ctaText: "Check your bill details before filing a complaint",
+    sections: [
+      {
+        paragraphs: [
+          "Electricity complaints in Pakistan — wrong meter readings, overbilling, unexplained arrears, prolonged outages, or faulty connections — have a formal resolution pathway that most consumers never use. The reason is simple: few people know the steps, the correct contact points, or the escalation route when a DISCO does not respond. This guide walks through the entire process, from the first call to your distribution company all the way to the national regulator.",
+          "The good news is that the complaints system has improved significantly. Multiple channels now exist — phone helplines, online portals, and third-party escalation through NEPRA and the Pakistan Citizens Portal — and documented complaints with reference numbers are handled far more seriously than verbal requests at a local office.",
+        ],
+      },
+      {
+        heading: "What Can You Complain About?",
+        headingLevel: "h2",
+        paragraphs: [
+          "Not every electricity-related issue is a formal complaint — some are service requests. Knowing the difference helps you approach the right channel:",
+        ],
+        listItems: [
+          "Wrong meter reading on your bill — a formal billing complaint",
+          "Inflated or unexplained arrears that you did not incur — billing dispute",
+          "Prolonged or repeated load-shedding beyond the scheduled hours — supply quality complaint",
+          "Faulty meter (spinning too fast, not spinning, display errors) — technical complaint",
+          "New connection delay beyond committed timelines — service complaint",
+          "Unsafe electrical infrastructure (loose wires, dangerous poles) — safety complaint",
+          "Non-posting of a payment you made — payment reconciliation complaint",
+        ],
+      },
+      {
+        heading: "Step 1 — Contact Your DISCO Helpline First",
+        headingLevel: "h2",
+        paragraphs: [
+          "Every distribution company in Pakistan maintains a 24-hour consumer helpline for urgent and routine complaints. This should always be your first step — it is the fastest path to a resolution for most billing and outage issues, and the DISCO staff can generate a complaint reference number that you will need for any escalation later.",
+          "When you call, be ready with your 10–14 digit reference number, the specific issue, and any amounts or dates in dispute. Ask for a complaint reference or tracking number before you hang up. Without this number, follow-up calls and escalations are much harder. Note the date, time, and the name or ID of the agent you spoke with.",
+          "If the helpline does not resolve the issue within the committed timeframe (typically 3–7 working days for billing complaints, and faster for supply faults), move to the next step.",
+        ],
+      },
+      {
+        heading: "Step 2 — Visit Your Local DISCO Office (SDO / XEN)",
+        headingLevel: "h2",
+        paragraphs: [
+          "If a phone complaint does not produce results, visit the Subdivision Officer (SDO) or Executive Engineer (XEN) office that covers your area. This is the primary on-the-ground complaint center for your DISCO. Bring:",
+        ],
+        listItems: [
+          "A copy of your most recent electricity bill (you can print a duplicate from CheckBills.net if you lost the original)",
+          "Your CNIC (national ID card)",
+          "Any previous payment receipts relevant to the dispute",
+          "The complaint reference number from your helpline call",
+          "A short written description of the problem and the outcome you expect",
+        ],
+      },
+      {
+        heading: "Step 3 — DISCO Online Complaint Portal",
+        headingLevel: "h2",
+        paragraphs: [
+          "Most major DISCOs now offer an online complaint portal on their official websites where you can log a complaint without visiting an office. These portals let you attach supporting documents, track the status of your complaint, and receive updates by SMS or email.",
+          "Each DISCO manages its own online portal separately — look for a 'Consumer Complaints' or 'Customer Service' section on your DISCO's official website. You will typically need your reference number and CNIC to register. Always save the portal's complaint reference number; it is your record of the digital submission.",
+        ],
+      },
+      {
+        heading: "Step 4 — Escalate to NEPRA (National Electric Power Regulatory Authority)",
+        headingLevel: "h2",
+        paragraphs: [
+          "If your DISCO does not resolve the complaint within a reasonable timeframe (30 days is a common benchmark for billing disputes), you have the right to escalate directly to the sector regulator: NEPRA. NEPRA's Consumer Services wing investigates complaints against DISCOs and can direct the DISCO to take corrective action.",
+          "NEPRA maintains a consumer complaints portal at its official website (nepra.org.pk). You will need to provide the full history of your complaint — your DISCO complaint reference number, dates, and any written correspondence. NEPRA takes formally submitted, documented complaints more seriously than walk-in visits, so having your paperwork in order before escalating saves time.",
+          "NEPRA's jurisdiction covers billing accuracy, service quality, and regulatory compliance. For disputes about whether a tariff was applied correctly, NEPRA is the definitive authority — DISCOs cannot override a NEPRA finding.",
+        ],
+      },
+      {
+        heading: "Step 5 — Pakistan Citizens Portal (PMDU)",
+        headingLevel: "h2",
+        paragraphs: [
+          "The Pakistan Citizens Portal (accessible via the Citizens Portal app or the PMDU website) is a government-wide complaint and feedback platform that covers all federal government agencies, including WAPDA-linked entities and, in practice, the DISCOs. Complaints filed here are tracked centrally and often trigger faster responses than departmental channels alone, because DISCOs must respond to Central Monitoring Units with their resolution status.",
+          "Citizens Portal is particularly effective for issues that have already been escalated within the DISCO and NEPRA channels without resolution, or for safety and infrastructure complaints that require a coordinated government response. The app is available on both Android and iOS and requires your CNIC for registration.",
+        ],
+      },
+      {
+        heading: "Documenting Your Complaint — What to Keep",
+        headingLevel: "h2",
+        paragraphs: [
+          "Good documentation dramatically improves your odds of a successful resolution at any stage. From your very first contact, keep a file that includes:",
+        ],
+        listItems: [
+          "Your electricity bill (or printed duplicate) for the billing period in dispute",
+          "All payment receipts relevant to the dispute — bank slips, JazzCash/Easypaisa transaction IDs, ATM receipts",
+          "A dated log of every phone call — date, time, name/ID of the agent, what was said",
+          "All complaint reference numbers from every channel you used",
+          "Photographs of your meter reading if you suspect the reading was recorded incorrectly",
+          "Any written responses or notices you received from the DISCO",
+          "Meter number (on the physical meter) vs. the reference number on your bill",
+        ],
+      },
+      {
+        heading: "Realistic Timelines",
+        headingLevel: "h2",
+        paragraphs: [
+          "Outage and supply faults are typically addressed within hours to a few days. Billing disputes — especially those involving meter checks or corrections to arrears — usually take longer: 2–4 weeks from DISCO acknowledgment is common for straightforward cases, and longer for disputes that require an inspector's visit or manual meter reading verification.",
+          "NEPRA-escalated complaints add another layer of process but also add official accountability. If a DISCO is required to respond to NEPRA, the timeline for a decision is typically 4–8 weeks depending on complexity.",
+          "While waiting for resolution, pay the undisputed portion of your bill on time to avoid late payment surcharges and the risk of disconnection. Most DISCOs allow payment of the admitted portion (the part you agree is correct) while the dispute is under review — ask explicitly for this option when you submit your complaint.",
+        ],
+      },
+      {
+        heading: "After Your Complaint Is Resolved",
+        headingLevel: "h2",
+        paragraphs: [
+          "Once the DISCO confirms a correction — a revised bill, an adjustment in arrears, or a corrected meter reading — verify the change on your next bill using CheckBills.net. Compare the correction amount against what was originally disputed to make sure it was applied in full.",
+          "If the correction appears only partially or not at all, reference your complaint number and escalate again immediately rather than waiting another full billing cycle. Keep all documentation until at least two billing cycles after the resolution is confirmed on paper.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "electricity-tariff-slabs-pakistan",
+    title: "Electricity Tariff Slabs in Pakistan: A Complete Guide",
+    date: "2026-07-10",
+    description:
+      "A complete guide to Pakistan's electricity tariff slabs — how NEPRA sets them, what domestic, commercial, industrial, and agricultural consumers pay, and how to reduce your slab.",
+    keywords: [
+      "electricity tariff slabs Pakistan",
+      "NEPRA tariff 2026",
+      "domestic electricity tariff Pakistan",
+      "commercial electricity tariff Pakistan",
+      "electricity slab rates Pakistan",
+      "bijli bill tariff",
+    ],
+    ctaText: "Check which slab your latest bill is in",
+    sections: [
+      {
+        paragraphs: [
+          "Pakistan's electricity pricing is not a single flat rate per kilowatt-hour. It is a layered system where the rate you pay depends on how many units you consume in a month, what type of connection you have, and what protection category NEPRA assigns to you. Understanding the tariff structure is the single most useful thing a consumer can do to predict their bill, avoid surprises, and make smart conservation decisions.",
+          "This guide covers every major consumer category — domestic, commercial, industrial, and agricultural — and explains how NEPRA determines rates, how slabs interact, and what you can do to stay in a lower tier.",
+        ],
+      },
+      {
+        heading: "How Pakistan's Slab-Based Tariff Works",
+        headingLevel: "h2",
+        paragraphs: [
+          "A slab-based tariff divides monthly consumption into bands (slabs), each charged at a different per-unit rate. The more you consume, the higher the rate applied to the additional units — and in some cases, to all units for that month. This is a progressive pricing model designed to keep costs low for small consumers while recovering higher costs from heavy users.",
+          "For example, a residential consumer using fewer than 100 units in a month pays a significantly lower per-unit rate than one using 400 units. The difference between slabs can be several rupees per unit, which is why a 50-unit increase in consumption during summer can add several hundred rupees to a bill that the raw unit increase alone would not explain.",
+        ],
+      },
+      {
+        heading: "The Domestic Tariff (A-1 Category)",
+        headingLevel: "h2",
+        paragraphs: [
+          "The A-1 tariff applies to residential single-phase consumers connected to a 230V supply. It is the tariff that affects the overwhelming majority of Pakistani households. NEPRA divides A-1 into sub-categories based on usage levels and protection status:",
+          "A-1(01) — Protected consumers: Residential users who have kept consumption at or below 200 units in every one of the previous six months. Protected consumers receive lower rates at each slab and are generally exempt from FPA (Fuel Price Adjustment) for the first 50 units. This category was created to protect low-income households from fuel-cost volatility.",
+          "A-1(02) — Unprotected consumers: All other A-1 consumers. If your consumption has exceeded 200 units in any month in the last six cycles, you are unprotected and billed at higher slab rates. The transition back to protected status requires six consecutive months at or below 200 units.",
+        ],
+      },
+      {
+        heading: "Slab Benefit: The Critical Threshold",
+        headingLevel: "h2",
+        paragraphs: [
+          "For unprotected domestic consumers, crossing 100 units in a billing month triggers what is called 'slab benefit removal' — the entire consumption for the month is rebilled from the lowest slab upward, not just the units above 100. This is why a bill for 101 units can be dramatically more expensive than a bill for 99 units, even though only two additional units were consumed.",
+          "For protected consumers, the benefit is retained across more slabs and provides a softer cost progression. Knowing where your typical monthly usage sits relative to key slab thresholds — 100, 200, 300, 400, 500, 700 units — helps you make conservation decisions with real financial impact.",
+        ],
+      },
+      {
+        heading: "Commercial Tariff (B Categories)",
+        headingLevel: "h2",
+        paragraphs: [
+          "Commercial consumers — shops, offices, restaurants, hotels, healthcare facilities, and similar businesses — are billed under the B category of NEPRA tariffs. Unlike the domestic A-1, commercial tariffs typically do not have the same slab structure; instead, they apply a fixed per-unit energy charge plus a fixed charge component (for sanctioned load), and often include a demand charge for larger connections.",
+          "Commercial consumers on three-phase connections (B-2, B-3) may be eligible for Time-of-Use (TOU) metering, where peak-hour units (typically evening hours) are billed at a higher rate and off-peak units at a lower rate. TOU tariffs reward businesses that can shift heavy loads outside peak hours — refrigeration cycling, water pumping, batch processes — to the cheaper off-peak window.",
+        ],
+      },
+      {
+        heading: "Industrial Tariff (C and D Categories)",
+        headingLevel: "h2",
+        paragraphs: [
+          "Large industrial consumers (factories, processing plants, heavy equipment) operate under the C and D tariff categories, which include demand-based billing alongside per-unit charges. In demand billing, the peak demand (in kW or kVA) recorded during the billing period is a separate charge from the energy (kWh) consumed.",
+          "Industrial consumers with poor power factors pay more because low power factor increases apparent demand without delivering useful work. Many industrial units install capacitor banks specifically to improve power factor and reduce demand charges. The industrial tariff also interacts with a TOU structure for consumers on the national grid's 66kV or 132kV supply.",
+        ],
+      },
+      {
+        heading: "Agricultural Tariff (D and Special Categories)",
+        headingLevel: "h2",
+        paragraphs: [
+          "Agricultural connections — tube wells, irrigation pumps, cold storage for crops — receive subsidized rates under NEPRA policy because the agricultural sector is treated as a priority in Pakistan's food security framework. Agricultural tariffs are typically flat per-unit rates without slab structures, and may include seasonal concessions during crop cycles.",
+          "However, unauthorized use of agricultural connections for non-agricultural purposes (running factories or commercial operations on a farm supply) is a common compliance issue that DISCOs investigate and that can result in tariff reclassification and back-billing at the correct category rate.",
+        ],
+      },
+      {
+        heading: "How NEPRA Sets and Revises Tariffs",
+        headingLevel: "h2",
+        paragraphs: [
+          "NEPRA (National Electric Power Regulatory Authority) is the independent regulator responsible for setting, reviewing, and revising electricity tariffs in Pakistan. Tariff revisions happen through a formal public process: the DISCO or CPPA-G files a petition requesting a change; NEPRA holds hearings (public notices are issued); and a determination is issued that sets the new rates.",
+          "Fuel Price Adjustments (FPA) are a separate monthly adjustment approved by NEPRA based on CPPA-G's reported fuel cost data. This is why the actual per-unit amount on your bill can differ from the base tariff rate — the FPA adds or subtracts from the base depending on that month's fuel cost versus the reference cost built into the tariff.",
+          "To find the most current tariff rates for your category, visit NEPRA's official website (nepra.org.pk) and look for the latest tariff determination or consumer tariff notification. Your DISCO's website also typically publishes the current applicable rates.",
+        ],
+      },
+      {
+        heading: "Taxes and Surcharges on Top of the Tariff",
+        headingLevel: "h2",
+        paragraphs: [
+          "The tariff rate you see in a NEPRA determination is not the total amount on your bill. Several taxes and surcharges are added on top:",
+        ],
+        listItems: [
+          "GST (General Sales Tax) — a percentage added on the total energy charges",
+          "Electricity Duty — a provincial levy, typically a percentage of energy charges",
+          "TV Fee (PTV license) — a flat per-month fee applied to all domestic consumers",
+          "Financing Cost (FC) Surcharge — a per-unit charge to service national power-sector debt",
+          "Tariff Rationalization (TR) Surcharge — equalizes tariff across DISCOs with different cost structures",
+          "Meter Rent — a small monthly charge for the meter equipment",
+          "Late Payment Surcharge (LPS) — applied if you miss the due date",
+        ],
+      },
+      {
+        heading: "How to Reduce Your Slab — Practical Steps",
+        headingLevel: "h2",
+        paragraphs: [
+          "The most effective way to lower your electricity bill is to reduce monthly unit consumption enough to stay within a lower slab bracket. This is particularly powerful for unprotected domestic consumers near a threshold. If you are consistently consuming 210–230 units, dropping to 195–200 units keeps you in a lower slab for the entire month — not just the marginal units.",
+          "Track your consumption daily or weekly by reading your meter directly. Most digital meters display the cumulative kWh reading; subtract last month's reading from today's to estimate where you will land by billing month end. Adjust AC temperature, defer heavy appliance cycles, or pre-cool rooms before evening peak hours to stay within your target slab.",
+          "For commercial and industrial consumers, reviewing your maximum demand (MD) reading can yield significant savings if your sanctioned load is much higher than your actual peak demand. In some cases, applying to your DISCO for a lower sanctioned load reduces the fixed demand component of your bill without any impact on the units you consume.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "new-electricity-connection-pakistan",
+    title: "How to Get a New Electricity Connection in Pakistan",
+    date: "2026-07-15",
+    description:
+      "Complete step-by-step guide to applying for a new electricity connection in Pakistan — documents, fees, timelines, ENC online portal, and what to expect from your DISCO.",
+    keywords: [
+      "new electricity connection Pakistan",
+      "bijli connection apply",
+      "DISCO new connection application",
+      "electricity connection documents Pakistan",
+      "ENC new connection portal",
+      "how to get electricity connection Pakistan",
+    ],
+    ctaText: "Track your connection application status",
+    sections: [
+      {
+        paragraphs: [
+          "Getting a new electricity connection in Pakistan is a formal process that every distribution company (DISCO) follows under NEPRA's Service Quality Standards. The process is now partly digitized through the ENC (Electricity Now Connect) portal for many DISCOs, but physical documentation and a site visit are still part of every new connection. Knowing what to expect — and what to bring — prevents the weeks of delay that catch most first-time applicants off guard.",
+          "This guide covers the complete application process: what documents you need, how the form is submitted, what the DISCO surveys and approves, what connection costs are involved, and how long the whole process typically takes.",
+        ],
+      },
+      {
+        heading: "Types of New Connections Available",
+        headingLevel: "h2",
+        paragraphs: [
+          "Before applying, identify which type of connection your premises needs — this determines the tariff category, meter type, and sanctioned load:",
+        ],
+        listItems: [
+          "Domestic (A-1) — single-phase, 230V, for homes and apartments. Most common type.",
+          "Domestic (A-2) — three-phase, for larger homes requiring more than 5 kW sanctioned load.",
+          "Commercial (B category) — for shops, offices, restaurants, hotels. Single or three-phase depending on load.",
+          "Industrial (C/D category) — for factories, heavy manufacturing, or large facilities requiring high-voltage connections.",
+          "Agricultural — for tube wells, irrigation pumps, and farm equipment.",
+          "Prepaid meter — available in select areas from DISCOs piloting the token/smart prepaid system.",
+        ],
+      },
+      {
+        heading: "Documents Required for a New Connection",
+        headingLevel: "h2",
+        paragraphs: [
+          "The exact document list varies slightly by DISCO but the following are required by all of them. Prepare copies and bring originals for verification:",
+        ],
+        listItems: [
+          "CNIC (Computerized National Identity Card) of the applicant — the primary owner or tenant submitting the application",
+          "Proof of property ownership: registered title deed, allotment letter, or property tax receipt in the applicant's name",
+          "If renting: tenancy agreement (lease contract) plus the property owner's CNIC copy and NOC letter",
+          "Site plan or sketch showing the location of the proposed meter on the premises",
+          "Details of the electrical wiring completed inside the property (wiring completion certificate from a licensed electrical contractor, in some DISCOs)",
+          "Load schedule: list of major appliances and their wattage to estimate sanctioned load",
+          "In some areas: no-objection certificate (NOC) from the local development authority or housing society",
+        ],
+      },
+      {
+        heading: "The Application Process — Step by Step",
+        headingLevel: "h2",
+        paragraphs: [
+          "Follow these steps to submit a new connection application. The process is similar across all DISCOs; ENC-enabled DISCOs may allow online submission for step 1:",
+        ],
+        listItems: [
+          "Visit your local DISCO Subdivision Office (SDO) or submit the application through the ENC online portal if your DISCO offers it",
+          "Collect and fill the new connection application form (Form SC-1 for domestic, or equivalent for commercial/industrial)",
+          "Submit the completed form with all required documents and pay the application processing fee",
+          "Receive an acknowledgment slip or application reference number — keep this for tracking",
+          "A DISCO site survey team visits the premises to assess the technical feasibility (distance from nearest feeder, transformer capacity, wiring status)",
+          "The DISCO issues a demand notice specifying the connection fee, transformer contribution (if required), and any other charges",
+          "Pay the demand notice within the validity period (typically 30–60 days)",
+          "The DISCO installs the meter and connection hardware; you receive your consumer reference number on your first bill",
+        ],
+      },
+      {
+        heading: "ENC Online Portal — Apply Without Visiting an Office",
+        headingLevel: "h2",
+        paragraphs: [
+          "Several major DISCOs including MEPCO, LESCO, FESCO, IESCO, and GEPCO have implemented the ENC (Electricity Now Connect) portal, which allows you to submit a new connection application online without an initial office visit. The portal is accessible through the DISCO's official website under the 'New Connection' or 'ENC Services' section.",
+          "Through ENC, you fill the online application form, upload scanned copies of your documents, and submit your load schedule. The system assigns a tracking number and you can monitor your application status online. The DISCO will still conduct a physical site survey before approving the connection — the portal simply eliminates the initial paperwork trip to the SDO office.",
+          "CheckBills.net also provides links to the ENC tracking facility for several DISCOs so you can monitor your application progress from one place.",
+        ],
+      },
+      {
+        heading: "Connection Fees and What They Cover",
+        headingLevel: "h2",
+        paragraphs: [
+          "New electricity connection fees are set by NEPRA under its Service Quality Standards and include several components. The exact amounts depend on your DISCO, distance from the nearest distribution transformer, and your sanctioned load:",
+        ],
+        listItems: [
+          "Service line charges: cost of the cable from the distribution pole to your meter, based on distance and conductor size",
+          "Meter and equipment cost: the price of the meter itself (may be included in service charges or billed separately)",
+          "Application processing fee: a flat administrative fee paid when submitting the form",
+          "Transformer contribution: if a new or upgraded transformer is needed for your area, you may contribute to its cost",
+          "Security deposit: a refundable deposit equivalent to two to three months of estimated bill, held by the DISCO",
+          "Additional civil works: trenching, conduit, or indoor wiring upgrades if required by the site survey",
+        ],
+      },
+      {
+        heading: "How Long Does It Take?",
+        headingLevel: "h2",
+        paragraphs: [
+          "Under NEPRA's Service Quality Standards, DISCOs are required to complete new connections within specific timeframes after you pay the demand notice. For domestic low-tension connections in areas with existing infrastructure, this is typically 7–14 working days. For connections requiring new transformer installation, feeder extension, or three-phase supply, timelines extend to 30–60 days.",
+          "In practice, timelines vary significantly by DISCO, area, and workload. Urban areas with existing dense infrastructure are usually faster. New housing schemes and areas at the edge of the distribution network take longer because infrastructure investment is needed.",
+          "If your connection is delayed beyond the NEPRA-mandated timeframe after you have paid, you have the right to file a complaint with your DISCO and, if unresolved, with NEPRA. Keep your payment receipt and demand notice as proof of the payment date.",
+        ],
+      },
+      {
+        heading: "Common Reasons for Delays or Rejection",
+        headingLevel: "h2",
+        paragraphs: [
+          "Most new connection delays are avoidable if you prepare correctly. The most common issues are:",
+        ],
+        listItems: [
+          "Incomplete or mismatched documents — CNIC name not matching the property ownership documents",
+          "Property ownership proof is in a different name — requires an NOC or ownership transfer documentation",
+          "Unapproved construction — property built without local authority approval may not qualify for a regular DISCO connection",
+          "Overloaded local transformer — your area's existing transformer has no capacity for additional load; requires transformer upgrade",
+          "Inside wiring not completed or not certified — some DISCOs require an electrical completion certificate before they install the meter",
+          "Incorrect load schedule — underestimating your load may lead to a meter that trips frequently; overestimating increases fees",
+          "Outstanding dues on a previous connection at the same address — must be cleared first",
+        ],
+      },
+      {
+        heading: "After Connection: Your First Bill and Reference Number",
+        headingLevel: "h2",
+        paragraphs: [
+          "After the meter is installed and energized, your first electricity bill will be generated at the end of the first billing cycle — typically within 30 days. The bill will show your consumer name, the address, your meter number, and your reference number (10–14 digits), which is the identifier you will use to check bills online, make payments, and file complaints for the life of the connection.",
+          "Save your reference number somewhere accessible — your phone contacts, a notes app, or a photograph of the first bill. It remains the same unless you formally transfer the connection or a meter replacement changes it. From the moment your meter is installed, you can use CheckBills.net to view and print duplicate bills using this reference number.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
