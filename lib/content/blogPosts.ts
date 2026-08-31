@@ -1172,6 +1172,758 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "solar-panels-for-ac-pakistan",
+    title: "Solar Panels for Air Conditioning in Pakistan",
+    date: "2026-08-01",
+    description:
+      "Find out how many solar panels you need to run your AC in Pakistan, what size system works best, and whether net metering makes the investment worth it.",
+    keywords: [
+      "solar panels for AC Pakistan",
+      "solar AC Pakistan",
+      "solar system for air conditioner Pakistan",
+      "solar energy air conditioning Pakistan",
+      "net metering Pakistan",
+    ],
+    ctaText: "Check your current electricity bill before going solar",
+    sections: [
+      {
+        paragraphs: [
+          "An air conditioner is the single biggest reason electricity bills spike in Pakistani summers — and it is also the appliance that makes solar energy pay back fastest. Running your AC on solar during daylight hours, even partially, can cut the units drawn from the grid dramatically, which is especially valuable when those units would otherwise push you into a higher tariff slab.",
+        ],
+      },
+      {
+        heading: "How Many Panels Do You Need to Run One AC?",
+        headingLevel: "h2",
+        paragraphs: [
+          "A typical 1-ton inverter AC draws 700–900 watts at average load; a 1.5-ton unit draws about 1,100–1,400 watts. A 330W solar panel in Pakistan typically produces 220–270 Watt-peak of usable power after system losses (wiring, inverter efficiency, temperature derating). Rough panel counts to cover one AC running continuously during peak sun hours:",
+        ],
+        listItems: [
+          "1-ton inverter AC: 4–5 panels of 330W each (roughly a 1.5–1.7 kW array)",
+          "1.5-ton inverter AC: 5–6 panels (roughly a 1.7–2 kW array)",
+          "2-ton inverter AC: 7–8 panels (roughly a 2.3–2.7 kW array)",
+          "1.5-ton conventional (non-inverter) AC: 8–10 panels — the variable-speed difference matters a lot",
+        ],
+      },
+      {
+        heading: "On-Grid vs Off-Grid vs Hybrid — Which System for AC Cooling?",
+        headingLevel: "h2",
+        paragraphs: [
+          "On-grid (grid-tied) systems feed excess solar power back to the national grid under net metering and draw from the grid at night. They are the cheapest option and work well for daytime AC loads, but your AC shuts off during load-shedding since the inverter disconnects for safety. Off-grid systems include batteries large enough to cover nighttime use but cost significantly more. Hybrid systems combine both: solar powers the AC during the day, charges batteries for the evening, and uses the grid as a fallback — this is the configuration most popular with Pakistani households who want cooling all night without relying on the grid.",
+          "For most households in Pakistan, an on-grid system sized to cover daytime AC load plus a small battery backup (2–4 kWh) for evening hours is the sweet spot between cost and comfort.",
+        ],
+      },
+      {
+        heading: "Typical System Sizes and 2026 Cost Estimates",
+        headingLevel: "h2",
+        paragraphs: [
+          "Solar system prices in Pakistan have dropped significantly in 2025–2026. Approximate all-in costs for installed on-grid systems (panels, hybrid inverter, mounting, wiring, net meter application) as of 2026:",
+        ],
+        listItems: [
+          "3 kW system (covers 1 × 1.5-ton AC + basic home load): Rs. 350,000 – 500,000",
+          "5 kW system (covers 2 × 1.5-ton ACs + household load): Rs. 550,000 – 800,000",
+          "8 kW system (heavier home or small commercial): Rs. 850,000 – 1,200,000",
+          "10 kW system (full house + export under net metering): Rs. 1,000,000 – 1,500,000",
+          "Payback period on a grid-tied system: typically 3–5 years depending on current bill size",
+        ],
+      },
+      {
+        heading: "Net Metering: Selling Excess Solar Back to the Grid",
+        headingLevel: "h2",
+        paragraphs: [
+          "Under NEPRA's net metering regulations, any licensed consumer in Pakistan with a system from 1 kW up to 1 MW can apply to their DISCO for a net meter. Your existing postpaid meter is replaced by a bi-directional one that tracks both units you import from the grid and units you export (excess solar). At the end of the month, you pay only the net difference — and if you exported more than you imported, the surplus is carried forward as a credit on your next bill (not paid out as cash).",
+          "Net metering is particularly effective for households with solar systems larger than their daytime load — a 7–10 kW system in summer can export 8–15 units a day, which offsets evening and nighttime grid consumption. The main constraint is DISCO approval, which depends on your local feeder's capacity and is sometimes restricted in areas with grid congestion.",
+        ],
+      },
+      {
+        heading: "Realistic Savings: What to Expect",
+        headingLevel: "h2",
+        paragraphs: [
+          "A household currently consuming 600–800 units a month in summer (mostly from two ACs) and paying Rs. 15,000–25,000 per month can realistically cut that bill to Rs. 2,000–6,000 per month with a 5–7 kW on-grid solar system — a saving of Rs. 10,000–20,000 per month in peak season. At that saving rate, a Rs. 700,000 system pays itself back in 3–4 summers.",
+          "Before investing, pull three months of bills using your reference number on CheckBills.net to understand your true baseline consumption. A solar installer who doesn't ask for your actual consumption data before sizing a system is guessing — your bill history is the only accurate input.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-to-save-electricity-while-using-ac-pakistan",
+    title: "How to Save Electricity While Running an AC",
+    date: "2026-08-03",
+    description:
+      "Practical ways to stay cool in Pakistan's heat without letting your AC destroy your electricity bill — temperature settings, maintenance, scheduling, and insulation tips.",
+    keywords: [
+      "save electricity AC Pakistan",
+      "AC bijli bachana",
+      "air conditioner electricity saving tips Pakistan",
+      "reduce AC bill Pakistan",
+      "how to use AC efficiently Pakistan",
+    ],
+    ctaText: "Check your current bill to see how much your AC is costing",
+    sections: [
+      {
+        paragraphs: [
+          "Air conditioning accounts for up to 70% of a Pakistani household's summer electricity bill. The good news is that most of that consumption can be meaningfully reduced without giving up comfortable cooling — by changing a handful of settings and habits rather than buying new equipment.",
+        ],
+      },
+      {
+        heading: "Set the Thermostat to 26°C, Not 18°C",
+        headingLevel: "h2",
+        paragraphs: [
+          "Every 1°C you raise the thermostat setting reduces AC energy consumption by approximately 3–5%. Setting your AC to 26°C instead of the 18–20°C many households default to saves 20–30% of your AC's power draw — on a unit that was already your biggest power user. At 26°C with a ceiling fan for air movement, a room feels just as comfortable because the fan's wind-chill effect adds 2–3°C of perceived cooling.",
+          "Most modern inverter ACs have an 'economy' or 'sleep' mode that automatically raises the temperature by 0.5–1°C per hour during night use, reducing compressor load while you sleep. Enable it — the temperature change is barely perceptible but the nightly saving compounds across a billing period.",
+        ],
+      },
+      {
+        heading: "Use the Timer to Avoid Running AC All Night",
+        headingLevel: "h2",
+        paragraphs: [
+          "Pre-cool the room to 24°C for 30 minutes before bed, then set the timer to switch the AC off 2–3 hours after you fall asleep. A well-insulated room stays comfortable for several hours after the AC switches off. This alone can eliminate 4–5 hours of nightly AC run-time — roughly 5–7 units a night, or 150–210 units over a month-long billing period, which is often the difference between two tariff slabs.",
+        ],
+      },
+      {
+        heading: "Clean the Filter Every Month",
+        headingLevel: "h2",
+        paragraphs: [
+          "A dirty air filter is one of the most common causes of high AC electricity bills in Pakistan. A clogged filter reduces airflow, forcing the compressor to work harder and longer to achieve the same cooling effect — increasing power consumption by 15–25%. Filter cleaning takes five minutes: slide out the mesh filter, rinse it under a tap, dry it, and slide it back. Do this every three to four weeks during heavy-use season.",
+          "While you have the unit open, check the indoor evaporator coil for dust buildup. If the fins are coated in grey dust, a professional coil-cleaning service (annual or biannual) restores full efficiency. A well-maintained inverter AC performs close to its rated efficiency; a neglected one can perform worse than a basic conventional unit.",
+        ],
+      },
+      {
+        heading: "Block Heat Gain Before It Enters the Room",
+        headingLevel: "h2",
+        paragraphs: [
+          "Your AC removes heat that has already entered the room. Every watt of heat you stop from entering is a watt the compressor never has to remove. The most effective interventions in a Pakistani climate:",
+        ],
+        listItems: [
+          "Heavy curtains or blackout blinds on west and south-facing windows — drawn before midday, they can cut solar heat gain by 40–60%",
+          "White or silver reflective film on glass windows — Rs. 200–600 per sq ft to apply, reduces heat transmission significantly",
+          "Roof insulation or heat-reflective paint on the roof surface — the single biggest source of heat in single-story houses",
+          "Keep doors to uncooled rooms closed — every door left open means the AC is cooling a larger volume of hot air",
+          "Seal gaps around doors and windows — cool air leaking out is equivalent to turning your thermostat down by several degrees",
+        ],
+      },
+      {
+        heading: "Use Fans Alongside the AC — Not Instead Of It",
+        headingLevel: "h2",
+        paragraphs: [
+          "A ceiling fan uses 50–80 watts, a fraction of AC power. Running the fan alongside your AC allows you to raise the thermostat by 2–3°C while maintaining the same perceived comfort, because air movement increases evaporative cooling on the skin. Switch the fan off when you leave the room — fans cool people, not rooms, and a fan left running in an empty room is simply adding heat to the space (the motor converts all electricity to heat).",
+        ],
+      },
+      {
+        heading: "Schedule Heavy Usage Outside the Hottest Hours",
+        headingLevel: "h2",
+        paragraphs: [
+          "The hottest period of a Pakistani summer day is typically 1 PM to 5 PM. Running your AC hard during this window forces it to fight both indoor heat accumulation and radiant heat from the sun at its peak. Pre-cooling rooms before noon — then switching to a higher thermostat setting and closed blinds for the afternoon — reduces peak load substantially. This strategy is particularly effective for bedrooms that are only used at night: cool them down in the evening when outdoor temperature has already started dropping.",
+        ],
+      },
+      {
+        heading: "Check Your Bill Monthly to Track the Difference",
+        headingLevel: "h2",
+        paragraphs: [
+          "The best way to know whether these habits are actually working is to compare units consumed month over month using your reference number on CheckBills.net. If you start applying these tips in August, your September bill should show a measurable drop in units — even if the weather is similar. A consistent 50-unit reduction each month can keep you one slab lower for the entire summer, which multiplies the rupee saving beyond what 50 units alone would suggest.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "inverter-ac-vs-non-inverter-ac-pakistan",
+    title: "Inverter AC vs Non-Inverter AC: Which Saves More?",
+    date: "2026-08-05",
+    description:
+      "A clear comparison of inverter and non-inverter air conditioners for Pakistani homes — power consumption, cost difference, payback period, and which one to buy.",
+    keywords: [
+      "inverter AC vs non-inverter Pakistan",
+      "inverter AC electricity saving Pakistan",
+      "best AC for Pakistan electricity bill",
+      "inverter AC kya hota hai",
+      "AC bijli consumption Pakistan",
+    ],
+    ctaText: "See how much your current AC is adding to your bill",
+    sections: [
+      {
+        paragraphs: [
+          "The inverter vs non-inverter question comes up in every Pakistani household before summer. The short answer: inverter ACs genuinely use 40–60% less electricity than equivalent conventional units under normal usage patterns, and in Pakistan's slab-based tariff system that translates to an even larger rupee saving than the raw unit reduction suggests.",
+        ],
+      },
+      {
+        heading: "How a Non-Inverter AC Works — and Why It Wastes Power",
+        headingLevel: "h2",
+        paragraphs: [
+          "A conventional (non-inverter or 'fixed-speed') AC compressor operates in exactly two states: full-power on, or completely off. It runs at 100% capacity until the room hits the target temperature, then shuts down, then restarts when the temperature rises again. Every start-up cycle draws a surge of power (2–3× the running current for a fraction of a second), and running at full capacity in a partially cooled room is inherently inefficient.",
+          "In a Pakistani summer — where outdoor heat keeps pushing room temperature back up — a non-inverter unit cycles on and off constantly rather than maintaining a comfortable steady state, which wastes energy in each restart.",
+        ],
+      },
+      {
+        heading: "How an Inverter AC Works — and Why It Saves Power",
+        headingLevel: "h2",
+        paragraphs: [
+          "An inverter AC uses a variable-frequency drive to control the compressor motor speed continuously. Instead of slamming to full power and cutting off, the compressor ramps up quickly to cool the room, then slows to a low speed to maintain the temperature with minimal energy. At low speed it draws as little as 200–400 watts — compared to 1,500+ watts at full blast — which is where most of the efficiency comes from: the unit spends the majority of its run-time in that low-power steady state.",
+        ],
+      },
+      {
+        heading: "Real-World Consumption Comparison",
+        headingLevel: "h2",
+        paragraphs: [
+          "Measured under typical Pakistani summer conditions, a 1.5-ton unit running 8 hours a day for 30 days:",
+        ],
+        listItems: [
+          "Non-inverter 1.5-ton AC: 300–420 units per month",
+          "Inverter 1.5-ton AC (3-star): 160–220 units per month",
+          "Inverter 1.5-ton AC (5-star): 130–180 units per month",
+          "Monthly unit saving (inverter vs non-inverter): 120–250 units",
+          "At 300-unit slab rate (~Rs. 30–45/unit): Rs. 3,600–11,250 saved per month per AC",
+        ],
+      },
+      {
+        heading: "Price Difference and Payback Period",
+        headingLevel: "h2",
+        paragraphs: [
+          "Inverter ACs cost Rs. 40,000–80,000 more than equivalent non-inverter models in 2026 market pricing. At a conservative saving of Rs. 5,000–8,000 per month during a 6-month summer season (Rs. 30,000–48,000 per year), the price premium pays back in 1–2 years on a single AC. A household replacing two non-inverter units recovers the premium difference in a single summer in high-usage scenarios.",
+          "Beyond the bill saving, inverter ACs cool rooms faster, run more quietly, and last longer on average — the compressor in a variable-speed unit experiences less mechanical stress than one that constantly starts and stops at full torque.",
+        ],
+      },
+      {
+        heading: "Star Ratings — What They Mean in Pakistan",
+        headingLevel: "h2",
+        paragraphs: [
+          "Pakistan's NEECA (National Energy Efficiency and Conservation Authority) operates an energy-efficiency star-labeling program for air conditioners. A 5-star unit is the most efficient available; a 1-star unit is the minimum standard to sell. The star rating directly reflects how many units of electricity the AC consumes per hour at a standardized test load — buy the highest-star inverter model your budget allows, because the additional cost pays back in the first or second summer.",
+          "When comparing models at a shop, ask for the rated power consumption (watts) at standard test conditions — not just the BTU or ton rating. A 1.5-ton 5-star inverter AC from a reputable brand typically has a power factor and EER (Energy Efficiency Ratio) printed on the energy label.",
+        ],
+      },
+      {
+        heading: "Bottom Line: Should You Switch?",
+        headingLevel: "h2",
+        paragraphs: [
+          "If you currently run a non-inverter AC and your summer bills are Rs. 15,000 or higher per month, replacing it with a 5-star inverter model will almost certainly pay back the purchase price within two years — often in one. If your bills are moderate and you run the AC sparingly, the arithmetic is tighter but still positive within 3–4 years.",
+          "Check your monthly units consumed on CheckBills.net before you shop, and ask the dealer for a unit-consumption comparison between the model you are considering and your existing AC size. That comparison — not marketing claims — tells you the actual saving.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "net-metering-pakistan-guide",
+    title: "Net Metering in Pakistan: How to Sell Solar Back to the Grid",
+    date: "2026-08-07",
+    description:
+      "How Pakistan's net metering system works, who qualifies, how to apply to your DISCO, and whether the export credits make a solar investment financially worthwhile.",
+    keywords: [
+      "net metering Pakistan",
+      "solar net metering DISCO Pakistan",
+      "sell electricity back to grid Pakistan",
+      "NEPRA net metering regulations",
+      "solar export units Pakistan",
+    ],
+    ctaText: "Check your electricity bill to estimate potential solar savings",
+    sections: [
+      {
+        paragraphs: [
+          "Net metering lets a solar system owner draw electricity from the grid when the sun is not shining and feed surplus solar power back to the grid when production exceeds consumption — paying only the net difference on the monthly bill. In Pakistan, the framework is provided by NEPRA's Net Metering Regulations (2015, updated 2022), and every licensed DISCO is required to offer it.",
+        ],
+      },
+      {
+        heading: "Who Can Apply for Net Metering?",
+        headingLevel: "h2",
+        paragraphs: [
+          "Any DISCO consumer in Pakistan with a valid electricity connection can apply for net metering, provided their solar (or other renewable) system meets NEPRA's technical requirements. The eligibility criteria:",
+        ],
+        listItems: [
+          "Minimum system size: 1 kW (residential domestic connections)",
+          "Maximum system size: 1 MW for grid-connected distributed generation",
+          "System type: solar PV, wind, micro-hydel, or biogas — solar PV covers almost all domestic applications",
+          "Inverter must be grid-synchronous and have anti-islanding protection (standard on all reputable brands)",
+          "Existing DISCO connection in good standing — no outstanding dues or unresolved complaints",
+          "System installed by a NEPRA-licensed system installer — required for the technical audit",
+        ],
+      },
+      {
+        heading: "How the Bill Works Under Net Metering",
+        headingLevel: "h2",
+        paragraphs: [
+          "Your bi-directional meter tracks two numbers: import units (drawn from the grid) and export units (fed into the grid from your solar array). At month-end, the DISCO calculates: (import units × your applicable tariff rate) minus (export units × the applicable export rate). You pay only the positive net amount.",
+          "Currently under NEPRA regulations, the export rate is set equal to the consumer's applicable tariff rate — so each unit you export offsets one unit you would have imported at the same cost. If your exports exceed your imports in a given month, the credit is carried forward to the following month's bill. Cash payouts for surplus generation are not currently available under the standard net metering framework — credits carry forward indefinitely but are not refunded.",
+        ],
+      },
+      {
+        heading: "Step-by-Step: How to Apply for a Net Meter",
+        headingLevel: "h2",
+        paragraphs: [
+          "The application process involves both the solar installer and your DISCO:",
+        ],
+        listItems: [
+          "Have a NEPRA-licensed solar installer assess your roof, design the system, and confirm grid-connection feasibility",
+          "Installer submits a Generation License Application on your behalf to NEPRA (for systems above 25 kW; below 25 kW, only DISCO approval is needed)",
+          "Submit the net metering application to your DISCO — most DISCOs have an online ENC/net metering portal",
+          "Required documents: CNIC, existing electricity bill, wiring diagram, inverter specifications, installer license",
+          "DISCO technical team conducts a site visit to assess feeder capacity and approve the grid interconnection",
+          "DISCO approves the application and installs the bi-directional meter (there may be a metering fee)",
+          "System is energized — your first net-metered bill typically arrives 4–6 weeks after energization",
+          "Full process timeline: 4–12 weeks depending on DISCO workload and feeder congestion",
+        ],
+      },
+      {
+        heading: "Common Reasons for Net Metering Delays or Refusals",
+        headingLevel: "h2",
+        paragraphs: [
+          "Not every application is approved immediately, and some are refused. The most frequent issues:",
+        ],
+        listItems: [
+          "Feeder congestion — the local distribution feeder is already at capacity and cannot accept more export; no immediate fix except waiting for feeder upgrade",
+          "Transformer overloaded — local transformer has no headroom; may be resolved by DISCO with a transformer upgrade on a priority basis if multiple consumers apply",
+          "System not installed by a NEPRA-licensed installer — the technical audit will fail",
+          "Inverter not compliant with grid protection requirements — check NEPRA's approved equipment list before purchasing",
+          "Outstanding dues on the existing connection — must be cleared before application",
+        ],
+      },
+      {
+        heading: "Is Net Metering Worth It Financially?",
+        headingLevel: "h2",
+        paragraphs: [
+          "For households with significant daytime loads (businesses, shops, homes occupied during the day, or households with multiple ACs running in summer), net metering dramatically improves solar payback because every unit produced either replaces an expensive grid unit or offsets a future night-time import at equal rate. Systems can pay back in 3–5 years in high-bill scenarios.",
+          "For households with minimal daytime electricity use — where most consumption is in the evening and at night — net metering is less impactful unless you have battery storage. In that case, a hybrid system with battery backup captures daytime production for evening use rather than exporting it, which may be more financially efficient than pure grid export depending on your consumption profile.",
+          "Before applying, calculate your expected monthly export by asking your installer for a production estimate specific to your location, roof orientation, and system size. Compare that estimate to your current bill using CheckBills.net — the maths are straightforward once you have both numbers.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "load-shedding-schedule-pakistan",
+    title: "Load Shedding in Pakistan: How It Works and How to Cope",
+    date: "2026-08-10",
+    description:
+      "A plain-language explanation of how load shedding is scheduled in Pakistan, why it happens, how to find your area's schedule, and practical ways to manage power cuts.",
+    keywords: [
+      "load shedding Pakistan",
+      "bijli band schedule Pakistan",
+      "load shedding schedule 2026",
+      "feeder load shedding Pakistan",
+      "how long load shedding Pakistan",
+      "unscheduled load shedding Pakistan",
+    ],
+    ctaText: "Check your bill for units consumed during load shedding periods",
+    sections: [
+      {
+        paragraphs: [
+          "Load shedding — the scheduled or unscheduled interruption of electricity supply to an area — is a defining feature of electricity supply in Pakistan. Understanding why it happens, how the schedule is decided, and where to find your specific area's timetable helps households and businesses plan around it rather than simply endure it.",
+        ],
+      },
+      {
+        heading: "Why Does Load Shedding Happen?",
+        headingLevel: "h2",
+        paragraphs: [
+          "Load shedding occurs when electricity demand exceeds available supply on the national grid. Pakistan's installed generation capacity theoretically exceeds demand, but the actual available capacity at any given moment depends on fuel availability (for thermal plants), water levels (for hydroelectric plants), and the technical condition of transmission and distribution infrastructure.",
+          "In summer, residential and commercial demand spikes dramatically due to air conditioning — the national grid can swing by 5,000–8,000 MW between winter valleys and summer peaks. When available generation falls short of this peak demand, NTDC (National Transmission and Despatch Company) directs DISCOs to shed load in defined blocks, rotating the outage across different feeders so no single area bears the full brunt.",
+        ],
+      },
+      {
+        heading: "Scheduled vs Unscheduled Load Shedding",
+        headingLevel: "h2",
+        paragraphs: [
+          "Scheduled load shedding is planned and predictable — your DISCO divides its distribution area into blocks (feeders), and each block is disconnected for a set number of hours per day in rotation. The schedule is typically published on the DISCO's website and at SDO offices, and it can change week to week based on national system conditions. During normal periods, domestic feeders in urban areas see 4–8 hours of scheduled shedding; during extreme demand peaks or fuel shortages, it can rise to 12–16 hours.",
+          "Unscheduled load shedding (locally called 'breakdown') is not planned — it results from equipment faults (transformer failure, cable fault, feeder tripping), overloading of local infrastructure, or sudden generation shortfalls not covered by the rotation schedule. Unscheduled outages are harder to predict and typically have no fixed duration.",
+        ],
+      },
+      {
+        heading: "How to Find Your Area's Load Shedding Schedule",
+        headingLevel: "h2",
+        paragraphs: [
+          "Each DISCO publishes its load-shedding schedule on its official website. To find your specific schedule:",
+        ],
+        listItems: [
+          "Visit your DISCO's official website — search for 'load shedding schedule' or the Urdu equivalent on the site",
+          "Look up your feeder name or reference number (printed on your electricity bill) — schedules are typically organized by feeder code, not by street address",
+          "Some DISCOs have SMS services — send your reference number to a designated short code to get your schedule",
+          "Local Facebook groups and WhatsApp communities for your neighborhood are often the fastest real-time source for unscheduled outage updates",
+          "Contact your DISCO helpline and provide your reference number to ask for your feeder's current schedule",
+        ],
+      },
+      {
+        heading: "Practical Ways to Manage Load Shedding",
+        headingLevel: "h2",
+        paragraphs: [
+          "Knowing your schedule allows you to shift heavy appliance use to supply hours. Beyond scheduling:",
+        ],
+        listItems: [
+          "Pre-cool rooms before scheduled outages — a well-insulated room stays comfortable for 1–2 hours after AC switches off",
+          "Run washing machines, irons, and water pumps during supply hours so chores are complete before the cut",
+          "Charge UPS batteries fully during supply hours — a well-maintained UPS can cover fans and lights for 2–4 hours",
+          "Charge phones, laptops, and power banks at the start of supply time rather than the end",
+          "Install a timer on the water storage pump so it refills the overhead tank as soon as electricity comes back",
+        ],
+      },
+      {
+        heading: "Does Load Shedding Affect Your Electricity Bill?",
+        headingLevel: "h2",
+        paragraphs: [
+          "You are billed only for units actually consumed — load shedding hours mean zero consumption, which does reduce your bill compared to continuous supply. However, many households compensate for outage hours by running heavier loads when electricity returns (running everything at once, rapid AC cooling), which partially negates the saving. Consistent appliance scheduling — rather than an all-at-once restart — captures more of the actual consumption saving that outage hours represent.",
+          "Check your monthly units on CheckBills.net. If your consumption is higher in months with heavy outages than in months with stable supply (which does occasionally happen due to the all-on-at-once effect), the scheduling approach above can make a real difference.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "protected-consumer-status-electricity-pakistan",
+    title: "Protected Consumer Status: How to Qualify and Keep It",
+    date: "2026-08-12",
+    description:
+      "Pakistan's protected electricity tariff gives low-consumption households lower per-unit rates and FPA exemptions. Here is exactly how to qualify, what you get, and what breaks it.",
+    keywords: [
+      "protected consumer electricity Pakistan",
+      "lifeline tariff Pakistan electricity",
+      "A-1 protected unprotected Pakistan",
+      "low income electricity tariff Pakistan",
+      "FPA exempt Pakistan electricity",
+    ],
+    ctaText: "Check your bill to see which tariff category you're in",
+    sections: [
+      {
+        paragraphs: [
+          "Pakistan's domestic electricity tariff (A-1) has two sub-categories: protected and unprotected. Protected consumers pay lower per-unit rates and receive some exemptions from Fuel Price Adjustment (FPA) charges. Qualifying and maintaining protected status requires consistently low monthly consumption — and understanding exactly how the rules work prevents accidental loss of the benefit.",
+        ],
+      },
+      {
+        heading: "What Is a Protected Consumer?",
+        headingLevel: "h2",
+        paragraphs: [
+          "Under NEPRA's tariff structure, a residential consumer (A-1 category) qualifies as 'protected' when their monthly electricity consumption stays at or below 200 units in each of the six most recently assessed billing months. Protected consumers are billed under the A-1(01) sub-category; everyone else falls under A-1(02) — the unprotected tier with higher per-unit rates across all slabs.",
+          "The designation is intended to provide a meaningful subsidy to low-income households who depend on electricity for basic lighting, fans, and minimal appliances. The government absorbs part of the generation cost for protected consumers through cross-subsidy mechanisms funded by higher-usage and commercial consumers.",
+        ],
+      },
+      {
+        heading: "What Benefits Does Protected Status Give You?",
+        headingLevel: "h2",
+        paragraphs: [
+          "The financial difference between protected and unprotected status is substantial for low-consumption households. Key benefits under A-1(01) protected status:",
+        ],
+        listItems: [
+          "Lower per-unit energy charges at every consumption slab compared to A-1(02) rates",
+          "FPA (Fuel Price Adjustment) exemption on the first 50 units — protected consumers do not pay the monthly fuel surcharge on their initial consumption block",
+          "Reduced GST impact because the base energy charge (on which GST is calculated) is lower",
+          "Fixed charges (meter rent, minimum charges) may also be lower under the protected category in some DISCO billing systems",
+        ],
+      },
+      {
+        heading: "How to Qualify and What 'Six Months' Means",
+        headingLevel: "h2",
+        paragraphs: [
+          "The 200-unit threshold must be met in every one of the previous six billing months — not on average, but in each individual month. A single month where you exceed 200 units in the six-month lookback window removes your protected status for the following billing period. This is assessed automatically from your PITC billing history.",
+          "If you currently have unprotected status and want to regain the protected tariff, you must maintain consumption below 200 units for six consecutive months without a single breach. There is no application form — the reclassification happens automatically in the billing system once the condition is met.",
+        ],
+      },
+      {
+        heading: "What Breaks Protected Status?",
+        headingLevel: "h2",
+        paragraphs: [
+          "Any month where your billed consumption exceeds 200 units removes the six-month window from being entirely under 200, triggering a shift to unprotected A-1(02) rates. Common reasons households lose protected status:",
+        ],
+        listItems: [
+          "Running an AC even occasionally during hot months — a single 1-ton AC can add 80–150 units in a month",
+          "A large family gathering or guests staying over with heavier appliance use",
+          "An estimated (not actual meter-read) bill where the estimated units are inflated — worth checking and disputing with your DISCO if inaccurate",
+          "A meter correction or backdated adjustment that artificially inflates one month's billed units",
+          "A refrigerator or water pump failing and running continuously before being noticed",
+        ],
+      },
+      {
+        heading: "Is It Worth Staying Under 200 Units?",
+        headingLevel: "h2",
+        paragraphs: [
+          "For households genuinely consuming in the 150–200 unit range, staying under the threshold is almost always worth the discipline. The protected rate difference across six months of billing can amount to several thousand rupees annually — a meaningful saving for a household already managing consumption carefully.",
+          "For households where summer AC use is non-negotiable and consumption routinely reaches 300–500 units, protected status is effectively out of reach during the hot season. In that case, the investment in an inverter AC and better insulation is a more productive focus than trying to maintain protected status through AC restriction.",
+          "Pull your last six bills using your reference number on CheckBills.net and check the tariff code printed on each one. If it shows A-1(01) you are protected; A-1(02) means unprotected. If you have been close to 200 units for several months, a targeted reduction effort in the next billing cycle could restore the protected category.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "calculate-electricity-bill-yourself-pakistan",
+    title: "How to Calculate Your Electricity Bill Yourself",
+    date: "2026-08-15",
+    description:
+      "A step-by-step guide to manually calculating your Pakistani electricity bill — units, slab rates, FPA, GST, and surcharges — so you can verify your bill before paying.",
+    keywords: [
+      "calculate electricity bill Pakistan",
+      "bijli bill manual calculation",
+      "electricity bill formula Pakistan",
+      "how is electricity bill calculated Pakistan",
+      "verify electricity bill Pakistan",
+    ],
+    ctaText: "Check your official bill online and verify your manual calculation",
+    sections: [
+      {
+        paragraphs: [
+          "Most Pakistani consumers simply pay whatever is printed on the bill without checking whether the calculation is correct. But with a few numbers and the current tariff schedule, you can verify the key line items yourself in under ten minutes — and catch errors before they become arrears disputes.",
+        ],
+      },
+      {
+        heading: "Step 1: Find Your Units Consumed",
+        headingLevel: "h2",
+        paragraphs: [
+          "Units consumed is the starting point for every calculation. On your bill it is listed as the difference between the current meter reading and the previous reading. One unit = 1 kWh (kilowatt-hour). If your current reading is 4,580 and the previous was 4,330, you consumed 250 units this month.",
+          "To double-check, read your physical meter today and subtract the 'previous reading' on your bill. The result should approximate your consumed units so far this billing period (not a perfect match since the billing cycle ended on the meter-read date, not today, but a large mismatch warrants a call to your DISCO).",
+        ],
+      },
+      {
+        heading: "Step 2: Identify Your Tariff Category",
+        headingLevel: "h2",
+        paragraphs: [
+          "Your tariff category is printed on the bill — most households are A-1(01) (domestic protected) or A-1(02) (domestic unprotected). The category determines which slab rates apply to your units. NEPRA publishes the current applicable rates for each category on its website (nepra.org.pk) under tariff determinations — always use the most current published rates since these are revised periodically.",
+        ],
+      },
+      {
+        heading: "Step 3: Apply the Slab Rates to Your Units",
+        headingLevel: "h2",
+        paragraphs: [
+          "Pakistan's domestic tariff applies progressively — each slab has its own per-unit rate. For a consumer using 250 units in a month under A-1(02) unprotected rates (using illustrative 2026 rate bands):",
+        ],
+        listItems: [
+          "Units 1–100: charged at the lowest slab rate (e.g., Rs. 10.50/unit) → Rs. 1,050",
+          "Units 101–200: charged at the next slab rate (e.g., Rs. 17.50/unit) → Rs. 1,750",
+          "Units 201–250: charged at the 201–300 slab rate (e.g., Rs. 26.00/unit) → Rs. 1,300",
+          "Total energy charges: Rs. 1,050 + Rs. 1,750 + Rs. 1,300 = Rs. 4,100",
+          "Note: use the actual NEPRA-published rates for your category; the figures above are illustrative",
+        ],
+      },
+      {
+        heading: "Step 4: Add FPA (Fuel Price Adjustment)",
+        headingLevel: "h2",
+        paragraphs: [
+          "FPA is a per-unit monthly surcharge approved by NEPRA. Each month's FPA rate is announced and published (usually in PKR per kWh). Multiply the FPA rate by your total units consumed. If the FPA rate is Rs. 2.80/unit and you consumed 250 units: FPA = 250 × Rs. 2.80 = Rs. 700. Protected consumers (A-1(01)) are generally exempt from FPA on the first 50 units.",
+        ],
+      },
+      {
+        heading: "Step 5: Add Fixed Charges and Surcharges",
+        headingLevel: "h2",
+        paragraphs: [
+          "On top of energy charges and FPA, several fixed and percentage-based items appear on every Pakistani electricity bill:",
+        ],
+        listItems: [
+          "Meter rent: a small fixed monthly fee (typically Rs. 15–35 depending on meter type)",
+          "GST (General Sales Tax): a percentage of energy charges + FPA (rate set by the federal government)",
+          "Electricity Duty: a provincial levy, percentage of energy charges",
+          "PTV Fee: a flat per-month fee (currently Rs. 35 for domestic consumers)",
+          "Financing Cost (FC) Surcharge: per-unit charge (multiply by your units consumed)",
+          "Tariff Rationalization (TR) Surcharge: per-unit charge (multiply by your units)",
+          "Late Payment Surcharge (LPS): a percentage applied if you pay after the due date (avoid this)",
+        ],
+      },
+      {
+        heading: "Step 6: Total It Up and Compare",
+        headingLevel: "h2",
+        paragraphs: [
+          "Add all components: energy charges + FPA + meter rent + GST + electricity duty + PTV fee + FC surcharge + TR surcharge = your expected bill total. Compare this with the amount on your actual bill from CheckBills.net. A discrepancy of a few rupees is normal (rounding, tiny fixed charges); a discrepancy of hundreds of rupees warrants a closer look at each line item and possibly a call to your DISCO.",
+          "The most common source of errors is FPA applied to units that should be FPA-exempt (protected consumers' first 50 units), slab-rate miscoding (wrong tariff category), and estimated readings that are higher than actual usage. Having the calculation in hand gives you a concrete basis for a complaint if something does not add up.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "winter-electricity-saving-tips-pakistan",
+    title: "Winter Electricity Saving Tips for Pakistan",
+    date: "2026-08-18",
+    description:
+      "How to cut your electricity bill in winter — geyser habits, heater efficiency, lighting, and the reasons winter bills can still be high in Pakistan.",
+    keywords: [
+      "winter electricity saving Pakistan",
+      "geyser bijli saving Pakistan",
+      "electric heater electricity Pakistan",
+      "winter bijli bill reduce",
+      "electricity tips winter Pakistan",
+    ],
+    ctaText: "Check your winter electricity bill to find where units are going",
+    sections: [
+      {
+        paragraphs: [
+          "Summer gets all the attention because of ACs, but winter electricity bills can be significantly high in Pakistani households too — mostly from electric geysers, room heaters, and longer lighting hours. Unlike summer, where a single appliance (the AC) dominates, winter usage is spread across several appliances that are easy to overlook individually but add up together.",
+        ],
+      },
+      {
+        heading: "The Geyser Is the Winter AC",
+        headingLevel: "h2",
+        paragraphs: [
+          "An electric water heater (geyser) is typically the largest electricity consumer in a Pakistani winter household, just as the AC is in summer. A standard 25-litre geyser has a heating element of 2,000–3,000 watts. Left on thermostat mode continuously, it cycles on and off all day to maintain water temperature — often consuming 4–8 units daily even when hot water is barely used.",
+          "The most effective change is to install a mechanical timer on the geyser circuit (cost: Rs. 500–1,500). Set it to switch the geyser on 30 minutes before your morning routine and again in the evening before the second use window. Heating a tank once or twice a day and switching it off in between saves 40–60% of geyser electricity compared to leaving it on thermostat control all day.",
+        ],
+      },
+      {
+        heading: "Electric Heaters — High Watts, High Bills",
+        headingLevel: "h2",
+        paragraphs: [
+          "Oil-filled radiators, fan heaters, and rod heaters convert electricity to heat at 100% efficiency — there is no way to make them more efficient, only to run them less. A 2,000W heater running 4 hours a day consumes 8 units daily, or 240 units a month from that appliance alone. Compare that with your total winter consumption and you will see how much a single room heater contributes.",
+          "Practical strategies to reduce heater use without being cold:",
+        ],
+        listItems: [
+          "Heat the room you are in, not the whole house — close doors between rooms",
+          "Use a smaller heater (1,000W vs 2,000W) for smaller rooms and set a timer rather than running it continuously",
+          "Add a door draft stopper (Rs. 200–500) — cheap and keeps the heated air in",
+          "Layer clothing indoors — raising your comfort threshold by 2–3°C is the cheapest possible energy saving",
+          "Use thick curtains at night — windows lose heat rapidly; heavy curtains trap warmth",
+          "Position the heater so it circulates warm air across the room rather than directing it at the ceiling",
+        ],
+      },
+      {
+        heading: "Lighting Hours Are Longer in Winter",
+        headingLevel: "h2",
+        paragraphs: [
+          "Winter days in Pakistan are shorter — sunrise comes later and sunset arrives earlier, meaning household lighting runs for more hours each day. If you still have CFL or incandescent bulbs anywhere in the house, winter is the time when switching to LEDs makes the most immediate difference. A 9W LED replacing a 60W incandescent saves 51W per hour — across five light fixtures running 6 hours a day, that is over 9 units a month from lighting alone.",
+        ],
+      },
+      {
+        heading: "Refrigerator and Freezer Run More Efficiently in Winter",
+        headingLevel: "h2",
+        paragraphs: [
+          "One piece of good news: your refrigerator and freezer actually run more efficiently in winter. When ambient temperature is lower, the compressor cycles less frequently to maintain internal temperature, consuming 20–30% fewer units than in summer. This partially offsets increased geyser and heater consumption, which is one reason winter bills are lower than summer even though geyser and heater loads are active.",
+        ],
+      },
+      {
+        heading: "Don't Forget UPS Batteries",
+        headingLevel: "h2",
+        paragraphs: [
+          "A UPS left constantly on charge draws trickle current even when fully charged, and in winter with longer load-shedding schedules in some areas, UPS systems can cycle heavily. Check that your UPS is properly calibrated and not overcharging — a battery left on trickle indefinitely wastes a small but consistent amount of electricity and degrades the battery faster. If your UPS is more than 3–4 years old and the battery no longer holds charge for its rated duration, replacing the battery (rather than leaving a degraded battery drawing power to stay 'charged') often saves both electricity and the future cost of a full UPS replacement.",
+          "Track your winter units monthly on CheckBills.net and compare them to the previous winter. If units are creeping up despite similar habits, a faulty geyser thermostat or an aging, leaky refrigerator seal is often the culprit.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "wapda-vs-disco-what-is-the-difference",
+    title: "WAPDA vs DISCO: Why Your Bill Does Not Come from WAPDA",
+    date: "2026-08-20",
+    description:
+      "Many Pakistanis call every electricity company 'WAPDA' — but WAPDA has not billed residential consumers in over two decades. Here is who actually sends your bill and why it matters.",
+    keywords: [
+      "WAPDA vs DISCO Pakistan",
+      "WAPDA bill check",
+      "who sends electricity bill Pakistan",
+      "NEPRA WAPDA DISCO difference",
+      "electricity companies Pakistan structure",
+    ],
+    ctaText: "Check your bill and identify your actual DISCO",
+    sections: [
+      {
+        paragraphs: [
+          "In everyday conversation in Pakistan, almost everyone refers to their electricity company as 'WAPDA' — asking for a 'WAPDA bill' or calling the powerline workers 'WAPDA wale.' But the organization that actually sends your electricity bill, manages your meter, and answers your complaint calls has not been WAPDA for over two decades. Understanding the current structure helps you contact the right institution when problems arise.",
+        ],
+      },
+      {
+        heading: "What WAPDA Actually Does Today",
+        headingLevel: "h2",
+        paragraphs: [
+          "WAPDA (Water and Power Development Authority) was originally responsible for both water resource development and electricity generation and distribution across Pakistan. In the late 1990s and early 2000s, Pakistan restructured its power sector under an IMF and World Bank-guided privatization program. WAPDA's electricity functions were unbundled into separate companies.",
+          "Today, WAPDA retains responsibility for water resource development and hydroelectric generation — it still operates large hydropower stations like Tarbela and Mangla. It is no longer involved in electricity distribution or billing for residential and commercial consumers.",
+        ],
+      },
+      {
+        heading: "Who Sends Your Electricity Bill — The DISCOs",
+        headingLevel: "h2",
+        paragraphs: [
+          "Distribution was handed to eleven separate Distribution Companies (DISCOs), each covering a specific geographic area. These are the companies that actually send your monthly bill, manage the meters, handle complaints, and disconnect or reconnect supply. The eleven DISCOs and their areas:",
+        ],
+        listItems: [
+          "MEPCO — Multan Electric Power Company: South Punjab",
+          "LESCO — Lahore Electric Supply Company: Lahore division",
+          "FESCO — Faisalabad Electric Supply Company: Faisalabad and central Punjab",
+          "GEPCO — Gujranwala Electric Power Company: Gujranwala, Sialkot, Gujrat regions",
+          "IESCO — Islamabad Electric Supply Company: Islamabad and Rawalpindi",
+          "PESCO — Peshawar Electric Supply Company: Khyber Pakhtunkhwa",
+          "HESCO — Hyderabad Electric Supply Company: Interior Sindh (Hyderabad, Mirpurkhas)",
+          "SEPCO — Sukkur Electric Power Company: Upper Sindh (Sukkur, Larkana, Nawabshah)",
+          "QESCO — Quetta Electric Supply Company: Balochistan",
+          "TESCO — Tribal Electric Supply Company: Former FATA areas",
+          "HAZECO — Hazara Electric Supply Company: Hazara division, KP",
+        ],
+      },
+      {
+        heading: "NTDC — The Transmission Backbone",
+        headingLevel: "h2",
+        paragraphs: [
+          "Between generation and the DISCOs sits NTDC (National Transmission and Despatch Company), which operates Pakistan's high-voltage transmission grid (220kV, 132kV, 66kV lines). NTDC buys bulk power from generators through CPPA-G and delivers it to the DISCOs' grid stations. Consumers never interact directly with NTDC — its role is entirely in the background of your electricity supply.",
+        ],
+      },
+      {
+        heading: "NEPRA — The Regulator",
+        headingLevel: "h2",
+        paragraphs: [
+          "NEPRA (National Electric Power Regulatory Authority) is the independent regulatory body that sets tariffs, monitors service quality, and handles consumer grievances that DISCOs fail to resolve. NEPRA does not generate, transmit, or distribute electricity — it regulates the entire chain. If your DISCO refuses to correct a billing error and your internal complaint stalls, NEPRA is the escalation authority, not a different DISCO or WAPDA.",
+        ],
+      },
+      {
+        heading: "Why This Matters Practically",
+        headingLevel: "h2",
+        paragraphs: [
+          "When you search for 'WAPDA bill check', 'WAPDA helpline', or 'WAPDA complaint', you are looking for your DISCO, not WAPDA. Contacting WAPDA directly for a billing dispute or a load-shedding complaint is unproductive — they have no jurisdiction over residential electricity distribution. Always identify your DISCO first (it is printed on your electricity bill) and contact that organization's helpline or office.",
+          "Your electricity bill always shows the DISCO name and logo at the top. The reference number used to check the bill online works across all DISCOs because PITC (Power Information Technology Company) is the centralized billing IT platform shared by all eleven distribution companies. CheckBills.net queries this same PITC system, so your reference number works regardless of which DISCO you are under.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "generator-vs-ups-vs-solar-pakistan",
+    title: "Generator vs UPS vs Solar: Which Is Right for Your Home?",
+    date: "2026-08-22",
+    description:
+      "A practical cost and performance comparison of diesel generators, battery UPS systems, and solar inverters for dealing with load shedding in Pakistan.",
+    keywords: [
+      "generator vs UPS vs solar Pakistan",
+      "load shedding solution Pakistan",
+      "diesel generator vs solar Pakistan",
+      "UPS system Pakistan home",
+      "solar inverter vs generator Pakistan",
+    ],
+    ctaText: "Check your electricity bill to see how much grid power you currently use",
+    sections: [
+      {
+        paragraphs: [
+          "Dealing with load shedding in Pakistan means every household eventually makes a choice between three main backup options: a diesel or petrol generator, a battery-based UPS, or a solar inverter system (with or without batteries). Each has genuine advantages and serious drawbacks — and the right choice depends on how long your outages last, what you need to power, and your budget for upfront cost versus ongoing fuel expenses.",
+        ],
+      },
+      {
+        heading: "Diesel / Petrol Generators",
+        headingLevel: "h2",
+        paragraphs: [
+          "Generators provide the most power for the lowest upfront cost. A 3 kVA generator (enough for fans, lights, and a small refrigerator) costs Rs. 60,000–100,000 new; a 7.5 kVA unit that can handle an AC costs Rs. 150,000–250,000. They start immediately during an outage and can run as long as you have fuel.",
+          "The real cost is ongoing: a 3 kVA generator burns 1–1.5 litres of petrol per hour, at 2026 fuel prices that is Rs. 350–525 per hour of operation. At 6 hours of daily load shedding, that is Rs. 63,000–95,000 per month in fuel — often more than the electricity bill you were trying to avoid. Add noise, exhaust fumes, maintenance, and the physical effort of starting and refueling, and generators are best treated as a backup-of-last-resort rather than a primary load-shedding solution.",
+        ],
+      },
+      {
+        heading: "Battery UPS Systems",
+        headingLevel: "h2",
+        paragraphs: [
+          "A conventional battery UPS (tubular acid battery + inverter) is the most popular load-shedding solution in Pakistani homes. A mid-range setup (1,000VA inverter + 2 × 185Ah batteries) costs Rs. 60,000–100,000 all-in and can power 3–4 fans and 6–8 LED lights for 4–6 hours per charge cycle. A larger system (2,000VA + 4 batteries) extends that to 8+ hours and can include a TV and small appliances.",
+          "UPS systems run silently, start instantly, and have no fuel cost — the energy stored comes from the grid during supply hours. The ongoing cost is electricity to charge the batteries (which adds 15–25% to your grid units consumed, since charging is not 100% efficient) and battery replacement every 2–4 years (Rs. 15,000–30,000 per battery set). They cannot run an AC on standard battery configurations — you would need a very large and expensive battery bank.",
+        ],
+      },
+      {
+        heading: "Solar Inverter Systems (With Battery or Grid-Tied)",
+        headingLevel: "h2",
+        paragraphs: [
+          "A hybrid solar system combines solar panels, a battery bank, and a grid connection into one unit. During the day, solar power runs your loads and charges the batteries; at night and during load shedding, the batteries discharge. Unlike a generator, the fuel is free once installed. Unlike a basic UPS, a solar hybrid can be sized to run an AC.",
+          "A 3 kW hybrid system (9 panels + hybrid inverter + 10 kWh lithium battery bank) costs Rs. 500,000–800,000 installed. It can run a 1-ton AC during sunlight hours, cover fans and lights from the battery for 6–8 evening hours, and still export surplus to the grid under net metering. Payback on a system this size for a household currently spending Rs. 15,000+/month on bills is typically 4–6 years — after which the electricity is essentially free for the 20-25 year panel lifetime.",
+        ],
+      },
+      {
+        heading: "Side-by-Side Comparison",
+        headingLevel: "h2",
+        paragraphs: ["How the three options compare on the factors that matter most for a typical Pakistani household:"],
+        listItems: [
+          "Upfront cost: Generator (lowest) < UPS (medium) < Solar hybrid (highest)",
+          "Monthly running cost: Solar (near zero) < UPS (small charge electricity cost) < Generator (very high fuel)",
+          "Noise: Solar (silent) = UPS (silent) vs Generator (loud — neighbour-unfriendly)",
+          "Can run AC: Generator (yes) | UPS (no, without huge battery bank) | Solar hybrid (yes, during day)",
+          "Works during grid outage at night: Generator (yes) | UPS (yes, for hours) | Solar+battery (yes)",
+          "Payback period: Generator (never — ongoing cost) | UPS (2–4 years via bill offset) | Solar (4–7 years)",
+          "10-year total cost of ownership: Generator (far highest) | UPS (moderate) | Solar (lowest for high-bill households)",
+        ],
+      },
+      {
+        heading: "Which Should You Choose?",
+        headingLevel: "h2",
+        paragraphs: [
+          "If you have short (2–4 hour) daily outages and want a silent, low-maintenance solution for basic loads (fans, lights, TV), a mid-range UPS is the most cost-effective choice. If your outages are longer and you need AC coverage, a hybrid solar system — sized to your actual consumption — is the financially superior choice over any multi-year horizon, especially at current electricity tariff levels.",
+          "Avoid buying a diesel generator as your primary solution unless your needs are very high power over very long or unpredictable outages (rural areas, businesses with 12+ hour cuts) and solar is not financially feasible yet. The fuel cost will exceed your electricity bill within months. Check your current monthly bill on CheckBills.net to get the consumption baseline your backup system needs to cover — it is the critical input for any sizing decision.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

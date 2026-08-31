@@ -47,17 +47,19 @@ NEXT_PUBLIC_SITE_URL=https://checkbills.net
 used before DNS cuts over. Canonical URLs, hreflang alternates, the sitemap and every JSON-LD `@id`
 are derived from it — a mismatch produces canonicals pointing at a host that does not serve the page.
 
-There is no analytics, advertising or site-verification variable. That is intentional; see below.
+There is no advertising or site-verification variable. GA4 (`G-4RFCWLKSFF`) is wired directly into
+`app/layout.tsx` and is a property dedicated to checkbills.net — see below for why it must stay
+that way.
 
 ## Keeping this site separate from checkbills.pk
 
 The two sites target the same keywords with the same URL structure. Several things were done here
 specifically so they do not read as one operation, and they are easy to undo by accident:
 
-- **No shared analytics or ad identifiers.** No GA property, no AdSense publisher ID, no Tag
-  Manager container, no `ads.txt`. A shared measurement ID or publisher ID is the single most
-  direct link between two domains. If you add analytics later, use a separate property — and
-  prefer something that is not tied to the same account as the other site.
+- **No shared analytics or ad identifiers.** GA4 property `G-4RFCWLKSFF` is dedicated to
+  checkbills.net — do not reuse it on checkbills.pk or point it at the same GA account as that
+  site. No AdSense publisher ID, no Tag Manager container, no `ads.txt`. A shared measurement ID
+  or publisher ID is the single most direct link between two domains.
 - **No shared verification files.** `google*.html`, `BingSiteAuth.xml` and the IndexNow key from
   the .pk project were deliberately not copied. Generate fresh ones for this domain.
 - **No shared images.** Every illustration is generated locally by `scripts/make-art.mjs`, and
@@ -86,7 +88,8 @@ filtering — see `CONTENT-REWRITE-STATUS.md` for what has been done and what is
 - [ ] `NEXT_PUBLIC_SITE_URL` set, and `curl -sI https://checkbills.net` returns 200
 - [ ] `/sitemap.xml` returns 200 with `application/xml` and lists checkbills.net URLs
 - [ ] `/robots.txt` points at `https://checkbills.net/sitemap.xml`
-- [ ] View source on the home page: no `googletagmanager`, `googlesyndication`, `adsbygoogle`
+- [ ] View source on the home page: `googletagmanager` loads `G-4RFCWLKSFF` only — no
+      `googlesyndication`, `adsbygoogle`, or any other site's measurement ID
 - [ ] A bill lookup completes end to end against a real reference number
 - [ ] Fresh Search Console + Bing verification, under an account not shared with checkbills.pk
 - [ ] `/manifest.webmanifest` and the favicon resolve

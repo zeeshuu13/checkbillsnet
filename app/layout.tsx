@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { IBM_Plex_Sans, Space_Grotesk, Noto_Nastaliq_Urdu } from "next/font/google";
 import { sitePublisherKeywords } from "@/lib/seo/siteKeywords";
 import { buildAlternates } from "@/lib/seo/hreflang";
@@ -147,7 +148,21 @@ export default function RootLayout({
         {/* dns-prefetch is enough — the connection is only opened when the user submits the form */}
         <link rel="dns-prefetch" href="https://bill.pitc.com.pk" />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-4RFCWLKSFF"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-4RFCWLKSFF');
+          `}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }
