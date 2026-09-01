@@ -3,6 +3,7 @@ import { UrduSngplLanding } from "@/components/gas/UrduSngplLanding";
 import { UrduSngplSeoContent, SNGPL_FAQ_ITEMS_UR } from "@/components/gas/UrduSngplSeoContent";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 
 const base = getSiteUrl();
 const PATH = "/ur/sngpl-bill-check";
@@ -42,13 +43,7 @@ export const metadata: Metadata = {
   title,
   description,
   keywords: PAGE_KEYWORDS,
-  alternates: {
-    canonical: `${base}${PATH}`,
-    languages: {
-      en: `${base}/sngpl-bill-check`,
-      ur: `${base}${PATH}`,
-    },
-  },
+  alternates: buildAlternates({ englishPath: "/sngpl-bill-check", isUrduPrimary: true }),
   openGraph: {
     title,
     description,

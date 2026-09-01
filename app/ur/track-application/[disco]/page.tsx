@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 import { ENC_COMPANIES, getEncCompanyById, encTrackLedeUr } from "@/lib/data/encServices";
 import TrackApplicationClient from "@/components/enc/TrackApplicationClient";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
@@ -26,13 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: desc,
-    alternates: {
-      canonical: `${getSiteUrl()}/ur/${disco}-track-application`,
-      languages: {
-        ur: `${getSiteUrl()}/ur/${disco}-track-application`,
-        en: `${getSiteUrl()}/${disco}-track-application`,
-      },
-    },
+    alternates: buildAlternates({ englishPath: `/${disco}-track-application`, isUrduPrimary: true }),
     openGraph: {
       images: ogImages(),
       title,
@@ -68,6 +64,13 @@ export default async function UrduTrackDiscoPage({ params }: Props) {
   return (
     <>
       <FaqJsonLd faqs={faqs} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "ہوم", path: "/ur" },
+          { name: "بجلی خدمات", path: "/ur/enc-services" },
+          { name: `${company.urduAcronym} ٹریکنگ`, path: `/ur/${disco}-track-application` },
+        ]}
+      />
 
       <div style={{ padding: ".75rem 1.5rem", background: "var(--bg-alt)", borderBottom: "1px solid var(--border-2)", fontSize: ".82rem", color: "var(--text-3)", display: "flex", gap: ".5rem", flexWrap: "wrap", direction: "rtl" }}>
         <Link href="/ur" style={{ color: "var(--accent)" }}>ہوم</Link>

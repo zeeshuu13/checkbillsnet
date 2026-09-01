@@ -7,18 +7,13 @@ import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { WebPageJsonLd } from "@/components/seo/WebPageJsonLd";
 import { WebSiteJsonLd } from "@/components/seo/WebSiteJsonLd";
 import { ogImages, twitterImages } from "@/lib/seo/ogTwitter";
+import { buildAlternates } from "@/lib/seo/hreflang";
 
 export const metadata: Metadata = {
   title: UR.homeTitle,
   description: UR.homeDesc,
   other: { publisher: "CheckBills.net" },
-  alternates: {
-    canonical: "https://checkbills.net/ur",
-    languages: {
-      en: "https://checkbills.net",
-      ur: "https://checkbills.net/ur",
-    },
-  },
+  alternates: buildAlternates({ englishPath: "", isUrduPrimary: true }),
   openGraph: {
       images: ogImages(),
     title: UR.homeTitle,

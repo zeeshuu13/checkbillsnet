@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Noto_Nastaliq_Urdu } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { HtmlLangSync } from "@/components/layout/HtmlLangSync";
+import { buildAlternates } from "@/lib/seo/hreflang";
 import "./ur.css";
 
 const urdu = Noto_Nastaliq_Urdu({
@@ -21,13 +23,7 @@ export const metadata: Metadata = {
   },
   description:
     "پاکستان میں MEPCO، LESCO، FESCO اور تمام ڈسکوز کے بجلی کے بل آن لائن چیک کریں۔ مفت، تیز، لاگ ان کی ضرورت نہیں۔",
-  alternates: {
-    canonical: "https://checkbills.net/ur",
-    languages: {
-      en: "https://checkbills.net",
-      ur: "https://checkbills.net/ur",
-    },
-  },
+  alternates: buildAlternates({ englishPath: "", isUrduPrimary: true }),
 };
 
 export default function UrduLayout({
@@ -37,6 +33,7 @@ export default function UrduLayout({
 }) {
   return (
     <SiteShell>
+      <HtmlLangSync lang="ur" dir="rtl" />
       <div
         dir="rtl"
         lang="ur"

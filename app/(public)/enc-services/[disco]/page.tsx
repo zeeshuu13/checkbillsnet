@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 import { ENC_COMPANIES, getEncCompanyById, encHubLede } from "@/lib/data/encServices";
 import { DISCOS } from "@/lib/data/discos";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
@@ -28,13 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: desc,
-    alternates: {
-      canonical: `${getSiteUrl()}/enc-services/${disco}`,
-      languages: {
-        en: `${getSiteUrl()}/enc-services/${disco}`,
-        ur: `${getSiteUrl()}/ur/enc-services/${disco}`,
-      },
-    },
+    alternates: buildAlternates({ englishPath: `/enc-services/${disco}` }),
     openGraph: {
       images: ogImages(),
       title,
@@ -150,7 +146,8 @@ export default async function EncCompanyHubPage({ params }: Props) {
   return (
     <>
       {/* Breadcrumb */}
-      <div
+      <nav
+        aria-label="Breadcrumb"
         style={{
           padding: ".75rem 1.5rem",
           background: "var(--bg-alt)",
@@ -160,14 +157,17 @@ export default async function EncCompanyHubPage({ params }: Props) {
           display: "flex",
           gap: ".5rem",
           flexWrap: "wrap",
+          alignItems: "center",
         }}
       >
+        <Link href="/" style={{ color: "var(--accent)" }}>Home</Link>
+        <span>›</span>
         <Link href="/enc-services" style={{ color: "var(--accent)" }}>
           ENC Services
         </Link>
         <span>›</span>
         <span>{company.acronym}</span>
-      </div>
+      </nav>
 
       <div style={{ maxWidth: 920, margin: "0 auto", padding: "2rem 1.5rem 4rem" }}>
         <span className="eyebrow">ENC Portal</span>
@@ -436,6 +436,13 @@ export default async function EncCompanyHubPage({ params }: Props) {
         regions={company.regions}
       />
       <FaqJsonLd faqs={faqs} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "ENC Services", path: "/enc-services" },
+          { name: company.acronym, path: `/enc-services/${disco}` },
+        ]}
+      />
     </>
   );
 }

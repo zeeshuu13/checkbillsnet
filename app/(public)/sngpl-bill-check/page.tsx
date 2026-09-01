@@ -3,6 +3,7 @@ import { SngplLanding } from "@/components/gas/SngplLanding";
 import { SngplSeoContent, SNGPL_FAQ_ITEMS } from "@/components/gas/SngplSeoContent";
 import { PageSeoBlocks } from "@/components/seo/PageSeoBlocks";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 
 const base = getSiteUrl();
 const PATH = "/sngpl-bill-check";
@@ -47,10 +48,7 @@ export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESC,
   keywords: PAGE_KEYWORDS,
-  alternates: {
-    canonical: `${base}${PATH}`,
-    languages: { ur: `${base}/ur/sngpl-bill-check` },
-  },
+  alternates: buildAlternates({ englishPath: PATH }),
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESC,

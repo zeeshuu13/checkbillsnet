@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 import { ENC_COMPANIES } from "@/lib/data/encServices";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { ogImages } from "@/lib/seo/ogTwitter";
@@ -12,13 +13,7 @@ const DESC =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
-  alternates: {
-    canonical: `${getSiteUrl()}/ur/enc-services`,
-    languages: {
-      en: `${getSiteUrl()}/enc-services`,
-      ur: `${getSiteUrl()}/ur/enc-services`,
-    },
-  },
+  alternates: buildAlternates({ englishPath: "/enc-services", isUrduPrimary: true }),
   openGraph: {
       images: ogImages(),
     title: TITLE,

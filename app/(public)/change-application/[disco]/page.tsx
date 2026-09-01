@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 import { ENC_COMPANIES, getEncCompanyById, getEncChangeUrl, encChangeLede } from "@/lib/data/encServices";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { ogImages } from "@/lib/seo/ogTwitter";
 import { EncDiscoSpecifics } from "@/components/enc/EncDiscoSpecifics";
 
@@ -27,13 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: desc,
-    alternates: {
-      canonical: `${getSiteUrl()}/${disco}-change-application`,
-      languages: {
-        en: `${getSiteUrl()}/${disco}-change-application`,
-        ur: `${getSiteUrl()}/ur/${disco}-change-application`,
-      },
-    },
+    alternates: buildAlternates({ englishPath: `/${disco}-change-application` }),
     openGraph: {
       images: ogImages(),
       title,
@@ -90,6 +86,13 @@ export default async function ChangeApplicationDiscoPage({ params }: Props) {
         regions={company.regions}
       />
       <FaqJsonLd faqs={faqs} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Change Application", path: "/change-application" },
+          { name: company.acronym, path: `/${disco}-change-application` },
+        ]}
+      />
 
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" style={{ padding: ".75rem 1.5rem", background: "var(--bg-alt)", borderBottom: "1px solid var(--border-2)", fontSize: ".82rem", color: "var(--text-3)", display: "flex", gap: ".4rem", flexWrap: "wrap", alignItems: "center" }}>

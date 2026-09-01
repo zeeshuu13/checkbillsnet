@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { UrduGasSeoContentPage } from "@/components/gas/UrduGasSeoContentPage";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 import { ogImages } from "@/lib/seo/ogTwitter";
 
 const base = getSiteUrl();
@@ -11,13 +12,7 @@ const description = "گیس بل آن لائن صفحہ: SNGPL کنزیومر ن
 export const metadata: Metadata = {
   title,
   description,
-  alternates: {
-    canonical: `${base}${path}`,
-    languages: {
-      en: `${base}/gas-bill-online`,
-      ur: `${base}${path}`,
-    },
-  },
+  alternates: buildAlternates({ englishPath: "/gas-bill-online", isUrduPrimary: true }),
   openGraph: {
       images: ogImages(),
     title,

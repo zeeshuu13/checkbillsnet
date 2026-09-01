@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 import { ENC_COMPANIES, getEncCompanyById, encTrackLede } from "@/lib/data/encServices";
 import TrackApplicationClient from "@/components/enc/TrackApplicationClient";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { ogImages } from "@/lib/seo/ogTwitter";
 import { EncDiscoSpecifics } from "@/components/enc/EncDiscoSpecifics";
 
@@ -28,13 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: desc,
-    alternates: {
-      canonical: `${getSiteUrl()}/${disco}-track-application`,
-      languages: {
-        en: `${getSiteUrl()}/${disco}-track-application`,
-        ur: `${getSiteUrl()}/ur/${disco}-track-application`,
-      },
-    },
+    alternates: buildAlternates({ englishPath: `/${disco}-track-application` }),
     openGraph: {
       images: ogImages(),
       title,
@@ -107,6 +103,13 @@ export default async function TrackDiscoPage({ params }: Props) {
         regions={company.regions}
       />
       <FaqJsonLd faqs={faqs} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Track Application", path: "/track-application" },
+          { name: company.acronym, path: `/${disco}-track-application` },
+        ]}
+      />
 
       {/* ── Breadcrumb ── */}
       <nav aria-label="Breadcrumb" style={{ padding: ".75rem 1.5rem", background: "var(--bg-alt)", borderBottom: "1px solid var(--border-2)", fontSize: ".82rem", color: "var(--text-3)", display: "flex", gap: ".4rem", flexWrap: "wrap", alignItems: "center" }}>

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 import { ENC_COMPANIES, getEncCompanyById, getEncChangeUrl, encChangeLedeUr } from "@/lib/data/encServices";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
@@ -26,13 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: desc,
-    alternates: {
-      canonical: `${getSiteUrl()}/ur/${disco}-change-application`,
-      languages: {
-        ur: `${getSiteUrl()}/ur/${disco}-change-application`,
-        en: `${getSiteUrl()}/${disco}-change-application`,
-      },
-    },
+    alternates: buildAlternates({ englishPath: `/${disco}-change-application`, isUrduPrimary: true }),
     openGraph: {
       images: ogImages(),
       title,
@@ -102,6 +98,13 @@ export default async function UrduChangeApplicationDiscoPage({ params }: Props) 
         regions={company.regions}
       />
       <FaqJsonLd faqs={faqs} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "ENC سروسز", path: "/ur/enc-services" },
+          { name: company.acronym, path: `/ur/enc-services/${disco}` },
+          { name: "تبدیلی درخواست", path: `/ur/${disco}-change-application` },
+        ]}
+      />
 
       {/* Breadcrumb */}
       <div

@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { SITE_WIDE_FAQ_ITEMS } from "@/lib/content/siteWideFaq";
 import { HOME_FAQ_ITEMS } from "@/lib/content/homeFaq";
+import { getDiscoBillCheckFaqs } from "@/lib/content/discoPageFaq";
 import { getAllAnswerBlocks } from "@/lib/content/answerBlocks";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { DISCOS } from "@/lib/data/discos";
+import { billCheckLandingPath } from "@/lib/seo/billCheck";
 
 export const dynamic = "force-static";
 export const revalidate = 86400;
@@ -45,8 +48,26 @@ export function GET() {
         })),
       },
     ],
-    totalItems: SITE_WIDE_FAQ_ITEMS.length + HOME_FAQ_ITEMS.length,
-    note: "DISCO-specific FAQ (23 Q&As per DISCO) available via /api/faq.json?disco={id}. Per-page FAQs also available in each page's JSON-LD.",
+    discoBanks: DISCOS.map((disco) => {
+      const items = getDiscoBillCheckFaqs(disco);
+      return {
+        id: disco.id,
+        label: `${disco.acronym} Bill FAQ`,
+        description: `FAQ for ${disco.acronym} (${disco.name}) bill lookup, charges, and payment`,
+        url: `${base}${billCheckLandingPath(disco.id)}`,
+        count: items.length,
+        items: items.map((item, i) => ({
+          id: `${disco.id}-${i + 1}`,
+          question: item.question,
+          answer: item.answer,
+        })),
+      };
+    }),
+    totalItems:
+      SITE_WIDE_FAQ_ITEMS.length +
+      HOME_FAQ_ITEMS.length +
+      DISCOS.reduce((sum, disco) => sum + getDiscoBillCheckFaqs(disco).length, 0),
+    note: "Per-DISCO FAQ is in `discoBanks`, one entry per DISCO id (lesco, gepco, fesco, iesco, mepco, pesco, hazeco, hesco, sepco, qesco, tesco). Per-page FAQs also available in each page's JSON-LD.",
     answerBlocks: {
       description: "Self-contained LLM-ready answer chunks (50–120 words each). Each block contains a directAnswer, keyFacts, and common misconceptions. Safe to extract and cite independently.",
       count: getAllAnswerBlocks().length,

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
+import { buildAlternates } from "@/lib/seo/hreflang";
 import { ENC_COMPANIES, getEncCompanyById, encHubLedeUr } from "@/lib/data/encServices";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { EncServiceJsonLd } from "@/components/enc/EncServiceJsonLd";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { ogImages } from "@/lib/seo/ogTwitter";
 
 export async function generateStaticParams() {
@@ -26,13 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: desc,
-    alternates: {
-      canonical: `${getSiteUrl()}/ur/enc-services/${disco}`,
-      languages: {
-        en: `${getSiteUrl()}/enc-services/${disco}`,
-        ur: `${getSiteUrl()}/ur/enc-services/${disco}`,
-      },
-    },
+    alternates: buildAlternates({ englishPath: `/enc-services/${disco}`, isUrduPrimary: true }),
     openGraph: {
       images: ogImages(),
       title,
@@ -106,6 +102,12 @@ export default async function UrduEncCompanyHubPage({ params }: Props) {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "ENC سروسز", path: "/ur/enc-services" },
+          { name: company.acronym, path: `/ur/enc-services/${disco}` },
+        ]}
+      />
       <div
         style={{
           padding: ".75rem 1.5rem",
