@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/lib/content/blogPosts";
 import { SOLAR_GUIDES } from "@/lib/content/solarGuides";
+import { BILL_DECODER_TERMS } from "@/lib/content/billDecoderContent";
 import { DISCOS } from "@/lib/data/discos";
 import { evergreenMonthlyBillSlugs } from "@/lib/content/monthlyBillContent";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
@@ -132,6 +133,9 @@ export function getEnglishSitemapEntries(): MetadataRoute.Sitemap {
   for (const s of STATIC_ENTRIES_EN) push(s.path, s.priority, s.changeFrequency, gitLastModifiedForPath(s.path, now));
   const solarGuideMod = gitLastModified("app/(public)/guides/solar/[slug]/page.tsx", now);
   for (const g of SOLAR_GUIDES) push(`/guides/solar/${g.slug}`, 0.78, "monthly", solarGuideMod);
+  const billDecoderMod = gitLastModified("app/(public)/bill-decoder/[term]/page.tsx", now);
+  push("/bill-decoder", 0.88, "monthly", gitLastModifiedForPath("/bill-decoder", now));
+  for (const t of BILL_DECODER_TERMS) push(`/bill-decoder/${t.slug}`, 0.75, "monthly", billDecoderMod);
   return entries;
 }
 

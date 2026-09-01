@@ -22,6 +22,7 @@ const GROUPS: ReadonlyArray<{ heading: string; links: ReadonlyArray<{ href: stri
   {
     heading: "Work out the cost",
     links: [
+      { href: "/bill-decoder", label: "Bill decoder" },
       { href: "/tools/electricity-bill-calculator", label: "Electricity estimator" },
       { href: "/tools/gas-bill-calculator", label: "Gas estimator" },
       { href: "/tariff", label: "Rates & slab bands" },

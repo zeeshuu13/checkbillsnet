@@ -79,6 +79,10 @@ export default function ElectricityProblemsSolutionsPage() {
 
         <h2 className="legal-page__h2">More tools &amp; guides</h2>
         <p className="legal-page__p">
+          <Link href="/bill-decoder" className="seo-tool-page__link">
+            Don&apos;t recognise a charge? Decode every bill field
+          </Link>
+          {" · "}
           <Link href="/tools/electricity-bill-calculator" className="seo-tool-page__link">
             Bill calculator (units estimate)
           </Link>

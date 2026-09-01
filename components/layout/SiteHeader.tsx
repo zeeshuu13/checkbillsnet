@@ -24,6 +24,7 @@ import { billCheckLandingPath } from "@/lib/seo/billCheck";
  * directories (per-DISCO complaint / office pages) are reached via the hub once on the page.
  */
 const SERVICE_LINKS: ReadonlyArray<{ href: string; label: string; hint?: string }> = [
+  { href: "/bill-decoder", label: "Bill decoder", hint: "Every field on your bill, explained one by one" },
   { href: "/cross-subsidy-program", label: "Protected tariff scheme", hint: "Whether your household qualifies, and how to enrol" },
   { href: "/tariff", label: "Rates & slab bands", hint: "What a unit costs, and every levy on top of it" },
   { href: "/pay", label: "Paying the bill", hint: "Wallets, bank apps, ATMs and counters" },

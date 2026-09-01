@@ -102,7 +102,9 @@ export default async function TariffArticlePage({ params }: Props) {
 
         <p className="legal-page__p">
           Check your own numbers on the{" "}
-          <Link href="/#bill-search" className="seo-tool-page__link">official duplicate bill</Link> or try the{" "}
+          <Link href="/#bill-search" className="seo-tool-page__link">official duplicate bill</Link>, look up any
+          other field in the{" "}
+          <Link href="/bill-decoder" className="seo-tool-page__link">bill decoder</Link>, or try the{" "}
           <Link href="/tools/electricity-bill-calculator" className="seo-tool-page__link">bill calculator</Link>.
         </p>
       </article>

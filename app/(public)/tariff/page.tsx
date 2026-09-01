@@ -74,6 +74,7 @@ export default function TariffHubPage() {
 
         <h2 className="legal-page__h2">Related tools</h2>
         <p className="legal-page__p">
+          <Link href="/bill-decoder" className="seo-tool-page__link">Bill decoder — every field explained</Link>{" · "}
           <Link href="/tools/electricity-bill-calculator" className="seo-tool-page__link">Bill calculator</Link>{" · "}
           <Link href="/pay" className="seo-tool-page__link">Ways to pay</Link>{" · "}
           <Link href="/complaints" className="seo-tool-page__link">Complaints &amp; helplines</Link>
