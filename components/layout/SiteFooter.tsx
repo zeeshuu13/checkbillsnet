@@ -45,7 +45,8 @@ const GROUPS: ReadonlyArray<{ heading: string; links: ReadonlyArray<{ href: stri
     links: [
       { href: "/blog", label: "Articles" },
       { href: "/guides/solar", label: "Solar & net metering" },
-      { href: "/resources", label: "Reference desk" },
+      { href: "/resources", label: "Explained" },
+      { href: "/reference-desk", label: "Reference desk" },
       { href: "/help/electricity-problems-solutions", label: "Troubleshooting" },
       { href: "/resources/pakistan-electricity-sector", label: "How the sector works" },
     ],

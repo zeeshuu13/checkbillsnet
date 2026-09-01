@@ -92,6 +92,7 @@ export default function BillDecoderHubPage() {
 
         <h2 className="legal-page__h2">Related resources</h2>
         <p className="legal-page__p">
+          <Link href="/reference-desk" className="seo-tool-page__link">Reference desk — every utility term, A to Z</Link>{" · "}
           <Link href="/tariff" className="seo-tool-page__link">Full tariff &amp; slab guide</Link>{" · "}
           <Link href="/help/electricity-problems-solutions" className="seo-tool-page__link">Bill problems &amp; troubleshooting</Link>{" · "}
           <Link href="/tools/electricity-bill-calculator" className="seo-tool-page__link">Bill calculator</Link>{" · "}

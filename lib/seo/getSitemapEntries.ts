@@ -34,6 +34,7 @@ const STATIC_ENTRIES_EN: StaticEntry[] = [
   { path: "/tools/electricity-bill-calculator", priority: 0.85, changeFrequency: "monthly" },
   { path: "/tools/gas-bill-calculator", priority: 0.72, changeFrequency: "monthly" },
   { path: "/help/electricity-problems-solutions", priority: 0.88, changeFrequency: "weekly" },
+  { path: "/reference-desk", priority: 0.85, changeFrequency: "weekly" },
 
   /* Cross Subsidy Program cluster (css.pitc.com.pk funnel) */
   { path: "/cross-subsidy-program", priority: 0.88, changeFrequency: "weekly" },

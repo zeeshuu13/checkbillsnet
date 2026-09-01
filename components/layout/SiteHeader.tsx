@@ -292,7 +292,10 @@ export function SiteHeader() {
             </div>
           </div>
           <Link href="/resources" className="site-header__nav-link">
-            Reference
+            Explained
+          </Link>
+          <Link href="/reference-desk" className="site-header__nav-link">
+            Reference desk
           </Link>
           <Link href="/help/electricity-problems-solutions" className="site-header__nav-link">
             Troubleshooting
@@ -400,7 +403,10 @@ export function SiteHeader() {
           ))}
           <hr className="site-header__drawer-rule" />
           <Link href="/resources" className="site-header__drawer-link" onClick={closeDrawer}>
-            Reference
+            Explained
+          </Link>
+          <Link href="/reference-desk" className="site-header__drawer-link" onClick={closeDrawer}>
+            Reference desk
           </Link>
           <Link href="/help/electricity-problems-solutions" className="site-header__drawer-link" onClick={closeDrawer}>
             Troubleshooting
