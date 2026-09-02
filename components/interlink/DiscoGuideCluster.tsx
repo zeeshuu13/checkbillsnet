@@ -33,6 +33,11 @@ export function DiscoGuideCluster({ disco }: { disco: Disco }) {
       title: "Load shedding schedule",
       blurb: `How ${disco.acronym} publishes outage timings by feeder, and how to report an unplanned cut.`,
     },
+    {
+      href: `/discos/${disco.id}`,
+      title: `Everything else for ${disco.acronym}`,
+      blurb: "Complaints, offices, new connections, and every other resource, on one page.",
+    },
   ];
 
   return (

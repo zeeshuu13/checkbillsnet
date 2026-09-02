@@ -35,6 +35,7 @@ const STATIC_ENTRIES_EN: StaticEntry[] = [
   { path: "/tools/gas-bill-calculator", priority: 0.72, changeFrequency: "monthly" },
   { path: "/help/electricity-problems-solutions", priority: 0.88, changeFrequency: "weekly" },
   { path: "/reference-desk", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/discos", priority: 0.86, changeFrequency: "weekly" },
 
   /* Cross Subsidy Program cluster (css.pitc.com.pk funnel) */
   { path: "/cross-subsidy-program", priority: 0.88, changeFrequency: "weekly" },
@@ -191,8 +192,10 @@ export function getDiscoSitemapEntries(): MetadataRoute.Sitemap {
   const changeAppMod = gitLastModified("app/(public)/change-application/[disco]/page.tsx", now);
   const trackAppMod = gitLastModified("app/(public)/track-application/[disco]/page.tsx", now);
   const encMod = gitLastModified("app/(public)/enc-services/[disco]/page.tsx", now);
+  const discoHubMod = gitLastModified("app/(public)/discos/[disco]/page.tsx", now);
 
   for (const d of DISCOS) {
+    push(`/discos/${d.id}`, 0.84, "weekly", discoHubMod);
     push(`/${d.id}-bill-check`, 0.9, "weekly", billCheckMod);
     push(`/${d.id}-bill-check/how-to-read`, 0.78, "monthly", howToReadMod);
     push(`/${d.id}-bill-check/load-shedding`, 0.78, "weekly", loadSheddingMod);

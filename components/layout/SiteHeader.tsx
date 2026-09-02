@@ -230,6 +230,14 @@ export function SiteHeader() {
               >
                 Compare every company
               </Link>
+              <Link
+                href="/discos"
+                className="site-header__dropdown-link"
+                role="menuitem"
+                onClick={() => setBillMenuOpen(false)}
+              >
+                Full DISCO directory
+              </Link>
             </div>
           </div>
           <div className="site-header__dropdown site-header__dropdown--mega" ref={servicesWrapRef}>
@@ -355,6 +363,9 @@ export function SiteHeader() {
           ))}
           <Link href="/#companies" className="site-header__drawer-link" onClick={closeDrawer}>
             Compare every company
+          </Link>
+          <Link href="/discos" className="site-header__drawer-link" onClick={closeDrawer}>
+            Full DISCO directory
           </Link>
           <hr className="site-header__drawer-rule" />
           <p className="site-header__drawer-heading">Power services</p>

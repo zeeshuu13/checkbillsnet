@@ -33,6 +33,7 @@ const GROUPS: ReadonlyArray<{ heading: string; links: ReadonlyArray<{ href: stri
   {
     heading: "Get something done",
     links: [
+      { href: "/discos", label: "DISCO directory" },
       { href: "/pay", label: "Paying the bill" },
       { href: "/enc-services", label: "Getting connected" },
       { href: "/track-application", label: "Track an application" },
