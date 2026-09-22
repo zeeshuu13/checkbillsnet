@@ -58,8 +58,10 @@ specifically so they do not read as one operation, and they are easy to undo by 
 
 - **No shared analytics or ad identifiers.** GA4 property `G-4RFCWLKSFF` is dedicated to
   checkbills.net — do not reuse it on checkbills.pk or point it at the same GA account as that
-  site. No AdSense publisher ID, no Tag Manager container, no `ads.txt`. A shared measurement ID
-  or publisher ID is the single most direct link between two domains.
+  site. `public/ads.txt` lists AdSense publisher IDs `pub-4951850400566136` and
+  `pub-7875200633424007` — both confirmed dedicated to checkbills.net; never add a publisher ID
+  used on checkbills.pk or any other site. No Tag Manager container. A shared measurement ID or
+  publisher ID is the single most direct link between two domains.
 - **No shared verification files.** `google*.html`, `BingSiteAuth.xml` and the IndexNow key from
   the .pk project were deliberately not copied. Generate fresh ones for this domain.
 - **No shared images.** Every illustration is generated locally by `scripts/make-art.mjs`, and
