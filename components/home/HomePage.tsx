@@ -70,8 +70,8 @@ const EXPLAINERS: ReadonlyArray<{
 }> = [
   {
     id: "pitc-path",
-    art: "/art/plate-path.svg",
-    alt: "A reference number sent to the PITC system, returning an official bill",
+    art: "/photos/digital.webp",
+    alt: "Laptop and smartphone beside utility paperwork on a home desk",
     title: "WAPDA electricity bill check online, without the paperwork",
     body: (
       <>
@@ -91,8 +91,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "duplicate-bill",
-    art: "/art/plate-lookup.svg",
-    alt: "A duplicate bill located by its reference number",
+    art: "/photos/billing.webp",
+    alt: "Utility paperwork, calculator and notebook on a household desk",
     title: "Getting the duplicate bill from a reference number",
     body: (
       <>
@@ -111,8 +111,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "slab-rates",
-    art: "/art/plate-slabs.svg",
-    alt: "Stepped tariff bands rising with monthly units consumed",
+    art: "/photos/meter.webp",
+    alt: "Domestic digital electricity meter mounted on a plaster wall",
     title: "Slab rates, NEPRA tariffs and why the total moves",
     body: (
       <>
@@ -133,8 +133,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "all-discos",
-    art: "/art/band-companies.svg",
-    alt: "Eleven distribution company tiles",
+    art: "/photos/grid.webp",
+    alt: "Electricity transmission towers across farmland in soft morning light",
     title: "Every DISCO on the PITC platform",
     body: (
       <>
@@ -156,8 +156,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "bill-charges",
-    art: "/art/plate-charges.svg",
-    alt: "A bill with its charge lines itemised down the right side",
+    art: "/photos/billing.webp",
+    alt: "Utility paperwork, calculator and notebook on a household desk",
     title: "The charges underneath the total: FPA, GST, TV fee and the rest",
     body: (
       <>
@@ -178,8 +178,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "sector-chain",
-    art: "/art/plate-chain.svg",
-    alt: "Generation, transmission, distribution and household in sequence",
+    art: "/photos/grid.webp",
+    alt: "Electricity transmission towers across farmland in soft morning light",
     title: "Who does what: DISCOs, CPPA, NEPRA and the WAPDA name",
     body: (
       <>
@@ -198,8 +198,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "what-we-do",
-    art: "/art/plate-passthrough.svg",
-    alt: "A document passed through unchanged and check-marked",
+    art: "/photos/billing.webp",
+    alt: "Utility paperwork, calculator and notebook on a household desk",
     title: "What we do and do not do with your bill",
     body: (
       <>
@@ -217,8 +217,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "reference-number",
-    art: "/art/plate-anatomy.svg",
-    alt: "A bill with its key fields called out",
+    art: "/photos/billing.webp",
+    alt: "Utility paperwork, calculator and notebook on a household desk",
     title: "Reference number, consumer number, and what else is on the sheet",
     body: (
       <>
@@ -237,8 +237,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "paying",
-    art: "/art/plate-rails.svg",
-    alt: "One reference number fanning out to four payment channels",
+    art: "/photos/payment.webp",
+    alt: "Calendar notebook, calculator and payment card beside utility paperwork",
     title: "Paying: wallets, bank apps, ATMs and counters",
     body: (
       <>
@@ -256,8 +256,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "reducing-bills",
-    art: "/art/plate-savings.svg",
-    alt: "A consumption line trending downward",
+    art: "/photos/energy.webp",
+    alt: "Home living room with a wall-mounted air conditioner",
     title: "Cutting the bill: timing, hardware and the slab boundary",
     body: (
       <>
@@ -276,8 +276,8 @@ const EXPLAINERS: ReadonlyArray<{
   },
   {
     id: "search-terms",
-    art: "/art/plate-intents.svg",
-    alt: "Many differently-worded searches converging on one lookup",
+    art: "/photos/digital.webp",
+    alt: "Laptop and smartphone beside utility paperwork on a home desk",
     title: "MEPCO, LESCO, QESCO — the same task under different names",
     body: (
       <>
@@ -680,7 +680,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
           <div className="hp-features">
             <article className="hp-feature">
               <div className="hp-feature__img-wrap">
-                <Image src={HOME_IMAGES.featureBill} alt="A duplicate bill retrieved by reference number" width={480} height={280} className="hp-feature__img" sizes="(max-width:700px) 100vw, 33vw" loading="lazy" />
+                <Image src={HOME_IMAGES.featureBill} alt="Utility paperwork, calculator and notebook on a household desk" width={480} height={280} className="hp-feature__img" sizes="(max-width:700px) 100vw, 33vw" loading="lazy" />
               </div>
               <div className="hp-feature__body">
                 <div className="hp-feature__icon" aria-hidden><IconDocument size={24} /></div>
@@ -693,7 +693,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
             </article>
             <article className="hp-feature">
               <div className="hp-feature__img-wrap">
-                <Image src={HOME_IMAGES.featureMobile} alt="Monthly usage compared against slab boundaries" width={480} height={280} className="hp-feature__img" sizes="(max-width:700px) 100vw, 33vw" loading="lazy" />
+                <Image src={HOME_IMAGES.featureMobile} alt="Domestic digital electricity meter mounted on a plaster wall" width={480} height={280} className="hp-feature__img" sizes="(max-width:700px) 100vw, 33vw" loading="lazy" />
               </div>
               <div className="hp-feature__body">
                 <div className="hp-feature__icon" aria-hidden><IconSmartphone size={24} /></div>
@@ -706,7 +706,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
             </article>
             <article className="hp-feature">
               <div className="hp-feature__img-wrap">
-                <Image src={HOME_IMAGES.featureSecure} alt="No tracking or advertising scripts on the page" width={480} height={280} className="hp-feature__img" sizes="(max-width:700px) 100vw, 33vw" loading="lazy" />
+                <Image src={HOME_IMAGES.featureSecure} alt="Laptop and smartphone beside utility paperwork on a home desk" width={480} height={280} className="hp-feature__img" sizes="(max-width:700px) 100vw, 33vw" loading="lazy" />
               </div>
               <div className="hp-feature__body">
                 <div className="hp-feature__icon" aria-hidden><IconShieldOff size={24} /></div>
@@ -932,7 +932,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
         <div className="section-inner">
           <div className="hp-split">
             <div className="hp-split__visual">
-              <Image src={HOME_IMAGES.howItWorks} alt="How to check electricity bill" width={560} height={420} className="hp-split__img" sizes="(max-width:860px) 100vw, 46vw" loading="lazy" />
+              <Image src={HOME_IMAGES.howItWorks} alt="Laptop and smartphone beside utility paperwork on a home desk" width={560} height={420} className="hp-split__img" sizes="(max-width:860px) 100vw, 46vw" loading="lazy" />
             </div>
             <div>
               <p className="eyebrow">Simple 4 Steps</p>

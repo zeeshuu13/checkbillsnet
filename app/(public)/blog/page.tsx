@@ -93,7 +93,6 @@ export default function BlogIndexPage() {
                     src={post.heroImage?.src ?? CARD_IMAGES[i % CARD_IMAGES.length]}
                     alt=""
                     fill
-                    unoptimized={Boolean(post.heroImage)}
                     className="blog-index__card-img"
                     sizes="(max-width:700px) 100vw, 33vw"
                   />

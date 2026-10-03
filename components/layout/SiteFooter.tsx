@@ -108,7 +108,7 @@ export function SiteFooter() {
           <div className="site-footer__brand">
             <Link href="/" className="site-footer__brand-link">
               <Image
-                src="/checkbills-net-mark.svg"
+                src="/checkbills-net-icon.png"
                 alt=""
                 aria-hidden="true"
                 width={36}

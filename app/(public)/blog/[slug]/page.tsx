@@ -70,7 +70,7 @@ export default async function BlogPostPage({ params }: Props) {
             width={1200}
             height={630}
             className="blog-post__hero-img"
-            unoptimized
+            sizes="(max-width: 900px) 100vw, 900px"
             priority
           />
         </div>
@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: Props) {
                       width={800}
                       height={500}
                       className="blog-post__figure-img"
-                      unoptimized
+                      sizes="(max-width: 800px) 100vw, 800px"
                     />
                     {section.image.caption && (
                       <figcaption className="blog-post__figcaption">{section.image.caption}</figcaption>

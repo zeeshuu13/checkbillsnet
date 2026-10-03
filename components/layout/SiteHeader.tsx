@@ -137,7 +137,7 @@ export function SiteHeader() {
         */}
         <Link href="/" className="site-header__brand" onClick={closeDrawer}>
           <Image
-            src="/checkbills-net-mark.svg"
+            src="/checkbills-net-icon.png"
             alt=""
             aria-hidden="true"
             width={38}

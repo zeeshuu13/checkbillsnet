@@ -441,8 +441,8 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     ctaText: "Check how many units your bill shows this month",
     heroImage: {
-      src: "/images/blog/summer-bill-spike-hero.svg",
-      alt: "Illustration of a rising electricity bill chart next to a sun and air conditioner representing summer usage spikes",
+      src: "/photos/energy.webp",
+      alt: "Home living room with a wall-mounted air conditioner",
     },
     sections: [
       {
@@ -466,9 +466,9 @@ export const BLOG_POSTS: BlogPost[] = [
           "Pakistan's domestic tariff is slab-based: the more units you consume, the higher the rate on the additional units. Crossing from the 200-unit slab into the 300, 400, or 700-unit slab does not just add a proportional amount to your bill — the rate on every unit above the threshold increases, and in some structures the higher rate applies retroactively to the whole bill. This is why summer bills can feel disproportionately larger than the increase in actual usage would suggest.",
         ],
         image: {
-          src: "/images/blog/summer-usage-chart.svg",
-          alt: "Bar chart showing electricity unit consumption rising from winter through summer months",
-          caption: "Typical seasonal unit consumption pattern for a Pakistani household",
+          src: "/photos/meter.webp",
+          alt: "Domestic digital electricity meter mounted on a plaster wall",
+          caption: "Monitor your meter reading to understand changes in household consumption",
         },
       },
       {
@@ -521,8 +521,8 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     ctaText: "Compare your meter reading with your latest bill",
     heroImage: {
-      src: "/images/blog/electricity-meter-types-hero.svg",
-      alt: "Side-by-side illustration comparing an analog dial electricity meter and a digital LCD electricity meter",
+      src: "/photos/meter.webp",
+      alt: "Domestic digital electricity meter mounted on a plaster wall",
     },
     sections: [
       {
@@ -558,9 +558,9 @@ export const BLOG_POSTS: BlogPost[] = [
           "Digital meters are far simpler to read — they display the cumulative units consumed directly on an LCD screen, usually labeled 'kWh' or 'Total'. Some digital and smart meters cycle through multiple screens automatically (showing voltage, current, and cumulative units in sequence), so wait a few seconds if the first screen you see does not show total kWh.",
         ],
         image: {
-          src: "/images/blog/digital-meter-display.svg",
-          alt: "Close-up illustration of a digital electricity meter LCD screen showing a kWh unit reading",
-          caption: "Digital meters display the total cumulative kWh reading directly on the LCD screen",
+          src: "/photos/meter.webp",
+          alt: "Domestic digital electricity meter mounted on a plaster wall",
+          caption: "Check the cumulative kWh reading on your digital meter",
         },
       },
       {
@@ -601,8 +601,8 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     ctaText: "Check your current postpaid bill online",
     heroImage: {
-      src: "/images/blog/prepaid-postpaid-meter-hero.svg",
-      alt: "Illustration comparing a prepaid electricity meter with a token card and a postpaid electricity meter with a monthly bill",
+      src: "/photos/meter.webp",
+      alt: "Domestic digital electricity meter mounted on a plaster wall",
     },
     sections: [
       {
@@ -636,8 +636,8 @@ export const BLOG_POSTS: BlogPost[] = [
           "Transparency: Both show real-time or near-real-time consumption, but prepaid gives instant balance feedback on every use",
         ],
         image: {
-          src: "/images/blog/prepaid-postpaid-comparison.svg",
-          alt: "Comparison chart of prepaid versus postpaid electricity meter features with checkmarks and crosses",
+          src: "/photos/payment.webp",
+          alt: "Calendar notebook, calculator and payment card beside utility paperwork",
         },
       },
       {
@@ -672,8 +672,8 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     ctaText: "Get your duplicate bill copy now",
     heroImage: {
-      src: "/images/blog/duplicate-bill-copy-hero.svg",
-      alt: "Illustration of a torn paper electricity bill being replaced by a clean digital duplicate bill downloaded from a laptop",
+      src: "/photos/digital.webp",
+      alt: "Laptop and smartphone beside utility paperwork on a home desk",
     },
     sections: [
       {
@@ -709,8 +709,8 @@ export const BLOG_POSTS: BlogPost[] = [
           "Use your browser's print/download option to save it as a PDF or print a hard copy",
         ],
         image: {
-          src: "/images/blog/duplicate-bill-steps.svg",
-          alt: "Three-step flow diagram showing how to open CheckBills.net, enter a reference number, and download a duplicate bill",
+          src: "/photos/billing.webp",
+          alt: "Utility paperwork, calculator and notebook on a household desk",
         },
       },
       {
@@ -751,8 +751,8 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     ctaText: "Check your current outstanding bill amount",
     heroImage: {
-      src: "/images/blog/bill-installment-plan-hero.svg",
-      alt: "Illustration of one large electricity bill splitting into three smaller monthly installment payments",
+      src: "/photos/payment.webp",
+      alt: "Calendar notebook, calculator and payment card beside utility paperwork",
     },
     sections: [
       {
@@ -795,8 +795,8 @@ export const BLOG_POSTS: BlogPost[] = [
           "Make every installment payment on time — missing one payment can void the agreement and trigger disconnection",
         ],
         image: {
-          src: "/images/blog/bill-installment-timeline.svg",
-          alt: "Four-step timeline showing how to apply for and complete an electricity bill installment plan with a DISCO",
+          src: "/photos/billing.webp",
+          alt: "Utility paperwork, calculator and notebook on a household desk",
         },
       },
       {

@@ -82,6 +82,12 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/photos/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+        ],
+      },
+      {
         /**
          * DISCO marks and brand assets. These were falling through to the generic page rule and
          * getting a 4-hour TTL, which Lighthouse flagged as 76 KiB of avoidable repeat-visit
