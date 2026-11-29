@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { PwaRegister } from "@/components/pwa/PwaRegister";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { AdSenseSlot } from "@/components/ads/AdSenseSlot";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -16,9 +17,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <SiteHeader />
+      <AdSenseSlot slot="4650085542" />
       <main className="site-main" id="main" tabIndex={-1}>
         {children}
       </main>
+      <AdSenseSlot slot="5949231484" format="multiplex" />
       <SiteFooter />
     </div>
   );

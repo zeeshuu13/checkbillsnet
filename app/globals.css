@@ -5222,3 +5222,19 @@ html.bill-route .site-footer { display:none!important; }
   background: var(--bg-alt); border-radius: var(--r-md);
   padding: 1rem 1.1rem; margin-bottom: .9rem;
 }
+
+/* AdSense slots: centred, width-capped, and collapsed when Google leaves them unfilled. */
+.adsense-wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin: 1rem auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.adsense-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  margin: 0;
+  padding: 0;
+}
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}

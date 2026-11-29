@@ -9,6 +9,7 @@ import { BLOG_POSTS, getPostBySlug } from "@/lib/content/blogPosts";
 import { publicIndexOgTwitter } from "@/lib/seo/ogTwitter";
 import { getSiteUrl } from "@/lib/seo/siteUrl";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { AdSenseSlot } from "@/components/ads/AdSenseSlot";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -114,8 +115,7 @@ export default async function BlogPostPage({ params }: Props) {
                 )}
               </div>
               {i === midPoint ? (
-                <>
-                </>
+                <AdSenseSlot slot="5591632121" format="inArticle" />
               ) : null}
             </Fragment>
           );
@@ -131,6 +131,8 @@ export default async function BlogPostPage({ params }: Props) {
           </Link>
         </div>
       )}
+
+      <AdSenseSlot slot="3337003876" />
 
       <BillCheckInterlinkBand />
 
