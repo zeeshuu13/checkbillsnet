@@ -17,7 +17,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <SiteHeader />
-      <AdSenseSlot slot="4650085542" />
+      <AdSenseSlot slot="4650085542" format="banner" />
       <main className="site-main" id="main" tabIndex={-1}>
         {children}
       </main>

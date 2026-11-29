@@ -9,7 +9,9 @@ const SCRIPT_ID = "adsbygoogle-js";
 type AdAttrs = Record<string, string>;
 
 /** Per-format markup, copied from AdSense's generated code for each unit type. */
-const FORMAT_ATTRS: Record<"display" | "inArticle" | "multiplex", AdAttrs> = {
+const FORMAT_ATTRS: Record<"display" | "banner" | "inArticle" | "multiplex", AdAttrs> = {
+  /** Slim horizontal banner for the header slot, so it never pushes content far down. */
+  banner: { "data-ad-format": "horizontal", "data-full-width-responsive": "false" },
   display: { "data-ad-format": "auto", "data-full-width-responsive": "true" },
   inArticle: { "data-ad-layout": "in-article", "data-ad-format": "fluid" },
   multiplex: { "data-ad-format": "autorelaxed" },
