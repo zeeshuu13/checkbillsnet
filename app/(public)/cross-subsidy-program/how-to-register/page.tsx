@@ -219,8 +219,8 @@ export default function CrossSubsidyHowToRegisterPage() {
               <em> after </em> the next one.
             </li>
             <li>
-              Confirm your six-month rolling average is genuinely under 200 units. A recent spike
-              can push it over without you realising.
+              Confirm none of your last six bills crossed 200 units. One recent spike month is
+              enough to block eligibility without you realising.
             </li>
             <li>
               Check the PITC portal again for any pending KYC or back-end flags — they sometimes

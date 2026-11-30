@@ -29,6 +29,8 @@ import { HomeSiteIndex } from "./HomeSiteIndex";
 import { DISCOS } from "@/lib/data/discos";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
 import { DISCO_HOW_TO_READ_INFOGRAPHIC, DISCO_REFERENCE_NUMBER_INFOGRAPHIC } from "@/lib/content/howToReadInfographics";
+import { AppInstallPopup } from "./AppInstallPopup";
+import { AdSenseSlot } from "@/components/ads/AdSenseSlot";
 
 /**
  * Company grid is interactive (filter + card selection) but below the fold —
@@ -304,6 +306,7 @@ const EXPLAINERS: ReadonlyArray<{
 export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }) {
   return (
     <div>
+      <AppInstallPopup />
       {/* ═══ 1. HERO (client island — search form + DISCO select) ═══ */}
       <HomeHero />
 
@@ -386,6 +389,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
           </p>
         </div>
       </section>
+      <AdSenseSlot slot="3337003876" />
 
       {/* ═══ AEO — DIRECT ANSWERS STRIP ═══
           Structured for AI assistants (voice search, Perplexity, ChatGPT citations).
@@ -666,6 +670,7 @@ export function HomePage({ blogPreview }: { blogPreview: HomeBlogPreviewItem[] }
           </div>
         </div>
       </section>
+      <AdSenseSlot slot="5591632121" format="inArticle" />
 
       {/* ═══ 3. FEATURES ═══ */}
       <section className="section" aria-labelledby="features-title">

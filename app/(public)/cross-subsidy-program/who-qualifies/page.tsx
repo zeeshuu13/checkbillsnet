@@ -12,7 +12,7 @@ const PATH = "/cross-subsidy-program/who-qualifies";
 const PAGE_TITLE =
   "Who Qualifies for the Cross Subsidy Program";
 const PAGE_DESC =
-  "Protected-consumer rules in plain English: the 200-unit rolling average, single-CNIC rule, tenant and joint-meter cases, and what disqualifies you.";
+  "Protected-consumer rules in plain English: the 200-unit six-month rule, single-CNIC rule, tenant and joint-meter cases, and what disqualifies you.";
 
 const base = getSiteUrl();
 
@@ -56,7 +56,7 @@ export default function CrossSubsidyWhoQualifiesPage() {
             <p className="css-hero__lead">
               The Cross Subsidy Program targets <strong>genuine low-usage domestic households</strong>.
               Below is the complete rule sheet — including the protected slab cut-offs, six-month
-              rolling average, single-CNIC rule, and the tenant, joint-meter, solar, and
+              200-unit rule, single-CNIC rule, and the tenant, joint-meter, solar, and
               commercial-conversion exceptions consumers ask about most.
             </p>
           </div>
@@ -121,35 +121,34 @@ export default function CrossSubsidyWhoQualifiesPage() {
         </section>
 
         <section className="css-section" aria-labelledby="wq-rule2">
-          <h2 id="wq-rule2">Rule 2 — Six-month rolling average</h2>
+          <h2 id="wq-rule2">Rule 2 — No month above 200 units in the last six</h2>
           <p>
-            The system computes the average of your last six months of billed units. If that
-            number is at or below the protected threshold (typically 200 units), Rule 2 passes.
-            The reason CSS uses a <em>rolling</em> average rather than a single-month snapshot is
-            simple: real households have lumpy consumption. Summer ACs, winter heaters, festive
-            cooking, and out-of-town stretches all create month-to-month swings that should not
-            instantly remove or grant subsidy status.
+            The system looks at each of your last six billed months individually. If every one
+            of them is at or below 200 units, Rule 2 passes. It is <em>not</em> an average: a
+            single month above 200 units is enough to fail it, which is why summer AC use,
+            winter heaters, and festive months are the most common reasons households lose
+            protected status.
           </p>
           <p>
             Practical implications:
           </p>
           <ul>
             <li>
-              <strong>One bad month is fine.</strong> A 350-unit summer spike in an otherwise
-              80-unit household barely moves the rolling average and you stay eligible.
+              <strong>One bad month is enough to lose it.</strong> Even an 80-unit household that
+              hits 210 units in one summer month goes unprotected for the next six bills.
             </li>
             <li>
-              <strong>Two-three bad months in a row is not.</strong> Consecutive heavy-usage
-              months push the average over 200 and remove protected status the following cycle.
+              <strong>Watch your peak month, not your average.</strong> Plan AC and heater use so
+              the heaviest month of the year still stays at or under 200 units.
             </li>
             <li>
-              <strong>Recovery is automatic.</strong> Reduce usage and the rolling average drops
-              back; protected status returns without re-registration.
+              <strong>Recovery is automatic.</strong> Once six bills in a row stay at or under 200
+              units, protected status returns without re-registration.
             </li>
             <li>
-              <strong>New meters have a partial average.</strong> A meter with only two months of
-              history is averaged across those two months, which can make brand-new connections
-              over- or under-qualify temporarily.
+              <strong>New meters have a short history.</strong> A meter with only a few months of
+              billing is judged on the months it has, so a brand-new connection's status can
+              change as its history fills in.
             </li>
           </ul>
           <p>
@@ -207,7 +206,7 @@ export default function CrossSubsidyWhoQualifiesPage() {
           <h2 id="wq-joint">Joint meters and shared connections</h2>
           <p>
             Joint or shared meters are technically eligible, but practically they often fail Rule 2
-            (the six-month average) because multiple families' combined consumption tends to
+            (the 200-unit monthly limit) because multiple families' combined consumption tends to
             exceed 200 units. Only one CNIC can be the verified occupant — usually the household
             head who pays the bill. Other families using the same meter are not separately
             registered.
@@ -241,7 +240,7 @@ export default function CrossSubsidyWhoQualifiesPage() {
         <section className="css-section" aria-labelledby="wq-disqualifications">
           <h2 id="wq-disqualifications">Common disqualifications at a glance</h2>
           <ul>
-            <li>Average usage above 200 units/month over the rolling six-month window.</li>
+            <li>Any month above 200 units in the last six billing cycles.</li>
             <li>Commercial, industrial, agricultural, or bulk-supply tariff on the meter.</li>
             <li>Same CNIC already registered as occupant on another live domestic connection.</li>
             <li>Meter status marked Permanently Disconnected or Pending in the DISCO master.</li>

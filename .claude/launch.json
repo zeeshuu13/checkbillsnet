@@ -5,7 +5,8 @@
       "name": "checkbills-net",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
-      "port": 3060
+      "port": 3060,
+      "autoPort": true
     }
   ]
 }

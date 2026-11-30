@@ -115,10 +115,10 @@ export default function CrossSubsidyCheckEligibilityPage() {
               the protected-slab framework.
             </li>
             <li>
-              <strong>Rolling six-month average</strong> — the system sums the last six monthly
-              metered units, divides by six, and checks the result against the protected threshold
-              (typically 200 units/month, with two micro-slabs at 1–100 and 101–200). A single
-              outlier month does not disqualify; the rolling average smooths it.
+              <strong>200-unit history</strong> — the system checks each of the last six monthly
+              bills against the protected threshold (200 units/month, with two micro-slabs at 1–100
+              and 101–200). Every one of those six months must be at or under 200 units; a single
+              month above it disqualifies the meter for the next six cycles.
             </li>
             <li>
               <strong>One-occupant-one-meter</strong> — once you complete OTP registration, the
@@ -208,9 +208,9 @@ export default function CrossSubsidyCheckEligibilityPage() {
           </p>
           <ul>
             <li>
-              <strong>Usage above threshold</strong> — your six-month rolling average has crept
-              above the protected band. The easiest to fix: bring monthly usage down for a few
-              cycles and re-run the check.
+              <strong>Usage above threshold</strong> — at least one of your last six bills went
+              above 200 units. The easiest to fix: keep every month at or under 200 units for six
+              cycles in a row and re-run the check.
             </li>
             <li>
               <strong>Non-domestic tariff</strong> — the meter is commercial, industrial,

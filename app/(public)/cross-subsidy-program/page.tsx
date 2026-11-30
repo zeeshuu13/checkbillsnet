@@ -10,7 +10,7 @@ import { getSiteUrl } from "@/lib/seo/siteUrl";
 
 const PATH = "/cross-subsidy-program";
 const PAGE_TITLE =
-  "Cross Subsidy Program (CSS) Guide";
+  "Cross Subsidy Program Pakistan: Registration & Eligibility";
 const PAGE_DESC =
   "Check whether your domestic meter qualifies for Pakistan's protected tariff under the PITC Cross Subsidy Program, and how to register.";
 
@@ -185,7 +185,7 @@ export default function CrossSubsidyLandingPage() {
             <li>
               <strong>Done</strong> — your registration is queued for back-end checks by your DISCO
               and PITC. In most cases the protected tariff begins reflecting on your next billing
-              cycle. If your six-month rolling consumption is already inside the protected band, you
+              cycle. If none of your last six bills crossed 200 units, you
               should see the lower per-unit rate immediately.
             </li>
           </ol>
@@ -214,8 +214,9 @@ export default function CrossSubsidyLandingPage() {
               commercial, industrial, agricultural, or bulk supply).
             </li>
             <li>
-              <strong>Six-month rolling average</strong> — your average monthly consumption over the
-              last six months must stay at or below the protected threshold (typically 200 units).
+              <strong>200-unit history</strong> — the meter must not have crossed 200 units in{" "}
+              <em>any single month</em> of the last six billing cycles. One heavy month (say a
+              250-unit July) is enough to keep the next six bills off the protected rate.
             </li>
             <li>
               <strong>Single live connection per CNIC</strong> — the same CNIC cannot appear as the
@@ -223,6 +224,11 @@ export default function CrossSubsidyLandingPage() {
               the country.
             </li>
           </ul>
+          <p>
+            On top of the meter tests, PITC cross-checks the CNIC you enter against government
+            records (including NADRA-linked data) to confirm the household is genuinely low-income
+            and is not already excluded from subsidy schemes.
+          </p>
           <div className="css-callout">
             If any of these three fails, the eligibility check will return an ineligible status
             with a specific reason. That is not the end of the road — for example, if usage is the
@@ -231,6 +237,48 @@ export default function CrossSubsidyLandingPage() {
           </div>
         </section>
 
+
+        <section className="css-section" aria-labelledby="css-fail">
+          <h2 id="css-fail">Rejected or ineligible? What to do next</h2>
+          <ul>
+            <li>
+              <strong>Name or CNIC mismatch</strong> — the meter is still in a previous owner's or
+              landlord's name. Visit your nearest DISCO customer service centre with your CNIC and
+              ownership or tenancy papers to correct the record, then register again.
+            </li>
+            <li>
+              <strong>Usage above 200 units</strong> — nothing to file. Keep every month at or under
+              200 units for six straight bills and the meter becomes eligible again on its own.
+            </li>
+            <li>
+              <strong>OTP not arriving</strong> — the SIM must be biometric-verified and switched
+              on. Try again after a few minutes, or use another verified number from the same
+              household.
+            </li>
+            <li>
+              <strong>Registered but bill still unprotected</strong> — give it one full billing
+              cycle. If the next bill still shows the unprotected rate, raise it with your{" "}
+              <Link href="/complaints">DISCO complaint cell</Link>.
+            </li>
+          </ul>
+        </section>
+
+        <section className="css-section" aria-labelledby="css-save">
+          <h2 id="css-save">How much does the protected tariff actually save?</h2>
+          <p>
+            Quite a lot. Protected households pay roughly <strong>half</strong> the per-unit energy
+            rate of unprotected households in both the 1–100 and 101–200 slabs. For a typical
+            150-unit home, that gap works out to thousands of rupees a month, or tens of thousands
+            a year, before taxes and adjustments are added.
+          </p>
+          <p>
+            Two things the subsidy does <em>not</em> remove: the monthly Fuel Price Adjustment (FPA)
+            still applies to protected homes, and GST and other duties are still charged on the bill.
+            To see current slab rates and run your own numbers, use the{" "}
+            <Link href="/tariff">tariff guide</Link> and the{" "}
+            <Link href="/tools/electricity-bill-calculator">bill calculator</Link>.
+          </p>
+        </section>
 
         <section className="css-section" aria-labelledby="css-why">
           <h2 id="css-why">Why was the Cross Subsidy Program created?</h2>
@@ -263,7 +311,7 @@ export default function CrossSubsidyLandingPage() {
             <Link href="/#bill-search">duplicate bill checker</Link> reads the same PITC dataset
             that CSS uses, so once you are registered you can confirm — on every cycle — that the
             tariff line on your bill matches the protected slab. If your bill suddenly shows the
-            unprotected rate, that is usually a sign that your six-month rolling average has crept
+            unprotected rate, that is usually a sign that a single month has crept
             above the threshold; the{" "}
             <Link href="/tools/electricity-bill-calculator">bill calculator</Link> can help you
             simulate what reducing your usage by a defined number of units would do to your bill.

@@ -11,6 +11,8 @@ import { HOME_IMAGES } from "@/lib/content/homeImages";
 import { billCheckSegmentForDiscoId } from "@/lib/seo/billCheck";
 import { IconCheck, IconShield, IconBook, IconDocument, IconSmartphone, IconLock } from "@/components/icons/SvgIcon";
 import { ReferenceHistoryInput } from "@/components/forms/ReferenceHistoryInput";
+import { AppInstallPopup } from "./AppInstallPopup";
+import { AdSenseSlot } from "@/components/ads/AdSenseSlot";
 
 function digitsOnly(s: string) { return s.replace(/\D/g, ""); }
 function refOk(ref: string) { return ref.length >= 10 && ref.length <= 14; }
@@ -66,6 +68,7 @@ export function UrduHomePage() {
 
   return (
     <div>
+      <AppInstallPopup />
       {/* ═══ 1. HERO ═══ */}
       <section className="hp-hero" aria-labelledby="hero-h1">
         <Image
@@ -188,6 +191,7 @@ export function UrduHomePage() {
           </div>
         </div>
       </section>
+      <AdSenseSlot slot="3337003876" />
 
       {/* ═══ 3. FEATURES ═══ */}
       <section className="section" aria-labelledby="features-title">
@@ -305,6 +309,7 @@ export function UrduHomePage() {
           </div>
         </div>
       </section>
+      <AdSenseSlot slot="5591632121" format="inArticle" />
 
       {/* ═══ 5. ALL COMPANIES ═══ */}
       <section className="section" id="companies" aria-labelledby="companies-title">

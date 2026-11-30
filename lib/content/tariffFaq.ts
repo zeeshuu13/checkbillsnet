@@ -12,7 +12,7 @@ export const TARIFF_FAQ = [
   {
     question: "What is a protected consumer in Pakistan electricity?",
     answer:
-      "A protected (lifeline) consumer is a domestic electricity user whose six-month rolling average consumption stays at or below approximately 100 units per month. Protected consumers pay the lowest per-unit energy charge and are partially shielded from the full FPA pass-through. Verification through the Cross Subsidy Program (css.pitc.com.pk) ensures the subsidy reaches genuine low-income households rather than secondary meters.",
+      "A protected (lifeline) consumer is a domestic electricity user who has not used more than 200 units in any single month of the last six billing cycles. Protected consumers pay the lowest per-unit energy charge and are partially shielded from the full FPA pass-through. Verification through the Cross Subsidy Program (css.pitc.com.pk) ensures the subsidy reaches genuine low-income households rather than secondary meters.",
   },
   {
     question: "What is GST on my electricity bill and can I avoid it?",

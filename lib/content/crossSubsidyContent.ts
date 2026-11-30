@@ -42,7 +42,7 @@ export const CROSS_SUBSIDY_FAQ_LANDING: CssFaq[] = [
   {
     question: "How long does subsidy approval take after registration?",
     answer:
-      "After OTP verification, your application is queued for back-end consumer database checks by your DISCO and PITC. The official PITC notice indicates that the subsidy reflects in your bill from the next billing cycle in most cases. Households whose recent six-month average usage spikes above the protected threshold may need to maintain low usage for several billing cycles before the protected tariff is re-applied.",
+      "After OTP verification, your application is queued for back-end consumer database checks by your DISCO and PITC. The official PITC notice indicates that the subsidy reflects in your bill from the next billing cycle in most cases. Households with a recent month above 200 units may need to maintain low usage for several billing cycles before the protected tariff is re-applied.",
   },
 ];
 
@@ -55,7 +55,7 @@ export const CROSS_SUBSIDY_FAQ_ELIGIBILITY: CssFaq[] = [
   {
     question: "What does the eligibility check actually verify on css.pitc.com.pk?",
     answer:
-      "The eligibility check looks up your 14-digit reference number in the PITC consumer master and runs three tests: (1) is the meter a domestic-tariff connection, (2) has the rolling six-month average stayed inside the protected band, and (3) does the consumer name on the meter have only one live connection nationally. All three must pass — if they do, you are redirected to /register; if any fails, you stay on the homepage with an error.",
+      "The eligibility check looks up your 14-digit reference number in the PITC consumer master and runs three tests: (1) is the meter a domestic-tariff connection, (2) have all of the last six monthly bills stayed at or under 200 units, and (3) does the consumer name on the meter have only one live connection nationally. All three must pass — if they do, you are redirected to /register; if any fails, you stay on the homepage with an error.",
   },
   {
     question: "What is a valid reference number for the eligibility check?",
@@ -65,7 +65,7 @@ export const CROSS_SUBSIDY_FAQ_ELIGIBILITY: CssFaq[] = [
   {
     question: "Can my eligibility status change month-to-month?",
     answer:
-      "Yes. The CSS uses the six-month rolling average, so a single heavy-usage month (summer AC, festive season, water-pumping) can push your average above the protected slab and remove the subsidy until your average drops back. The protected slab is restored automatically once your six-month rolling consumption is again inside the threshold.",
+      "Yes. Protected status looks at each of the last six bills individually, so a single month above 200 units (summer AC, festive season, water-pumping) removes the subsidy for the following six billing cycles. It is restored automatically once six consecutive bills stay at or under 200 units.",
   },
   {
     question: "Why does the form ask me to verify my CNIC and occupant details?",
@@ -83,7 +83,7 @@ export const CROSS_SUBSIDY_FAQ_WHO_QUALIFIES: CssFaq[] = [
   {
     question: "What are the official protected-slab cut-offs for 2026?",
     answer:
-      "The protected tariff covers two micro-slabs: 1–100 units/month and 101–200 units/month. A consumer must stay at or under the 200-unit/month rolling average for at least six consecutive months to qualify. Tariff numbers themselves are notified by NEPRA from time to time — always cross-check the latest schedule on the NEPRA tariff page before assuming a specific PKR/unit rate.",
+      "The protected tariff covers two micro-slabs: 1–100 units/month and 101–200 units/month. A consumer must stay at or under 200 units in every one of the last six consecutive months to qualify. Tariff numbers themselves are notified by NEPRA from time to time — always cross-check the latest schedule on the NEPRA tariff page before assuming a specific PKR/unit rate.",
   },
   {
     question: "Are tenants eligible if the meter is in the landlord's name?",
@@ -93,12 +93,12 @@ export const CROSS_SUBSIDY_FAQ_WHO_QUALIFIES: CssFaq[] = [
   {
     question: "What disqualifies a household from the Cross Subsidy Program?",
     answer:
-      "The most common disqualifications are: (1) usage above the six-month protected average, (2) the same CNIC appearing on more than one live domestic connection nationally, (3) a non-domestic tariff (commercial, industrial, agricultural, bulk supply) on the meter, and (4) the reference being marked Permanently Disconnected or Pending in the DISCO system.",
+      "The most common disqualifications are: (1) any month above 200 units in the last six bills, (2) the same CNIC appearing on more than one live domestic connection nationally, (3) a non-domestic tariff (commercial, industrial, agricultural, bulk supply) on the meter, and (4) the reference being marked Permanently Disconnected or Pending in the DISCO system.",
   },
   {
     question: "Can a shared / joint meter qualify?",
     answer:
-      "Joint or shared meters technically can qualify, but only one CNIC can be the registered occupant for CSS purposes. Multiple families splitting one meter usually exceed the protected average together even if each family is individually low-usage, which is why shared-meter households often see ineligible status.",
+      "Joint or shared meters technically can qualify, but only one CNIC can be the registered occupant for CSS purposes. Multiple families splitting one meter usually push monthly usage past 200 units together even if each family is individually low-usage, which is why shared-meter households often see ineligible status.",
   },
   {
     question: "Does owning a solar net-metered system affect eligibility?",
@@ -131,7 +131,7 @@ export const CROSS_SUBSIDY_FAQ_REGISTER: CssFaq[] = [
   {
     question: "Is the registration permanent?",
     answer:
-      "The registration record is permanent, but the subsidy itself is dynamic: every billing cycle PITC re-evaluates your rolling six-month average. If your usage exits the protected band, the subsidy pauses automatically; once your average returns to the protected range, it resumes without you having to register again.",
+      "The registration record is permanent, but the subsidy itself is dynamic: every billing cycle PITC re-checks your last six bills. If any month goes above 200 units, the subsidy pauses automatically; once six bills in a row are back at or under 200 units, it resumes without you having to register again.",
   },
 ];
 
@@ -154,7 +154,7 @@ export const CROSS_SUBSIDY_FAQ_BENEFITS: CssFaq[] = [
   {
     question: "What happens to my savings if my usage spikes once?",
     answer:
-      "A one-month spike does not instantly remove your subsidy because the rolling six-month average smooths it out. Two or three consecutive heavy-usage months, however, will push the average above the protected threshold and your bill returns to unprotected pricing the following cycle. Reduce usage promptly to re-enter the protected band.",
+      "Even a single month above 200 units removes the subsidy, and the following six bills are charged at unprotected rates. Keep your heaviest month at or under 200 units, and protected status returns automatically after six qualifying bills in a row.",
   },
   {
     question: "Are CSS savings stackable with other government relief packages?",
@@ -181,7 +181,7 @@ export const CROSS_SUBSIDY_CLUSTER_LINKS: { href: string; label: string; hint: s
   {
     href: "/cross-subsidy-program/who-qualifies",
     label: "Who qualifies",
-    hint: "Protected category rules, six-month average, disqualifications",
+    hint: "Protected category rules, 200-unit six-month rule, disqualifications",
   },
   {
     href: "/cross-subsidy-program/how-to-register",

@@ -138,13 +138,13 @@ export default function CrossSubsidyBenefitsPage() {
           </p>
           <h3>Example 3 — 220 units/month (family on the edge)</h3>
           <p>
-            A small household with one window AC running 3 hours a night in summer averages 220
-            units across the year — just past the protected threshold. Without intervention, they
-            pay the unprotected rate every month. With a small lifestyle change (raising the AC
+            A small household with one window AC running 3 hours a night hits 220 units in its
+            peak summer month — just past the protected threshold. That one month keeps the next
+            six bills on the unprotected rate. With a small lifestyle change (raising the AC
             thermostat by 2°C, switching to a more efficient inverter AC, deferring laundry to
-            off-peak hours), they bring the rolling six-month average to 190 units. The savings
-            jump from ~Rs 0 to ~Rs 2,500 per bill — most of which compounds because the new lower
-            average then qualifies for protected slabs in every following cycle.
+            off-peak hours), they keep even the peak month at 190 units. The savings
+            jump from ~Rs 0 to ~Rs 2,500 per bill — and once six bills in a row stay at or under
+            200 units, the household qualifies for protected slabs in every following cycle.
           </p>
           <div className="css-callout">
             The biggest CSS savings often come from households just outside the threshold that
@@ -188,14 +188,15 @@ export default function CrossSubsidyBenefitsPage() {
           <h2 id="bs-keep">How to keep your subsidy month after month</h2>
           <p>
             Once registered, the protected tariff doesn't reset automatically — but Rule 2 (the
-            six-month rolling average) keeps running. Two or three heavy-usage months in a row
-            will push you over, and the next bill returns to unprotected pricing. Some practical
+            200-unit history check) keeps running. A single month above 200 units is enough to
+            push you over, and the following six bills return to unprotected pricing. Some practical
             habits:
           </p>
           <ol>
             <li>
               <strong>Track your meter monthly.</strong> Note the reading on the same day each
-              month. Multiply the previous month's units × 6/5 to project your six-month average.
+              month. If a month is heading past 180 units before the reading date, cut back — every single
+              month has to stay at or under 200.
             </li>
             <li>
               <strong>Shift heavy loads off-peak.</strong> Running the iron, washing machine, or

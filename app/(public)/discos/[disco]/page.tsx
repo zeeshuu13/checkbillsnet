@@ -11,6 +11,7 @@ import { ENC_COMPANIES } from "@/lib/data/encServices";
 import { billCheckLandingPath } from "@/lib/seo/billCheck";
 import { buildAlternates } from "@/lib/seo/hreflang";
 import { ogImages } from "@/lib/seo/ogTwitter";
+import { AdSenseSlot } from "@/components/ads/AdSenseSlot";
 
 type Props = { params: Promise<{ disco: string }> };
 
@@ -242,6 +243,7 @@ export default async function DiscoHubPage({ params }: Props) {
             </ul>
           </>
         )}
+        <AdSenseSlot slot="5591632121" format="inArticle" />
       </article>
       <BillCheckInterlinkBand currentDiscoId={disco} />
     </>
