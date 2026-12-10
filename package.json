@@ -9,7 +9,8 @@
     "build:vps": "next build && node scripts/prepare-standalone.mjs",
     "start": "next start -p 3060",
     "start:vps": "node scripts/run-standalone.mjs",
-    "lint": "next lint"
+    "lint": "next lint",
+    "bing:indexnow": "node scripts/bing-indexnow.mjs"
   },
   "dependencies": {
     "next": "^16.2.1",

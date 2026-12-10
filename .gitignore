@@ -6,3 +6,4 @@ out
 .env.production
 .env*.local
 .DS_Store
+.indexnow-state.json
